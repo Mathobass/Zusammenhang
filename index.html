@@ -6,37 +6,39 @@
   <title>Osmieen · Daggerheart GM-Screen</title>
   <style>
     /* =========================================================================
-       DESIGN-TOKENS & FARBPALETTE (Dark-Fantasy / Magitech)
+       DESIGN-TOKENS & DARK-FANTASY THEME (Osmieen)
        ========================================================================= */
     :root {
-      --bg-main: #0e131b;
-      --bg-card: #161d29;
-      --bg-card-elevated: #1c2535;
-      --bg-input: #0b0f16;
-      --border-subtle: rgba(212, 163, 89, 0.16);
-      --border-strong: rgba(212, 163, 89, 0.35);
+      --bg-main: #0f1117;
+      --bg-card: #181c26;
+      --bg-card-elevated: #1f2533;
+      --bg-input: #10131b;
+      --border-subtle: #2a3040;
+      --border-strong: #3d465c;
 
-      --accent-gold: #d4a359;
-      --accent-gold-soft: rgba(212, 163, 89, 0.14);
-      --accent-petrol: #38bdf8;
-      --accent-petrol-soft: rgba(56, 189, 248, 0.14);
-      --accent-danger: #f87171;
-      --accent-danger-soft: rgba(248, 113, 113, 0.14);
-      --accent-success: #4ade80;
-      --accent-success-soft: rgba(74, 222, 128, 0.14);
-      --accent-purple: #c084fc;
-      --accent-purple-soft: rgba(192, 132, 252, 0.14);
+      --accent-blood: #c0392b;
+      --accent-blood-bright: #e05252;
+      --accent-blood-soft: rgba(224, 82, 82, 0.14);
 
-      --text-primary: #edf2f7;
-      --text-secondary: #9fb0c7;
-      --text-muted: #6c7f99;
+      --accent-gold: #d4a84f;
+      --accent-gold-soft: rgba(212, 168, 79, 0.14);
+
+      --accent-arcane: #4a90d9;
+      --accent-arcane-soft: rgba(74, 144, 217, 0.15);
+
+      --accent-poison: #3ea870;
+      --accent-poison-soft: rgba(62, 168, 112, 0.15);
+
+      --text-primary: #eef1f6;
+      --text-secondary: #a7b1c4;
+      --text-muted: #727d93;
 
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 18px;
-      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.32);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.38);
 
-      --header-height: 62px;
+      --header-height: 64px;
       --nav-height: 68px;
     }
 
@@ -57,7 +59,7 @@
     }
 
     /* =========================================================================
-       FIXIERTE KOPFZEILE & FEAR-COUNTER
+       STICKY HEADER & FEAR-COUNTER
        ========================================================================= */
     .app-header {
       position: fixed;
@@ -65,7 +67,7 @@
       left: 0;
       right: 0;
       height: var(--header-height);
-      background: rgba(14, 19, 27, 0.92);
+      background: rgba(15, 17, 23, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
@@ -73,8 +75,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
-      gap: 10px;
+      padding: 0 12px;
+      gap: 8px;
     }
 
     .brand {
@@ -84,8 +86,8 @@
     }
 
     .brand-title {
-      font-size: 1.02rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       letter-spacing: 0.02em;
       color: var(--accent-gold);
       white-space: nowrap;
@@ -94,37 +96,37 @@
     }
 
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
     }
 
     .fear-widget {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       background: var(--bg-card);
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(224, 82, 82, 0.45);
       border-radius: 999px;
-      padding: 4px 6px;
+      padding: 3px 5px;
       flex-shrink: 0;
     }
 
     .fear-label {
-      font-size: 0.7rem;
-      font-weight: 700;
+      font-size: 0.68rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--accent-danger);
-      padding-left: 6px;
+      color: var(--accent-blood-bright);
+      padding: 0 4px 0 6px;
     }
 
     .fear-btn {
-      width: 32px;
-      height: 32px;
+      min-width: 36px;
+      min-height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border-strong);
       background: var(--bg-card-elevated);
       color: var(--text-primary);
       font-size: 1.15rem;
@@ -139,14 +141,32 @@
 
     .fear-btn:active {
       transform: scale(0.92);
-      background: var(--accent-gold-soft);
-      color: var(--accent-gold);
+      background: var(--accent-blood-soft);
+      color: var(--accent-blood-bright);
+    }
+
+    .fear-reset-btn {
+      min-width: 32px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0 7px;
+      cursor: pointer;
+    }
+
+    .fear-reset-btn:active {
+      color: var(--text-primary);
+      background: var(--bg-card-elevated);
     }
 
     .fear-value {
-      min-width: 24px;
+      min-width: 22px;
       text-align: center;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
@@ -156,14 +176,14 @@
        HAUPTBEREICH
        ========================================================================= */
     .app-main {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: calc(var(--header-height) + 14px) 14px calc(var(--nav-height) + 26px);
+      padding: calc(var(--header-height) + 14px) 12px calc(var(--nav-height) + 28px);
     }
 
     .page-toolbar {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
@@ -171,40 +191,40 @@
 
     .page-heading {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 800;
       color: var(--text-primary);
+      line-height: 1.2;
     }
 
     .page-subtitle {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
-      margin: 2px 0 0;
+      margin: 3px 0 0;
     }
 
     .toggle-all-btn {
       flex-shrink: 0;
+      min-height: 44px;
       background: var(--bg-card);
-      color: var(--accent-petrol);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-arcane);
+      border: 1px solid rgba(74, 144, 217, 0.4);
       border-radius: var(--radius-sm);
       padding: 8px 12px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
     }
 
     .toggle-all-btn:active {
-      transform: scale(0.96);
-      background: var(--accent-petrol-soft);
+      background: var(--accent-arcane-soft);
     }
 
     /* =========================================================================
-       CHARAKTER-HEADER & QUICK-STATS
+       CHARAKTER-HERO & QUICK-STATS
        ========================================================================= */
     .char-hero {
-      background: linear-gradient(145deg, var(--bg-card) 0%, #121925 100%);
+      background: linear-gradient(155deg, var(--bg-card) 0%, #131722 100%);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 14px;
@@ -215,20 +235,10 @@
     .char-hero-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
-    }
-
-    .player-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      background: var(--accent-gold-soft);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 4px 10px;
-      white-space: nowrap;
     }
 
     .quick-stats-grid {
@@ -239,7 +249,7 @@
 
     .stat-box {
       background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 8px 6px;
       text-align: center;
@@ -247,7 +257,7 @@
 
     .stat-label {
       display: block;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
@@ -255,16 +265,18 @@
     }
 
     .stat-val {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--text-primary);
     }
 
     .stat-val.gold { color: var(--accent-gold); }
-    .stat-val.petrol { color: var(--accent-petrol); }
+    .stat-val.arcane { color: var(--accent-arcane); }
+    .stat-val.blood { color: var(--accent-blood-bright); }
+    .stat-val.poison { color: var(--accent-poison); }
 
     /* =========================================================================
-       AKKORDEON / DROPDOWN-KARTEN
+       AKKORDEON / DROPDOWN-MENÜS
        ========================================================================= */
     .accordion-list {
       display: flex;
@@ -280,17 +292,28 @@
       box-shadow: var(--shadow-card);
     }
 
+    .accordion-item.highlight-artifact {
+      border-color: rgba(212, 168, 79, 0.55);
+      box-shadow: 0 0 0 1px rgba(212, 168, 79, 0.15), var(--shadow-card);
+    }
+
+    .accordion-item.highlight-blood {
+      border-color: rgba(224, 82, 82, 0.55);
+      box-shadow: 0 0 0 1px rgba(224, 82, 82, 0.15), var(--shadow-card);
+    }
+
     .accordion-trigger {
       width: 100%;
+      min-height: 50px;
       background: transparent;
       border: none;
       color: var(--text-primary);
-      padding: 14px 14px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
@@ -305,6 +328,7 @@
       align-items: center;
       gap: 8px;
       min-width: 0;
+      flex-wrap: wrap;
     }
 
     .accordion-dot {
@@ -314,6 +338,10 @@
       background: var(--accent-gold);
       flex-shrink: 0;
     }
+
+    .accordion-dot.blood { background: var(--accent-blood-bright); }
+    .accordion-dot.arcane { background: var(--accent-arcane); }
+    .accordion-dot.poison { background: var(--accent-poison); }
 
     .accordion-chevron {
       width: 18px;
@@ -330,8 +358,8 @@
 
     .accordion-body {
       display: none;
-      padding: 0 14px 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 2px 14px 14px;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .accordion-item.open .accordion-body {
@@ -339,26 +367,68 @@
     }
 
     /* =========================================================================
-       INHALTS-BAUSTEINE (Traits, Karten, Listen, Badges)
+       BADGES, TRAITS, INFO-BLÖCKE & LISTEN
        ========================================================================= */
+    .badge {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-gold {
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border-color: rgba(212, 168, 79, 0.4);
+    }
+
+    .badge-arcane {
+      color: var(--accent-arcane);
+      background: var(--accent-arcane-soft);
+      border-color: rgba(74, 144, 217, 0.4);
+    }
+
+    .badge-blood {
+      color: var(--accent-blood-bright);
+      background: var(--accent-blood-soft);
+      border-color: rgba(224, 82, 82, 0.45);
+    }
+
+    .badge-poison {
+      color: var(--accent-poison);
+      background: var(--accent-poison-soft);
+      border-color: rgba(62, 168, 112, 0.45);
+    }
+
+    .badge-muted {
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
+    }
+
     .traits-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .trait-card {
       background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 10px 6px;
+      padding: 9px 6px;
       text-align: center;
     }
 
     .trait-card.spellcast {
-      border-color: var(--accent-petrol);
-      background: rgba(56, 189, 248, 0.08);
+      border-color: var(--accent-arcane);
+      background: rgba(74, 144, 217, 0.1);
     }
 
     .trait-name {
@@ -370,27 +440,37 @@
 
     .trait-en {
       display: block;
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .trait-mod {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--accent-gold);
     }
 
     .trait-card.spellcast .trait-mod {
-      color: var(--accent-petrol);
+      color: var(--accent-arcane);
     }
 
     .info-block {
       background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 11px 12px;
       margin-top: 10px;
+    }
+
+    .info-block.warn {
+      border-color: rgba(224, 82, 82, 0.55);
+      background: rgba(192, 57, 43, 0.1);
+    }
+
+    .info-block.gold-box {
+      border-color: rgba(212, 168, 79, 0.45);
+      background: rgba(212, 168, 79, 0.06);
     }
 
     .info-block-header {
@@ -399,67 +479,26 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .info-title {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--text-primary);
     }
 
     .info-text {
       margin: 0;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-secondary);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-
-    .badge-gold {
-      color: var(--accent-gold);
-      background: var(--accent-gold-soft);
-      border-color: rgba(212, 163, 89, 0.35);
-    }
-
-    .badge-petrol {
-      color: var(--accent-petrol);
-      background: var(--accent-petrol-soft);
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .badge-danger {
-      color: var(--accent-danger);
-      background: var(--accent-danger-soft);
-      border-color: rgba(248, 113, 113, 0.35);
-    }
-
-    .badge-success {
-      color: var(--accent-success);
-      background: var(--accent-success-soft);
-      border-color: rgba(74, 222, 128, 0.35);
-    }
-
-    .badge-purple {
-      color: var(--accent-purple);
-      background: var(--accent-purple-soft);
-      border-color: rgba(192, 132, 252, 0.35);
     }
 
     .bullet-list {
       margin: 10px 0 0;
       padding-left: 18px;
       color: var(--text-secondary);
-      font-size: 0.87rem;
+      font-size: 0.86rem;
     }
 
     .bullet-list li {
@@ -471,62 +510,220 @@
     }
 
     /* =========================================================================
-       SCHNELL-NOTIZ FORMULAR IM GEBIET-TAB
+       INTERAKTIVE MODULE: FORMULARE, BUTTONS, TRACKER, WÜRFLER
        ========================================================================= */
-    .quick-add-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-top: 14px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .quick-add-title {
-      margin: 0 0 10px;
-      font-size: 0.94rem;
-      font-weight: 700;
+    .sub-heading {
+      margin: 14px 0 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--accent-gold);
     }
 
-    .form-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .form-input {
+    .form-input, .form-textarea, .form-select {
       width: 100%;
+      min-height: 44px;
       background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 11px 12px;
+      padding: 10px 12px;
       color: var(--text-primary);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-family: inherit;
     }
 
-    .form-input:focus {
-      outline: none;
-      border-color: var(--accent-petrol);
+    .form-textarea {
+      min-height: 88px;
+      resize: vertical;
     }
 
-    .primary-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #d4a359 0%, #b8843b 100%);
-      color: #0e131b;
-      border: none;
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--accent-arcane);
+    }
+
+    .btn {
+      min-height: 44px;
       border-radius: var(--radius-sm);
-      padding: 12px;
-      font-size: 0.92rem;
-      font-weight: 800;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
-    .primary-btn:active {
-      transform: scale(0.98);
-      opacity: 0.9;
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4a84f 0%, #b58833 100%);
+      color: #0f1117;
+      width: 100%;
+    }
+
+    .btn-blood {
+      background: linear-gradient(135deg, #e05252 0%, #a82b20 100%);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-outline {
+      background: var(--bg-card-elevated);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .stress-meter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .stress-meter.level-0 {
+      background: var(--accent-poison-soft);
+      border: 1px solid rgba(62, 168, 112, 0.45);
+      color: var(--accent-poison);
+    }
+
+    .stress-meter.level-1 {
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(212, 168, 79, 0.45);
+      color: var(--accent-gold);
+    }
+
+    .stress-meter.level-2 {
+      background: var(--accent-blood-soft);
+      border: 1px solid rgba(224, 82, 82, 0.55);
+      color: var(--accent-blood-bright);
+    }
+
+    .vocab-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      margin-top: 8px;
+    }
+
+    .roll-result-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-elevated);
+    }
+
+    .roll-result-box.echo {
+      border-color: var(--text-muted);
+      background: rgba(114, 125, 147, 0.14);
+    }
+
+    .roll-result-box.hit {
+      border-color: var(--accent-gold);
+      background: rgba(212, 168, 79, 0.12);
+    }
+
+    .d12-table {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .d12-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .d12-row.rolled {
+      border-color: var(--accent-gold);
+      background: rgba(212, 168, 79, 0.16);
+      color: var(--text-primary);
+    }
+
+    .d12-num {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--bg-card-elevated);
+      color: var(--accent-gold);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Flys Klinge Status-Toggle */
+    .blade-toggle-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .blade-state-btn {
+      min-height: 48px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .blade-state-btn.active-sheathed {
+      border-color: var(--accent-poison);
+      background: var(--accent-poison-soft);
+      color: var(--accent-poison);
+    }
+
+    .blade-state-btn.active-drawn {
+      border-color: var(--accent-blood-bright);
+      background: var(--accent-blood-soft);
+      color: var(--accent-blood-bright);
+      box-shadow: 0 0 12px rgba(224, 82, 82, 0.28);
+    }
+
+    /* Suche & Filter im Gebiets-Tab */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .local-npc-item {
@@ -535,20 +732,20 @@
       justify-content: space-between;
       gap: 10px;
       background: var(--bg-input);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(74, 144, 217, 0.35);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       margin-top: 8px;
     }
 
     .delete-btn {
-      background: var(--accent-danger-soft);
-      color: var(--accent-danger);
-      border: 1px solid rgba(248, 113, 113, 0.35);
+      min-width: 38px;
+      min-height: 38px;
+      background: var(--accent-blood-soft);
+      color: var(--accent-blood-bright);
+      border: 1px solid rgba(224, 82, 82, 0.4);
       border-radius: 8px;
-      width: 30px;
-      height: 30px;
-      font-size: 1rem;
+      font-size: 1.1rem;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -557,14 +754,11 @@
       justify-content: center;
     }
 
-    .hint-box {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       margin-top: 10px;
-      padding: 8px 10px;
-      border-left: 3px solid var(--accent-petrol);
-      background: rgba(56, 189, 248, 0.06);
-      border-radius: 0 8px 8px 0;
     }
 
     /* =========================================================================
@@ -576,7 +770,7 @@
       left: 0;
       right: 0;
       height: var(--nav-height);
-      background: rgba(14, 19, 27, 0.96);
+      background: rgba(15, 17, 23, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-subtle);
@@ -594,17 +788,17 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
       padding: 6px 2px;
       font-size: 0.7rem;
-      font-weight: 600;
-      transition: color 0.15s ease;
+      font-weight: 700;
+      min-height: 48px;
     }
 
     .nav-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       stroke-width: 1.9;
     }
 
@@ -613,47 +807,49 @@
     }
 
     .nav-btn.active svg {
-      filter: drop-shadow(0 0 6px rgba(212, 163, 89, 0.45));
+      filter: drop-shadow(0 0 6px rgba(212, 168, 79, 0.45));
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 600px) {
       .quick-stats-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
       .traits-grid {
         grid-template-columns: repeat(6, minmax(0, 1fr));
       }
-      .form-row {
-        flex-direction: row;
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
       }
-      .primary-btn {
-        width: auto;
-        padding: 11px 18px;
-        white-space: nowrap;
+      .vocab-row {
+        grid-template-columns: 1fr 2fr;
+      }
+      .filter-bar {
+        flex-direction: row;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- FIXIERTE KOPFZEILE -->
+  <!-- STICKY HEADER MIT FEAR-COUNTER -->
   <header class="app-header">
     <div class="brand">
       <span class="brand-title">Osmieen · GM-Screen</span>
-      <span class="brand-sub">Daggerheart Dashboard</span>
+      <span class="brand-sub">Barroazul · Daggerheart</span>
     </div>
     <div class="fear-widget" aria-label="Daggerheart Fear Counter">
       <span class="fear-label">Fear</span>
       <button class="fear-btn" id="fear-minus" type="button" aria-label="Fear verringern">−</button>
       <span class="fear-value" id="fear-value">0</span>
       <button class="fear-btn" id="fear-plus" type="button" aria-label="Fear erhöhen">+</button>
+      <button class="fear-reset-btn" id="fear-reset" type="button" title="Fear zurücksetzen">0</button>
     </div>
   </header>
 
-  <!-- HAUPTINHALT (WIRD PER JS GERENDERT) -->
+  <!-- HAUPTINHALT -->
   <main class="app-main" id="app-content"></main>
 
-  <!-- FIXIERTE BOTTOM-NAVIGATION -->
+  <!-- BOTTOM-NAVIGATION (5 TABS) -->
   <nav class="bottom-nav" aria-label="Hauptnavigation">
     <button class="nav-btn active" data-tab="malkus" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7l3-7z"/></svg>
@@ -680,25 +876,26 @@
   <script>
     // =========================================================================
     // === HIER DEINE DATEN AKTUALISIEREN ===
-    // Du musst nur diesen Bereich auf GitHub bearbeiten, um Inventar, Quests,
-    // Werte, Umgebungsbeschreibungen oder Personen anzupassen!
+    // Alle Kampagnendaten liegen zentral in diesem Objekt. Du kannst sie
+    // direkt auf GitHub im Browser bearbeiten und committen.
     // =========================================================================
     const CAMPAIGN_DATA = {
       characters: {
         // ---------------------------------------------------------------------
-        // 1. MALKUS DELVIN (Vanessa)
+        // CHARAKTER 1: MALKUS DELVIN (Vanessa)
         // ---------------------------------------------------------------------
         malkus: {
           name: "Malkus Delvin",
           player: "Vanessa",
+          level: "Level 2 (Tier 2)",
           subtitle: "Infernis (M) · Freeborne · Warlock (Pact of the Endless)",
+          patron: "Patron: Gabriel (Dämon · Sphären: Geld & Mischief)",
           quickStats: [
             { label: "Evasion", value: "11", style: "gold" },
-            { label: "HP", value: "5", style: "" },
+            { label: "HP", value: "5", style: "blood" },
             { label: "Rüstung", value: "3", style: "" },
             { label: "Schwellen", value: "6 / 13", style: "" },
-            { label: "Spellcast", value: "Presence +2", style: "petrol" },
-            { label: "Start-Favor", value: "3", style: "gold" }
+            { label: "Spellcast", value: "Presence +2", style: "arcane" }
           ],
           traits: [
             { de: "Beweglichkeit", en: "Agility", mod: "0" },
@@ -708,82 +905,89 @@
             { de: "Ausstrahlung", en: "Presence", mod: "+2", spellcast: true },
             { de: "Wissen", en: "Knowledge", mod: "+1" }
           ],
-          domainCards: [
-            {
-              name: "Voice of Dread",
-              badge: "Dread",
-              badgeType: "purple",
-              text: "Spellcast Roll gegen ein sichtbares Ziel. Bei Erfolg markiert das Ziel 1 Stress und ist vorübergehend gefesselt (temporarily Restrained)."
-            },
-            {
-              name: "Blighting Strike",
-              badge: "Dread",
-              badgeType: "purple",
-              text: "Spellcast Roll auf ein Ziel in ferner Reichweite (Far). Bei Erfolg magischer Schaden: 1W6+1 (mit Hope) oder 1W10+1 (mit Fear), jeweils mit Proficiency. Der nächste erfolgreiche Angriff des Ziels macht nur halben Schaden. Bei Fehlschlag: 1 Hope ausgeben oder 1 Stress markieren."
-            }
-          ],
-          classFeatures: [
-            {
-              name: "Patron's Boon",
-              badge: "Hope Feature",
-              badgeType: "gold",
-              text: "Bei einem Fehlschlag 3 Hope ausgeben, um den Wurf mit Vorteil (Advantage) zu wiederholen."
-            },
-            {
-              name: "Patron's Pact (Gabriel)",
-              badge: "Klasse",
-              badgeType: "petrol",
-              text: "Patron: Dämon Gabriel | Sphären: Geld (schätzen, handeln) & Mischief (schelmisch charismatisch). Vor einem passenden Aktionswurf 1 Favor ausgeben -> Patron-Würfel (W6, ab Lvl 5 W8) zum Ergebnis addieren."
-            },
-            {
-              name: "Favor (Gefallen)",
-              badge: "Ressource",
-              badgeType: "gold",
-              text: "Start mit 3 Favor. Bei Downtime Tribut zollen = +Spellcast-Trait Favor. Bei Erfolg mit Hope wahlweise 1 Favor statt Hope nehmen."
-            },
-            {
-              name: "Patron's Mantle",
-              badge: "Subklasse",
-              badgeType: "purple",
-              text: "1 Favor ausgeben -> Bonus auf Schadensschwellen in Höhe des Tiers + Vorteil auf Einschüchtern. Hält bis Severe Damage oder Szenenende."
-            },
-            {
-              name: "Deathless Embrace",
-              badge: "Subklasse",
-              badgeType: "purple",
-              text: "1x pro Rast beliebig viele Favor ausgeben -> gleiche Anzahl Patron-Würfel werfen; jede 4+ heilt 1 HP."
-            }
+          experiences: [
+            { name: "Schattenläufer", text: "Stärkt Malkus in Heimlichkeit und bei verborgenen Aktivitäten." },
+            { name: "Akzentversteher", text: "Ordnet Akzente schnell zu und ahmt sie geschickt nach." }
           ],
           equipment: [
-            { label: "Waffe", text: "Scepter (Presence | Far | 1W6 magisch | Zweihändig; Versatile: Presence, Melee, 1W8)" },
-            { label: "Rüstung", text: "Leather Armor (Schwellenwerte 6 / 13, Armor Score 3)" },
-            { label: "Klassengegenstand", text: "Unlösbarer Ring von Gabriel" },
-            { label: "Inventar & Notizen", text: "Hier laufendes Inventar, Münzen & gelernte Götterwörter eintragen." }
+            { label: "Scepter (Primärwaffe)", text: "Presence | Far | 1d6 mag | Zweihändig | Versatile: alternativ Presence, Melee, 1d8 mag." },
+            { label: "Leather Armor", text: "Schwellenwerte 6 / 13 · Armor Score 3." },
+            { label: "Klassengegenstand", text: "Unlösbarer Pakt-Ring von Gabriel (siehe Spezial-Artefakt)." }
           ],
-          background: [
-            { name: "Infernis – Dread Visage", badge: "Abstammung", text: "Furchteinflößendes Antlitz (Zähne/Nägel verlängern sich, Augenfarbe wechselt, Hörner verdrehen sich) bei Emotionen oder zum Einschüchtern." },
-            { name: "Freeborne – Unbound", badge: "Gemeinschaft", text: "1x pro Session einen Fear-Wurf in einen Hope-Wurf umwandeln." },
-            { name: "Schattenläufer", badge: "Erfahrung", text: "Stärkt Heimlichkeit und verborgene Aktivitäten." },
-            { name: "Akzentversteher", badge: "Erfahrung", text: "Akzente schnell zuordnen und ansatzweise nachmachen." }
+          ringArtifact: {
+            title: "Gabriels Pakt-Ring — Sprache der Götter",
+            statusBadge: "Aktiv · Level 2",
+            hook: "Gabriel meldet sich ungeduldig: \"Du hast letztens direkt neben einem Priester gestanden – ich erwarte langsam Resultate. Ich brauche mehr Vokabeln.\" (Hintergrund: Gabriel spricht Englisch, in Osmieen wird Spanisch gesprochen; die \"Sprache der Götter\" klingt hart, unmelodiös und abgehackt – Meta-Wissen: Deutsch).",
+            storageRules: "Max. 2 Vokabel-Slots. Der Ring zieht jedes neu gehörte Wort der Göttersprache automatisch ein. Sind beide Slots voll, kann kein neues Wort gespeichert werden, bis eines ausgesprochen wird. Gabriel hört das Wort erst, wenn Malkus es laut ausspricht.",
+            stressRules: "Solange Vokabeln im Ring liegen, kostet es 1 Stress pro gespeicherter Vokabel, die magische Präsenz zu unterdrücken (neue Szene, Priester/Wachen/Magiebegabte in der Nähe). Sonst strahlt der Ring spürbar wie gestohlene Kirchenmagie.",
+            castSteps: [
+              "Slot im Ring wird geleert. Malkus macht einen Spellcast Roll (Presence, Standard-SG 12 oder Ziel-Schwierigkeit).",
+              "SL würfelt verdeckt 1W6: 1–2 = Hohles Echo (magisch passiert nichts, Gabriel hört's trotzdem); 3–6 = Das Wort greift! (W12-Effekttabelle oder passend zur Kultfarbe).",
+              "Erfolg mit FEAR: Effekt tritt ein, aber Gabriels überdrehte, spöttische englische Stimme platzt in Malkus' Kopf los.",
+              "Misserfolg mit FEAR: Gabriels Stimme dröhnt für ALLE im Raum laut hörbar direkt aus dem Ring! Malkus versteht nur Bruchstücke, alle anderen nur fremdartiges Gebrabbel."
+            ],
+            gabrielQuotes: [
+              {
+                en: "\"OH YES! Finally! Wait—did you just swallow the consonant? Pathetic, say it HARDER!\"",
+                de: "Malkus versteht: \"…JA! Endlich! … erbärmlich … HÄRTER!\""
+              },
+              {
+                en: "\"HAHA! Beautiful! That sounded like a dying goat, but I GOT IT! Do another one!\"",
+                de: "Malkus versteht: \"… Schön! … tote Ziege … ich HAB’S! … noch eins!\""
+              },
+              {
+                en: "\"Close, little thief, SO close! You butchered the ending—do you even HAVE a tongue?!\"",
+                de: "Malkus versteht: \"Nah … kleiner Dieb … Ende … Zunge?!\""
+              }
+            ],
+            d12Table: [
+              { roll: 1, word: "\"STILL-STAND!\"", effect: "Lähmung: Nächstes Ziel in Close macht Reaktionswurf (13) oder ist vorübergehend Restrained & verstummt." },
+              { roll: 2, word: "\"BREN-NE!\"", effect: "Göttliche Flamme: Ziel in Very Close nimmt 2W6 mag. Schaden + markiert 1 Stress." },
+              { roll: 3, word: "\"FORT!\"", effect: "Kraftstoß: Alles im Melee-Bereich wird auf Close zurückgeschleudert + 1W10 mag. Schaden." },
+              { roll: 4, word: "\"SCHLAF!\"", effect: "Bleierne Ruhe: Nächste Kreatur in Very Close macht Reaktionswurf (13) oder fällt in tiefen Schlaf (Asleep), bis Schaden oder SL 1 Fear ausgibt." },
+              { roll: 5, word: "\"NE-BEL!\"", effect: "Weihrauch-Schleier: Dichter Asche-Nebel füllt Very Close um Malkus und blockiert Sicht." },
+              { roll: 6, word: "\"BLUT-SCHULD!\"", effect: "Lebensraub: Ziel in Very Close nimmt 1W10+2 mag. Schaden; markiert es mind. 1 HP, heilt Malkus 1 HP." },
+              { roll: 7, word: "\"ZEI-GE!\"", effect: "Enttarnung: Alle verborgenen Objekte, Illusionen & Hidden-Kreaturen in Close glühen auf und werden sichtbar." },
+              { roll: 8, word: "\"KNI-E!\"", effect: "Welle der Autorität: Alle Kreaturen in Very Close (AUCH VERBÜNDETE!) markieren 1 Stress & werden vorübergehend Vulnerable." },
+              { roll: 9, word: "\"SCHUTZ!\"", effect: "Metallisches Siegel: Nächster erlittener Schaden für Malkus (oder Person direkt vor ihm) wird einmalig um 1W8 reduziert." },
+              { roll: 10, word: "\"VER-GISS!\"", effect: "Gedächtnislücke: Nächste Person in Melee macht Reaktionswurf (14) oder vergisst die letzte Minute restlos." },
+              { roll: 11, word: "\"BIN-DUNG!\"", effect: "Dornengriff: Ziel in Close nimmt 1W8+1 Schaden & wird vorübergehend Restrained." },
+              { roll: 12, word: "\"UN-HEIL!\"", effect: "Rückkopplung (Chaos): Alle Lichter in Far erlöschen, Glas zerspringt, jeder in Close (inkl. Malkus) markiert 1 Stress, SL erhält 1 Fear." }
+            ],
+            longTermRule: "Vanessa notiert erlebte Wörter & Effekte selbst. Bekannte Wörter gezielt wirken: 1 Hope (oder 1 Stress) + Spellcast Roll (Presence), Fear-Risiko bleibt. Gedächtnis-Limit: Level + 1 aktive Wörter (Level 2 = 3 Wörter)."
+          },
+          classFeatures: [
+            { name: "Patron's Pact", badge: "Klasse", badgeType: "arcane", text: "Vor Aktionswurf in Gabriels Sphären (Geld/Mischief) 1 Favor ausgeben -> Patron-Würfel (W6) addieren." },
+            { name: "Patron's Boon", badge: "Hope Feature", badgeType: "gold", text: "Bei Fehlschlag 3 Hope ausgeben -> Wurf mit Advantage wiederholen." },
+            { name: "Patron's Mantle", badge: "Foundation", badgeType: "arcane", text: "1 Favor -> schrecklicher Patron-Aspekt bis Severe Damage oder Szenenende; +Tier auf Damage Thresholds & Advantage beim Einschüchtern." },
+            { name: "Deathless Embrace", badge: "Foundation", badgeType: "blood", text: "1x pro Rast beliebig viele Favors ausgeben -> je 1 Patron-Würfel werfen, bei 4+ je 1 HP klären." }
           ],
-          gmNotes: [
-            "Patron Gabriel spricht muttersprachlich Englisch und will über Malkus die \"Sprache der Götter\" (Deutsch – hart, unmelodiös, abgehackt) von Priestern ausspionieren."
+          ancestryCommunity: [
+            { name: "Fearless", badge: "Infernis", badgeType: "blood", text: "Bei Wurf mit Fear 2 Stress markieren -> wird zu Hope." },
+            { name: "Dread Visage", badge: "Infernis", badgeType: "blood", text: "Advantage bei Einschüchterungs-Würfen gegen Feinde." },
+            { name: "Unbound", badge: "Freeborne", badgeType: "gold", text: "1x pro Session einen Fear-Wurf in Hope umwandeln." }
+          ],
+          domainCards: [
+            { name: "Voice of Dread", badge: "Dread", badgeType: "blood", text: "Spellcast Roll gegen sichtbares Ziel -> Erfolg: Ziel markiert 1 Stress & ist vorübergehend Restrained." },
+            { name: "Blighting Strike", badge: "Dread", badgeType: "blood", text: "Spellcast Roll gegen Ziel in Far -> Erfolg: 1W6+1 (mit Hope) / 1W10+1 (mit Fear) mag. Schaden (Proficiency); nächster erfolgreicher Angriff des Ziels macht nur halben Schaden. Fehlschlag: 1 Hope ausgeben oder 1 Stress markieren." }
           ]
         },
 
         // ---------------------------------------------------------------------
-        // 2. SILVIA PEVEZ DE GUZMÁN (Mirco)
+        // CHARAKTER 2: SILVIA PEVEZ DE GUZMÁN (Mirco)
         // ---------------------------------------------------------------------
         silvia: {
           name: "Silvia Pevez de Guzmán",
           player: "Mirco",
-          subtitle: "Goblin (W, 1,0235 m / 1,035 m mit Ohren) · Loreborne · Witch (Moon)",
+          level: "Level 2 (Tier 2)",
+          subtitle: "Goblin (W · 1,0235 m / 1,035 m mit Ohren) · Loreborne · Witch (Moon)",
+          patron: "Rolle: Wissenschaftlerin · Ziel: Nicht-magischer Sprengstoff",
           quickStats: [
             { label: "Evasion", value: "11 (10+1)", style: "gold" },
-            { label: "HP", value: "6", style: "" },
+            { label: "HP", value: "6", style: "blood" },
             { label: "Rüstung", value: "3", style: "" },
             { label: "Schwellen", value: "5 / 11", style: "" },
-            { label: "Spellcast", value: "Instinct +2", style: "petrol" }
+            { label: "Spellcast", value: "Instinct +2", style: "arcane" }
           ],
           traits: [
             { de: "Beweglichkeit", en: "Agility", mod: "0" },
@@ -793,66 +997,51 @@
             { de: "Ausstrahlung", en: "Presence", mod: "+1" },
             { de: "Wissen", en: "Knowledge", mod: "+1" }
           ],
-          domainCards: [
-            {
-              name: "Umbral Veil",
-              badge: "Dread · Lvl 1",
-              badgeType: "purple",
-              text: "1x pro Rast 1 Stress markieren -> Token in Höhe der aktuellen GM-Fear auf die Karte legen. Nach einem Angriff auf dich beliebig viele Token ausgeben für je -1 auf das Ergebnis des Angreifers. Ungenutzte Token verfallen am Szenenende."
-            },
-            {
-              name: "Vicious Entangle",
-              badge: "Sage · Lvl 1",
-              badgeType: "success",
-              text: "Sage-Domänenkarte (genauen Kartentext bei Bedarf hier im Datenblock ergänzen)."
-            }
-          ],
-          classFeatures: [
-            {
-              name: "Witch's Charm",
-              badge: "Hope Feature",
-              badgeType: "gold",
-              text: "3 Hope ausgeben, um den fehlgeschlagenen Wurf eines Verbündeten in einen Erfolg mit Fear umzuwandeln."
-            },
-            {
-              name: "Night's Glamour",
-              badge: "Subklasse · Moon",
-              badgeType: "petrol",
-              text: "Zauberwurf (Schwierigkeit 13), um dich in eine Illusion zu hüllen. Vorteil auf Würfe mit dem illusorischen Aussehen. Gegner in \"Close\" müssen 1 Stress markieren, um dich anzugreifen. Fällt bei HP-Verlust oder Schaden austeilen (außer 1 Stress zahlen)."
-            }
+          experiences: [
+            { name: "Experimentierfreudig", text: "Erprobt neue, riskante, unkonventionelle Ansätze." },
+            { name: "Geschmackserfahren", text: "Leckt an Dingen, um sie wissenschaftlich zu identifizieren." }
           ],
           equipment: [
-            { label: "Waffe", text: "Dualstaff (Instinct | Far | 1W6+3 magisch | Zweihändig)" },
-            { label: "Rüstung", text: "Gambeson Armor (Schwellenwerte 5 / 11, Armor Score 3, Feature Flexible: +1 Evasion)" },
-            { label: "Klassengegenstand", text: "Kleines harmloses Haustier oder Wahrsagestein (Scrying Stone)" },
-            { label: "Inventar & Notizen", text: "Hier Laborutensilien, Proben, Sumpf-Wundsalbe etc. ergänzen." }
+            { label: "Dualstaff (Primärwaffe)", text: "Instinct | Far | 1d6+3 mag | Zweihändig." },
+            { label: "Gambeson Armor", text: "Schwellenwerte 5 / 11 · Armor Score 3 · Flexible (+1 Evasion)." },
+            { label: "Klassengegenstand", text: "Kleines, harmloses Haustier oder Wahrsagestein (Scrying Stone)." },
+            { label: "GM-Notiz Artefakt", text: "Noch in Ausarbeitung (aktueller Favorit im Brainstorming: Lebende Quecksilber-Kugel / nicht-magischer Metall-Organismus)." }
           ],
-          background: [
-            { name: "Goblin – Surefooted", badge: "Abstammung", text: "Ignoriert Nachteil (Disadvantage) bei Agility-Würfen." },
-            { name: "Goblin – Danger Sense", badge: "Abstammung", text: "1x pro Rast 1 Stress markieren -> Gegner muss Angriff gegen dich oder Verbündeten in \"Very Close\" neu würfeln." },
-            { name: "Loreborne – Well-Read", badge: "Gemeinschaft", text: "Vorteil auf Würfe über Geschichte, Kultur oder Politik prominenter Personen/Orte." },
-            { name: "Experimentierfreudig", badge: "Erfahrung", text: "Offen für unkonventionelle, riskante Ansätze." },
-            { name: "Geschmackserfahren", badge: "Erfahrung", text: "Ausgeprägter Geschmackssinn (Zutaten/Gifte erkennen)." }
+          classFeatures: [
+            { name: "Witch's Charm", badge: "Hope Feature", badgeType: "gold", text: "Wenn du oder Verbündeter in Far scheitert, 3 Hope ausgeben -> Erfolg mit Fear." },
+            { name: "Hex", badge: "Klasse", badgeType: "arcane", text: "1 Stress -> Ziel in Far verhexen (-Tier auf Schadenswürfe & Difficulty; max. Spellcast-Trait Ziele)." },
+            { name: "Commune", badge: "Klasse", badgeType: "arcane", text: "1x pro langer Rast mit Ahne/Gott/Geist sprechen; W6 in Höhe von Instinct für Visionen/Antworten." },
+            { name: "Night's Glamour", badge: "Moon Foundation", badgeType: "poison", text: "Spellcast Roll (13) -> Illusion; Advantage bei Nutzung des Aussehens; Gegner in Close müssen 1 Stress markieren, um anzugreifen; endet bei HP-Verlust oder Schaden austeilen (außer 1 Stress zum Halten)." }
           ],
-          gmNotes: [
-            "Wissenschaftlerin auf der Suche nach nicht-magischem Sprengstoff (von der blauen Akademie als Ketzerei verachtet).",
-            "Falsche Fährte: Knallgeräusche im Sumpf sind Vohars CO2-Ventile (Kalkstein + Säure), kein Salpeter."
+          ancestryCommunity: [
+            { name: "Surefooted", badge: "Goblin", badgeType: "poison", text: "Ignoriert Disadvantage bei Agility-Würfen." },
+            { name: "Danger Sense", badge: "Goblin", badgeType: "poison", text: "1x pro Rast 1 Stress -> Gegner in Very Close muss Angriff gegen dich/Verbündeten neu würfeln." },
+            { name: "Well-Read", badge: "Loreborne", badgeType: "arcane", text: "Advantage auf Geschichte, Kultur oder Politik prominenter Personen/Orte." }
+          ],
+          domainCards: [
+            { name: "Umbral Veil", badge: "Dread · Lvl 1", badgeType: "blood", text: "1x pro Rast 1 Stress -> Token in Höhe GM-Fear auf Karte; nach Angriff auf dich Token ausgeben für je -1 aufs Gegner-Ergebnis (verfallen am Szenenende)." },
+            { name: "Vicious Entangle", badge: "Sage · Lvl 1", badgeType: "poison", text: "Spellcast Roll gegen Ziel in Far -> 1d8+1 phy Schaden + Restrained; +1 Hope für weiteres Ziel in Very Close (Restrained)." }
+          ],
+          storyNotes: [
+            "Unermüdliche Suche nach der perfekten Formel für einen nicht-magischen Sprengstoff (Ketzerei für die blaue Akademie)."
           ]
         },
 
         // ---------------------------------------------------------------------
-        // 3. FLY VIBORA / FLORINE (Sarah)
+        // CHARAKTER 3: FLY VIBORA / FLORINE (Sarah)
         // ---------------------------------------------------------------------
         fly: {
           name: "Fly Vibora (Florine)",
           player: "Sarah",
+          level: "Level 2 (Tier 2)",
           subtitle: "Katari (W) · Slyborne · Assassine (Poisoners Guild)",
+          patron: "Mafia aus Alta Gracia (schwarz/rot/blau)",
           quickStats: [
             { label: "Evasion", value: "12", style: "gold" },
-            { label: "HP", value: "5", style: "" },
+            { label: "HP", value: "5", style: "blood" },
             { label: "Rüstung", value: "3", style: "" },
             { label: "Schwellen", value: "6 / 13", style: "" },
-            { label: "Spellcast", value: "Knowledge +1", style: "petrol" }
+            { label: "Spellcast", value: "Knowledge +1", style: "arcane" }
           ],
           traits: [
             { de: "Beweglichkeit", en: "Agility", mod: "+2" },
@@ -862,191 +1051,275 @@
             { de: "Ausstrahlung", en: "Presence", mod: "0" },
             { de: "Wissen", en: "Knowledge", mod: "+1", spellcast: true }
           ],
-          domainCards: [
-            {
-              name: "Uncanny Disguise",
-              badge: "Midnight · Lvl 1",
-              badgeType: "purple",
-              text: "Wenige Minuten Vorbereitung + 1 Stress -> Gestalt eines beliebigen Humanoiden. Vorteil auf Presence-Würfe gegen Prüfung. Tokens = Spellcast-Attribut. Jede Aktion verbraucht 1 Token; nach dem letzten fällt die Verkleidung."
-            },
-            {
-              name: "Get Back Up",
-              badge: "Blade · Lvl 1",
-              badgeType: "danger",
-              text: "Bei Severe Damage 1 Stress markieren -> Schwere des Schadens um eine Stufe (Threshold) reduzieren."
-            }
-          ],
-          classFeatures: [
-            {
-              name: "Deadly Determination",
-              badge: "Hope Feature",
-              badgeType: "gold",
-              text: "3 Hope ausgeben, um 2 Stress zu klären."
-            },
-            {
-              name: "Assassinen-Fähigkeiten",
-              badge: "Klasse",
-              badgeType: "petrol",
-              text: "Marked for Death & Get In & Get Out."
-            },
-            {
-              name: "Toxic Concoctions",
-              badge: "Poisoners Guild",
-              badgeType: "success",
-              text: "1 Stress markieren -> 1W4+1 Token auf diese Karte (verfallen bei langer Rast). Bei erfolgreichem Waffenangriff 1 Token ausgeben für ein Gift: Ghost Petal (Ziel vorübergehend Vulnerable), Grave Spore (Ziel markiert 1 Stress), Leech Weed (+1W6 Extraschaden)."
-            }
+          experiences: [
+            { name: "(An)schleichen", text: "Unbemerkt bewegen." },
+            { name: "Stimmen imitieren", text: "Fremde Stimmen täuschend echt nachmachen." }
           ],
           equipment: [
-            { label: "Primärwaffe", text: "Broadsword (W8 physisch | Reliable: +1 auf Angriffswürfe)" },
-            { label: "Sekundärwaffe", text: "Shortsword (W8 physisch | Paired: +2 Schaden auf Angriffe der Primärwaffe in Melee)" },
-            { label: "Rüstung", text: "Leather Armor (Schwellenwerte 6 / 13, Armor Score 3)" },
-            { label: "Klassengegenstand", text: "Verrostete Klinge mit einer Insignie" },
-            { label: "Inventar & Notizen", text: "Hier Mafia-Ausrüstung, Gifte & Beute eintragen." }
+            { label: "Broadsword (Primärwaffe)", text: "Agility | Melee | 1d8 phy | Einhändig | Reliable (+1 auf Angriffswürfe)." },
+            { label: "Shortsword (Sekundärwaffe)", text: "Agility | Melee | 1d8 phy | Einhändig | Paired (+2 Schaden für Primärwaffe im Nahkampf)." },
+            { label: "Leather Armor", text: "Schwellenwerte 6 / 13 · Armor Score 3." },
+            { label: "Klassengegenstand", text: "Verrostete Klinge mit einer Insignie (Anker für die Nightblood-Waffe!)." }
           ],
-          background: [
-            { name: "Katari – Feline Instincts", badge: "Abstammung", text: "Bei Agility-Wurf 2 Hope ausgeben, um den Hope-Würfel neu zu würfeln." },
-            { name: "Katari – Retracting Claws", badge: "Abstammung", text: "Agility-Wurf, um ein Ziel in Nahkampfreichweite (Melee) vorübergehend Vulnerable zu machen." },
-            { name: "Slyborne – Scoundrel", badge: "Gemeinschaft", text: "Vorteil bei Verhandlungen mit Kriminellen, Lügen erkennen oder Verstecke finden." },
-            { name: "(An)schleichen & Stimmen imitieren", badge: "Erfahrungen", text: "Spezialisiert auf lautloses Vorgehen und das Nachahmen von Stimmen." }
+          bladeArtifact: {
+            title: "Erwachende Klinge (Nightblood-Konzept)",
+            statusBadge: "Konzept fertig · Lvl-2-Werte noch offen",
+            introOptions: [
+              { label: "Option A (Favorit)", text: "Ihre bestehende \"verrostete Klinge mit Insignie\" erwacht. Der Rost ist eine versiegelnde Kruste (Blei/alchemistischer Schlamm), die durch Vohars Chemikalien, Gift oder die Nähe zur Roten Reliquie abplatzt." },
+              { label: "Option B", text: "Beute aus dem Roten Pilgerlager vor den Toren." },
+              { label: "Option C", text: "Vergifteter Mafia-Auftrag (schweres Rauchquarz-Paket: \"Im Sumpf versenken, NIEMALS ziehen!\")." },
+              { label: "Option D", text: "Fundstück in Vohars Kläranlage (in ein bleiummanteltes Abflussrohr geschweißt)." }
+            ],
+            personality: [
+              "Kein böser Dämon, sondern ein mächtiges, kindlich-naives Bewusstsein mit einem falsch verstandenen Befehl (z. B. \"Reinige die Verdorbenen\" oder \"Bestrafe alle Lügner\") — völlig ohne Sinn für Kontext (Malkus' Notlüge = genauso \"verdorben\" wie ein Inquisitor).",
+              "Kontrast zur Assassinin: Plappert telepathisch in den unpassendsten Schleich-Momenten dazwischen (\"Ziehen wir mich jetzt? Der da vorne sieht sehr böse aus!\").",
+              "Scheide als Sicherheitsriegel (Blei / Rauchquarz): Solange sie steckt, nur schwer und flüsternd. Erst das Ziehen entfesselt Macht & Preis."
+            ],
+            drawbacks: [
+              { name: "Mentaler Tunnelblick (Knowledge & Instinct)", text: "Das Einflüstern vernebelt rationales Denken -> starker Malus auf Knowledge UND Instinct (übersieht Fallen, Flankierungen, Hinterhalte)." },
+              { name: "Wegstecken-Wurf (Knowledge)", text: "Um die Klinge freiwillig wieder wegzustecken (solange Gegner/\"Verdorbene\" in Sichtweite sind), muss Fly einen Knowledge-Wurf schaffen – durch den Malus drängt die Klinge sie mechanisch dazu, weiterzukämpfen." },
+              { name: "Mentaler Kater", text: "Der Knowledge-Malus bleibt nach dem Kampf bis zur nächsten Rast (Short/Long Rest) bestehen (ausgelaugt in Sozial-/Ermittlungsphasen)." },
+              { name: "Ressourcen- & Lebenshunger", text: "Trinkt im gezogenen Zustand aktiv an Fly (Stress, Hope, Gift-Tokens aus Toxic Concoctions, im Extremfall HP)." },
+              { name: "Tödlich für Heimlichkeit", text: "Beim Ziehen quillt schwarzer, öliger Rauch hervor / unnatürliches Summen -> unbemerktes Agieren unmöglich." },
+              { name: "Anziehungspunkt für Theokratie", text: "Hinterlässt magische Signatur, die Vampire & Inquisition auf Fly aufmerksam macht." }
+            ]
+          },
+          classFeatures: [
+            { name: "Deadly Determination", badge: "Hope Feature", badgeType: "gold", text: "3 Hope -> 2 Stress klären." },
+            { name: "Marked for Death", badge: "Klasse", badgeType: "blood", text: "Bei erfolgreichem Waffenangriff 1 Stress -> Ziel markieren (+d4 Schaden pro Tier; max. 1 Ziel; endet bei Tod, Rast oder wenn GM Tier-Fear ausgibt)." },
+            { name: "Get In & Get Out", badge: "Klasse", badgeType: "arcane", text: "1 Hope -> GM nach schnellem/unauffälligem Weg rein/raus fragen; nächster Wurf damit hat Advantage." },
+            { name: "Toxic Concoctions", badge: "Poisoners Guild", badgeType: "poison", text: "1 Stress -> 1d4+1 Gift-Token (verfallen bei langer Rast). Bei erfolgreichem Waffenangriff 1 Token ausgeben: Ghost Petal (Ziel vorübergehend Vulnerable) · Grave Spore (Ziel markiert 1 Stress) · Leech Weed (+1d6 Zusatzschaden)." }
           ],
-          gmNotes: [
-            "Mafia-Mitglied (schwarz/rot/blau) aus Alta Gracia. Auftrag: Klären, wer die Mafia-Leichen im Sumpf stiehlt.",
-            "Kontakte in Barroazul: Miguel (Schrotthändler) & Raúl (Späher). Rauchquarz dient als Unterwelt-Erkennungszeichen."
+          ancestryCommunity: [
+            { name: "Feline Instincts", badge: "Katari", badgeType: "gold", text: "Bei Agility-Wurf 2 Hope -> Hope-Würfel neu würfeln." },
+            { name: "Retracting Claws", badge: "Katari", badgeType: "blood", text: "Agility-Wurf im Nahkampf -> Ziel vorübergehend Vulnerable." },
+            { name: "Scoundrel", badge: "Slyborne", badgeType: "arcane", text: "Advantage beim Verhandeln mit Kriminellen, Lügen erkennen & Verstecke finden." }
+          ],
+          domainCards: [
+            { name: "Uncanny Disguise", badge: "Midnight · Lvl 1", badgeType: "arcane", text: "Nach kurzer Vorbereitung 1 Stress -> Fassade eines bekannten Humanoiden; Advantage auf Presence gegen Prüfung; Token = Spellcast Trait (Knowledge), je 1 Token pro Aktion, danach fällt Verkleidung." },
+            { name: "Get Back Up", badge: "Blade · Lvl 1", badgeType: "blood", text: "Bei Severe Damage 1 Stress markieren -> Schadensschwere um 1 Stufe (Threshold) reduzieren." }
           ]
         }
       },
 
       // -----------------------------------------------------------------------
-      // 4. QUESTS, GEGENSTÄNDE, ORTE & LANGFRISTIGES
+      // TAB 4: QUESTS, SCHWARZES BRETT, BOSS-WERTE & LANGFRISTIGES
       // -----------------------------------------------------------------------
       questsTab: {
-        activeQuests: [
-          {
-            title: "Vohars Experimente & Knallgeräusche im Sumpf",
-            status: "HAUPTQUEST",
-            badgeType: "gold",
-            desc: "Alte Pumpstation im Sumpf von Barroazul. Ursache der Explosionen sind Vohars CO2-Druckventile (Kalkstein + Säure)."
-          },
-          {
-            title: "Gestohlene Mafia-Leichen im Sumpf",
-            status: "AKTIV",
-            badgeType: "danger",
-            desc: "Flys Auftrag aus Alta Gracia: Herausfinden, wer die entsorgten Leichen aus dem Sumpf entwendet."
-          },
-          {
-            title: "Schwarzes Brett: Siegelring des Hauses Mendoza",
-            status: "NEBENQUEST",
-            badgeType: "petrol",
-            desc: "Kontor / Don Valerio de Mendoza. Offiziell geht es um einen gestohlenen Siegelring (Vorwand für den gestohlenen Leichnam seines Sohnes)."
-          }
+        mainQuest: {
+          title: "Das Geheimnis von Haus Mendoza & Vohar",
+          pretext: "Offizieller Vorwand (Aushang 4): Gestohlener gusseiserner Siegelring mit blutrotem Rubin aus der Andachtskammer (Belohnung: Schwerer Sack Gold + politische Protektion).",
+          truth: "Wahre Aufgabe (GM-Info): Vor 6 Tagen wurde der Leichnam von Valerios Sohn Galeno de Mendoza gestohlen. Valerio (Stufe-6 Wordsmith Barde, Highborne, arbeitet meist nachts) verdächtigt den verstoßenen Tidekin-Anatom Vohar, den er vor Monaten heimlich bezahlte, um Galeno zurückzuholen. Galeno existiert nun als qualvolles Reanimated-Konstrukt in Vohars alter Pumpstation."
+        },
+        voharBoss: {
+          name: "Vohar, der Klempner-Nekromant",
+          tier: "Tier 1 · Solo / Social Hybrid",
+          stats: [
+            { label: "Difficulty", value: "13", style: "gold" },
+            { label: "Phys. Thresh", value: "8 / 15", style: "" },
+            { label: "Sozial Thresh", value: "6 / 12", style: "arcane" },
+            { label: "HP", value: "7", style: "blood" },
+            { label: "Stress", value: "5", style: "" }
+          ],
+          attack: "+3 Toxische Säure-Pistole (Far, 1W10+2 mag)",
+          experiences: "Klempner-Nekromantie +3 · Verstoßener Anatom +2",
+          features: [
+            { name: "Relentless (2)", text: "Kann bis zu 2x pro GM-Zug ins Spotlight genommen werden." },
+            { name: "Genialitäts-Komplex", text: "Presence-Wurf ≤ 14 -> PC markiert 1 Stress." },
+            { name: "Überdruck-Explosion", text: "1 Stress · Very Close Agility Reaction -> 2W8 mag (Erfolg: halber Schaden)." },
+            { name: "Erhebt euch!", text: "1x/Szene 1 Stress -> 1W2 Schlauch-Zombies (Diff 8, HP 1, Minion 3, 2 phy)." },
+            { name: "Feige Flucht", text: "Bei halben HP W6: 4+ Flucht, sonst +1 Fear." }
+          ],
+          socialVictory: "Mafia-Erpressung (Fly/Malkus: Presence/Instinct) oder Wissenschaftliche Demontage (Silvia: Knowledge) gegen Diff 13."
+        },
+        noticeBoard: [
+          { status: "Aktiv", badgeType: "gold", title: "Aushang 4: Diskretes Gesuch", text: "Don Valerio de Mendoza – Vorwand Siegelring (Kontor / private Audienz)." },
+          { status: "Offen", badgeType: "arcane", title: "Aushang 1: Prozessions-Sänftenträger gesucht", text: "Santa Brisa Delegation, Prior Beltrán de Orellana; mind. 1,90 m, keine Hörner/Schwänze/Krallen; 1 Handvoll Gold." },
+          { status: "Offen", badgeType: "arcane", title: "Aushang 2: Bestienstall ausmisten", text: "Javier, Fuhrknecht; 3 Tage, 1 Handvoll Gold + Eintopf." },
+          { status: "Offen", badgeType: "arcane", title: "Aushang 3: 12 Eichenstühle fürs Archiv", text: "Balthasar Galdós; 3 Handvoll Gold minus 1 Handvoll Abgabe." },
+          { status: "Erledigt", badgeType: "poison", title: "Aushang 5: Verlorener Sporenbeutel", text: "Lucia, Fungril-Heilerin – bereits abgegeben & belohnt!" }
         ],
         questItems: [
-          { name: "Gusseiserner Siegelring mit Rubin", desc: "Gesucht von Don Valerio de Mendoza (Wappen des Hauses Mendoza)." },
-          { name: "Rauchquarz", desc: "Unterwelt-Erkennungszeichen für Geschäfte mit der Slyborne-Mafia." },
-          { name: "Sumpf-Wundsalbe & Gold", desc: "Belohnung von der Fungril-Heilerin Lucia." }
+          "Gestohlener Leichnam Galeno / Reanimated-Konstrukt",
+          "Sonnen-Reliquie der Roten Delegation",
+          "Gabriels Pakt-Ring (Göttersprache)",
+          "Flys verrostete Klinge (versiegelt)",
+          "Metallteile aus dem Sumpf (Vohars geplatzte Ventile)"
         ],
         questNpcs: [
-          { name: "Don Valerio de Mendoza", role: "Lokalpolitiker · Barde 6", desc: "Sucht offiziell seinen Ring, deckt heimlich Vohar wegen seines toten Sohnes." },
-          { name: "Vohar", role: "Tidekin-Magier · Klempner-Nekromant", desc: "Verstoßener Gelehrter in der alten Pumpstation im Sumpf." },
-          { name: "Galeno de Mendoza", role: "Reanimated", desc: "Toter Sohn von Don Valerio, von Vohar pneumatisch verkabelt." },
-          { name: "Miguel & Raúl", role: "Mafia-Kontakte", desc: "Flys Ansprechpartner in Barroazul (Schrotthändler & Späher)." }
+          { name: "Don Valerio de Mendoza", role: "Wordsmith Lvl 6", text: "Absicherung: Privilege, My Land My Rules, Wachen 1d4+1, Thought Delver, Tell No Lies, Arcane Door/Teleport." },
+          { name: "Vohar", role: "Verschmutzter Tidekin", text: "Verstoßener Anatom & Klempner-Nekromant in der alten Pumpstation." },
+          { name: "Prior Beltrán de Orellana & Sacerdotisa Valeriana Cruz", role: "Rote Delegation", text: "Leiten das Pilgerlager aus Santa Brisa vor den Toren." },
+          { name: "Miguel", role: "Mafia-Kontakt", text: "Katari · Schmuggel-Koordinator (getarnt als Schrottsammler)." },
+          { name: "Gustav", role: "Ribbet-Fischer", text: "Beobachtet Gruppe mit Guckglas & schreibt Briefe an Schwippschwager Rodrigo in Azcanta." }
         ],
-        locations: [
-          { name: "Barroazul", desc: "\"Blauer Schlamm\", ~1.500 Einw., neue Kläranlage aus schwarzem Metall, verrottende alte Pumpstationen im Sumpf." },
-          { name: "Alta Gracia", desc: "\"Hohe Gnade\", ~2.500 Einw., Startstadt, Mafia-Hochburg & Sitz der Poisoners Guild." },
-          { name: "Azcanta", desc: "Blaue Hauptstadt, Akademiezentrum, Heimat von Gustavs Schwippschwager Rodrigo." },
-          { name: "Santa Brisa", desc: "Rote Metropole, Herkunft der Pilger-Prozession." }
-        ],
-        longTerm: [
-          "Silvias Forschung nach nicht-magischem Sprengstoff (Ketzerei-Gefahr bei der blauen Akademie).",
-          "Malkus' Pakt mit Gabriel (Ausspionieren der Göttersprache Deutsch).",
-          "Prozession aus Santa Brisa & die wachsamen Augen der Blauen Inquisition.",
-          "Gustavs Briefe an seinen Schwippschwager Rodrigo in Azcanta."
+        longTermThreads: [
+          "Silvias nicht-magischer Sprengstoff (Ketzerei für den Blauen Kult).",
+          "Gabriels Vokabel-Sammlung (Dämon lernt systematisch die Sprache der fünf Vampirgötter!).",
+          "Flys Mafia-Verbindung nach Alta Gracia & Erwachen der Klinge.",
+          "Die Rote Prozession aus Santa Brisa (3 Vampire + 40–50 Diener vor den Toren) & mögliche Ermittlungen der Blauen Inquisition (z. B. Inquisidor Mayor Lorenzo de Alcántara)."
         ]
       },
 
       // -----------------------------------------------------------------------
-      // 5. AKTUELLES GEBIET & EIGENE NAMENSLISTE
+      // TAB 5: GEBIET (BARROAZUL), SCHAUPLÄTZE & EINWOHNER-NAMENSLISTE
       // -----------------------------------------------------------------------
       regionTab: {
         environment: {
-          currentLocation: "Barroazul & angrenzendes Sumpfgebiet",
-          atmosphere: "Feuchte, schwere Luft; Geruch nach Schlamm, Rost, Ammoniak und alchemistischen Filtern. Im Hintergrund das rhythmische Hämmern der neuen Wasserkläranlage; nachts gelegentliches Zischen aus dem Sumpf.",
-          landmarks: "Neue Wasserkläranlage · Gasthaus \"Zum Zischenden Kupfer\" · Sicker-Markt · Verrottende alte Pumpstationen im Sumpf.",
-          gmTip: "Kühle Pragmatik (blau) trifft auf korruptes Wegsehen (schwarz). Bürger stehen unter dem Druck theokratischer Quoten."
+          title: "Barroazul („Blauer Schlamm“)",
+          population: "~1.500 Einwohner (+ ca. 30 ansässige blau-schwarze Vampire nach 50:1-Gesetz).",
+          summary: "Forschungs- und Klärstadt im Sumpf an der Grenze zwischen Blauem (Efaro: Logik, Wissenschaft) und Schwarzem Kult (Erebia: Industrie, Pragmatismus, Egoismus).",
+          atmosphere: "Feuchte, nach Chemikalien und Sumpfschlamm riechende Luft; gehetzte, pragmatische Bürger unter hartem Quoten-Druck; stilles Wegsehen bei Slyborne-Schmuggel.",
+          currentEvent: "Lautes, fackelerleuchtetes Pilgerlager der Roten Delegation aus Santa Brisa (3 rote Vampire + 40–50 fanatische Kultisten/Sänftenträger mit prunkvollem rotem Hauptzelt und Sonnen-Reliquie)."
         },
-        // Hier kannst du im Code auf GitHub beliebig viele Personen für das aktuelle Gebiet eintragen:
-        npcsInArea: [
-          { name: "Rosa (Platzhalter-Beispiel)", role: "Wirtin im \"Zum Zischenden Kupfer\" – kennt den lokalen Klatsch." },
-          { name: "Gustav (Platzhalter-Beispiel)", role: "Ribbet-Fischer im Sumpf – norddeutscher Schnack, schreibt Briefe an Rodrigo." }
+        locations: [
+          { name: "Gasthaus „Zum Zischenden Kupfer“", text: "Wirtin Rosa · Treffpunkt für Klatsch & Rast." },
+          { name: "Marktplatz (Mercado), Schwarzes Brett & Eisensilos", text: "Zentraler Umschlagplatz & offizielle Aushänge." },
+          { name: "Kirche (Iglesia)", text: "Guter Ort für Malkus, um Priestern in der Göttersprache zu lauschen!" },
+          { name: "Neue Wasserkläranlage & Alchemistische Pumpwerke", text: "Chef-Ingenieur Victor Blanco." },
+          { name: "Akademie-Campus / Loreborne-Enklave", text: "Gelehrte unter Dr. Elena Rostro." },
+          { name: "Karawanen-Raststätte „Eisenjoch“", text: "Transport-Bestien & Fuhrknecht Javier." },
+          { name: "Sicker-Becken & Versteckter Schrein", text: "Quacksalberin Lucia (Fungril)." },
+          { name: "Alte Pumpstation im Sumpf", text: "Vohars Versteck, 5 Zugänge, kleiner Hafen im Norden." }
+        ],
+        residents: [
+          // Lokalpolitiker
+          { name: "Don Valerio de Mendoza", group: "Lokalpolitiker", desc: "Mensch/Elf · Wichtigster Nicht-Vampir-Politiker, Wordsmith Barde 6." },
+          { name: "Galeno de Mendoza", group: "Lokalpolitiker", desc: "Reanimated · Valerios toter Sohn in Vohars Pumpstation." },
+          { name: "Magistrat Ramón Vega", group: "Lokalpolitiker", desc: "Zwerg · Pragmatischer, mürrischer Quoten-Verwalter." },
+          { name: "Senadora Isadora Cortez", group: "Lokalpolitiker", desc: "Drakona/Mensch · Handelsverträge mit Alta Gracia." },
+          { name: "Balthasar Galdós", group: "Lokalpolitiker", desc: "Ober-Archivar · Sucht 12 Eichenstühle (Aushang 3)." },
+          // Gelehrte (Loreborne)
+          { name: "Dr. Elena Rostro", group: "Gelehrte (Loreborne)", desc: "Elf · Leiterin der Akademie-Enklave." },
+          { name: "Mateo Solis", group: "Gelehrte (Loreborne)", desc: "Gnom · Übermüdeter Assistent für Wasserproben." },
+          { name: "Beatriz Navarro", group: "Gelehrte (Loreborne)", desc: "Aetheris/Mensch · Konservative Alchemistin." },
+          { name: "Victor Blanco", group: "Gelehrte (Loreborne)", desc: "Clank · Hydraulik-Chef der neuen Kläranlage." },
+          { name: "Silas Varo", group: "Gelehrte (Loreborne)", desc: "Mensch · Arroganter Anatom (verstieß Vohar)." },
+          // Unterwelt (Slyborne)
+          { name: "Miguel", group: "Unterwelt (Slyborne)", desc: "Katari · Schmuggel-Koordinator (getarnt als Schrottsammler)." },
+          { name: "Raúl", group: "Unterwelt (Slyborne)", desc: "Simiah/Goblin · Späher & Straßendieb." },
+          // Bürger & Arbeiter
+          { name: "Rosa", group: "Bürger & Arbeiter", desc: "Firbolg/Mensch · Wirtin im „Zum Zischenden Kupfer“." },
+          { name: "Carlos", group: "Bürger & Arbeiter", desc: "Earthkin · Kupferschmied." },
+          { name: "Javier", group: "Bürger & Arbeiter", desc: "Ork · Fuhrknecht am Bestienstall." },
+          { name: "Inés", group: "Bürger & Arbeiter", desc: "Tidekin · Marktfrau." },
+          { name: "Carmen", group: "Bürger & Arbeiter", desc: "Zwerg · Mechanikerin." },
+          { name: "Tomás", group: "Bürger & Arbeiter", desc: "Mensch · Bestechlicher Wachmann." },
+          { name: "Lucia", group: "Bürger & Arbeiter", desc: "Fungril · Quacksalberin / Heilerin." },
+          { name: "Maria", group: "Bürger & Arbeiter", desc: "Halbling · Bäuerin." },
+          { name: "Gustav", group: "Bürger & Arbeiter", desc: "Ribbet · Neugieriger Sumpf-Fischer mit magischem Guckglas." },
+          // Rote Delegation (Gäste)
+          { name: "Prior Beltrán de Orellana", group: "Rote Delegation (Gäste)", desc: "Anführer der Prozession aus Santa Brisa (sucht Sänftenträger)." },
+          { name: "Sacerdotisa Valeriana Cruz", group: "Rote Delegation (Gäste)", desc: "Priesterin der Roten Delegation." },
+          { name: "2–3 Blut-Kuratoren", group: "Rote Delegation (Gäste)", desc: "Begleiten die Pilger und überwachen die Reinheit." },
+          { name: "3 Rote Vampire", group: "Rote Delegation (Gäste)", desc: "Hohe Würdenträger im prunkvollen roten Hauptzelt." }
         ]
       }
     };
 
     // =========================================================================
-    // APP-LOGIK (AB HIER MUSST DU NICHTS ÄNDERN)
+    // APP-LOGIK & LOCALSTORAGE-PERSISTENZ (AB HIER NICHTS ÄNDERN NÖTIG)
     // =========================================================================
     const STORAGE_KEYS = {
-      fear: "osmieen_gm_fear_v1",
-      localNpcs: "osmieen_gm_local_npcs_v1"
+      fear: "osmieen_gm_fear_v2",
+      ringState: "osmieen_gm_ring_v2",
+      bladeState: "osmieen_gm_blade_v2",
+      localNpcs: "osmieen_gm_local_npcs_v2"
     };
 
     let currentTab = "malkus";
     let allExpanded = false;
+    let lastRingRoll = null; // { d6, d12, isHit }
+    let residentSearch = "";
+    let residentGroupFilter = "ALLE";
 
-    // --- Fear Counter ---
+    // --- HTML-Escaping ---
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // --- Storage Helpers ---
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignorieren, falls Private-Mode blockiert
+      }
+    }
+
+    // --- 1. FEAR COUNTER ---
     const fearValueEl = document.getElementById("fear-value");
     let fearCount = parseInt(localStorage.getItem(STORAGE_KEYS.fear) || "0", 10);
     if (isNaN(fearCount) || fearCount < 0) fearCount = 0;
 
     function updateFearUI() {
       fearValueEl.textContent = fearCount;
-      localStorage.setItem(STORAGE_KEYS.fear, String(fearCount));
+      try { localStorage.setItem(STORAGE_KEYS.fear, String(fearCount)); } catch (e) {}
     }
 
     document.getElementById("fear-minus").addEventListener("click", () => {
-      if (fearCount > 0) {
-        fearCount--;
-        updateFearUI();
-      }
+      if (fearCount > 0) { fearCount--; updateFearUI(); }
     });
-
     document.getElementById("fear-plus").addEventListener("click", () => {
-      fearCount++;
-      updateFearUI();
+      fearCount++; updateFearUI();
+    });
+    document.getElementById("fear-reset").addEventListener("click", () => {
+      fearCount = 0; updateFearUI();
     });
     updateFearUI();
 
-    // --- Lokale Schnell-Notizen (NSCs im Gebiet) ---
-    function getLocalNpcs() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.localNpcs);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
+    // --- 2. RING STATE (MALKUS) ---
+    function getRingState() {
+      const def = {
+        slot1: "",
+        slot2: "",
+        learned: [
+          { word: "", effect: "" },
+          { word: "", effect: "" },
+          { word: "", effect: "" }
+        ]
+      };
+      const loaded = loadJson(STORAGE_KEYS.ringState, def);
+      if (!Array.isArray(loaded.learned) || loaded.learned.length !== 3) {
+        loaded.learned = def.learned;
       }
+      return loaded;
     }
 
-    function saveLocalNpcs(list) {
-      localStorage.setItem(STORAGE_KEYS.localNpcs, JSON.stringify(list));
+    // --- 3. BLADE STATE (FLY) ---
+    function getBladeState() {
+      return loadJson(STORAGE_KEYS.bladeState, { drawn: false, notes: "" });
     }
 
-    // --- HTML-Helfer ---
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    // --- 4. SPONTAN-NSCS (GEBIET) ---
+    function getLocalNpcs() {
+      return loadJson(STORAGE_KEYS.localNpcs, []);
     }
 
-    function createAccordion(title, innerHtml, openByDefault = false) {
+    // --- AKKORDEON-BAUSTEIN ---
+    function createAccordion(title, innerHtml, options = {}) {
+      const { open = false, badge = "", badgeType = "gold", dotClass = "", extraClass = "" } = options;
       return `
-        <section class="accordion-item ${openByDefault ? "open" : ""}">
-          <button class="accordion-trigger" type="button" aria-expanded="${openByDefault}">
+        <section class="accordion-item ${open ? "open" : ""} ${extraClass}">
+          <button class="accordion-trigger" type="button" aria-expanded="${open}">
             <span class="accordion-title-wrap">
-              <span class="accordion-dot"></span>
+              <span class="accordion-dot ${dotClass}"></span>
               <span>${escapeHtml(title)}</span>
+              ${badge ? `<span class="badge badge-${badgeType}">${escapeHtml(badge)}</span>` : ""}
             </span>
             <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <polyline points="6 9 12 15 18 9"></polyline>
@@ -1059,9 +1332,148 @@
       `;
     }
 
-    // --- Renderer: Charakterseite ---
+    // --- RENDERER: MALKUS' PAKT-RING MODUL ---
+    function renderRingModule(ring) {
+      const state = getRingState();
+      const filledCount = (state.slot1.trim() ? 1 : 0) + (state.slot2.trim() ? 1 : 0);
+      const stressText = filledCount === 0
+        ? "0 Stress-Druck — Ring ist leer & unauffällig."
+        : filledCount === 1
+          ? "1 Stress zum Unterdrücken nötig (1 Wort im Ring)!"
+          : "2 Stress zum Unterdrücken nötig (RING VOLL — strahlt stark)!";
+
+      const rollHtml = lastRingRoll ? `
+        <div class="roll-result-box ${lastRingRoll.isHit ? "hit" : "echo"}">
+          <div class="info-block-header">
+            <span class="info-title">1W6: ${lastRingRoll.d6} · ${lastRingRoll.isHit ? "DAS WORT GREIFT! (3–6)" : "HOHLES ECHO (1–2)"}</span>
+            <span class="badge ${lastRingRoll.isHit ? "badge-gold" : "badge-muted"}">${lastRingRoll.isHit ? "W12: " + lastRingRoll.d12 : "Kein Effekt"}</span>
+          </div>
+          <p class="info-text">
+            ${lastRingRoll.isHit
+              ? `<strong>${escapeHtml(ring.d12Table[lastRingRoll.d12 - 1].word)}</strong> — ${escapeHtml(ring.d12Table[lastRingRoll.d12 - 1].effect)}`
+              : "Magisch passiert nichts, aber Gabriel hat das Wort trotzdem gehört."}
+          </p>
+        </div>
+      ` : "";
+
+      const d12RowsHtml = ring.d12Table.map(row => `
+        <div class="d12-row ${lastRingRoll && lastRingRoll.isHit && lastRingRoll.d12 === row.roll ? "rolled" : ""}">
+          <span class="d12-num">${row.roll}</span>
+          <div><strong>${escapeHtml(row.word)}</strong> ${escapeHtml(row.effect)}</div>
+        </div>
+      `).join("");
+
+      const quotesHtml = ring.gabrielQuotes.map(q => `
+        <div class="info-block">
+          <p class="info-text" style="color: var(--text-primary); font-style: italic;">${escapeHtml(q.en)}</p>
+          <p class="info-text" style="margin-top: 4px; color: var(--accent-gold);">${escapeHtml(q.de)}</p>
+        </div>
+      `).join("");
+
+      return `
+        <div class="info-block gold-box">
+          <div class="info-block-header"><span class="info-title">Einstiegs-Hook & Hintergrund</span></div>
+          <p class="info-text">${escapeHtml(ring.hook)}</p>
+        </div>
+
+        <h3 class="sub-heading">Aktuell im Ring gespeicherte Wörter (Max. 2 Slots)</h3>
+        <div class="grid-2">
+          <input id="ring-slot-1" class="form-input" type="text" placeholder="Slot 1 (z.B. Götterwort...)" value="${escapeHtml(state.slot1)}" />
+          <input id="ring-slot-2" class="form-input" type="text" placeholder="Slot 2 (z.B. Götterwort...)" value="${escapeHtml(state.slot2)}" />
+        </div>
+        <div id="ring-stress-meter" class="stress-meter level-${filledCount}">
+          <span>${escapeHtml(stressText)}</span>
+          <span class="badge ${filledCount === 2 ? "badge-blood" : filledCount === 1 ? "badge-gold" : "badge-poison"}">${filledCount} / 2</span>
+        </div>
+
+        <h3 class="sub-heading">Interaktiver SL-Würfler</h3>
+        <button id="ring-roll-btn" class="btn btn-gold" type="button">🎲 Wort aussprechen (1W6 + 1W12 würfeln)</button>
+        <div id="ring-roll-output">${rollHtml}</div>
+
+        <h3 class="sub-heading">Vokabelheft — Gelernte Wörter (Limit Lvl 2: 3)</h3>
+        <p class="info-text">${escapeHtml(ring.longTermRule)}</p>
+        ${state.learned.map((item, i) => `
+          <div class="vocab-row">
+            <input class="form-input ring-learned-word" data-idx="${i}" type="text" placeholder="Wort ${i + 1}" value="${escapeHtml(item.word)}" />
+            <input class="form-input ring-learned-effect" data-idx="${i}" type="text" placeholder="Gemerkte Wirkung..." value="${escapeHtml(item.effect)}" />
+          </div>
+        `).join("")}
+
+        <h3 class="sub-heading">Speicher-, Stress- & Ablaufregeln</h3>
+        <ul class="bullet-list">
+          <li><strong>Speicher:</strong> ${escapeHtml(ring.storageRules)}</li>
+          <li><strong>Stress-Druck:</strong> ${escapeHtml(ring.stressRules)}</li>
+          ${ring.castSteps.map((s, idx) => `<li><strong>Schritt ${idx + 1}:</strong> ${escapeHtml(s)}</li>`).join("")}
+        </ul>
+
+        <h3 class="sub-heading">Gabriels Zwischenruf-Vorlagen (bei Fear)</h3>
+        ${quotesHtml}
+
+        <h3 class="sub-heading">W12-Effekttabelle (Sprache der Götter)</h3>
+        <div class="d12-table">${d12RowsHtml}</div>
+      `;
+    }
+
+    // --- RENDERER: FLYS KLINGE MODUL ---
+    function renderBladeModule(blade) {
+      const state = getBladeState();
+      const warningHtml = state.drawn ? `
+        <div class="info-block warn">
+          <div class="info-block-header">
+            <span class="info-title">⚠️ KLINGE GEZOGEN — AKTIVE WARNHINWEISE</span>
+            <span class="badge badge-blood">Aktiv</span>
+          </div>
+          <ul class="bullet-list" style="margin-top: 6px;">
+            <li><strong>Tunnelblick:</strong> Starker Malus auf <strong>Knowledge & Instinct</strong> (übersieht Fallen/Hinterhalte).</li>
+            <li><strong>Heimlichkeit unmöglich:</strong> Schwarzer, öliger Rauch & unnatürliches Summen!</li>
+            <li><strong>Wegstecken:</strong> Erfordert <strong>Knowledge-Wurf</strong> (mit Malus!), solange Gegner in Sichtweite sind.</li>
+            <li><strong>Hunger & Kater:</strong> Trinkt Stress/Hope/Gift-Tokens/HP; Knowledge-Malus bleibt bis zur nächsten Rast!</li>
+          </ul>
+        </div>
+      ` : `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">Status: In der Scheide (Blei / Rauchquarz)</span>
+            <span class="badge badge-poison">Gedämpft</span>
+          </div>
+          <p class="info-text">Die Klinge ist schwer und flüstert nur telepathisch dazwischen. Erst das Ziehen entfesselt Macht & Preis.</p>
+        </div>
+      `;
+
+      return `
+        <div class="blade-toggle-wrap">
+          <button id="blade-sheathed-btn" class="blade-state-btn ${!state.drawn ? "active-sheathed" : ""}" type="button">In Scheide (gedämpft)</button>
+          <button id="blade-drawn-btn" class="blade-state-btn ${state.drawn ? "active-drawn" : ""}" type="button">⚔️ Gezogen (Aktiv!)</button>
+        </div>
+        ${warningHtml}
+
+        <h3 class="sub-heading">SL-Notizfeld (Finale Lvl-2-Werte / Name)</h3>
+        <textarea id="blade-notes-input" class="form-textarea" placeholder="Hier später finalen Namen, Schaden, Feature & Trigger der Klinge notieren (wird lokal gespeichert)...">${escapeHtml(state.notes)}</textarea>
+
+        <h3 class="sub-heading">Große Nachteile & Mechanik-Konzept</h3>
+        ${blade.drawbacks.map(d => `
+          <div class="info-block">
+            <div class="info-block-header"><span class="info-title">${escapeHtml(d.name)}</span></div>
+            <p class="info-text">${escapeHtml(d.text)}</p>
+          </div>
+        `).join("")}
+
+        <h3 class="sub-heading">Persönlichkeit & Rollenspiel-Flair</h3>
+        <ul class="bullet-list">
+          ${blade.personality.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
+        </ul>
+
+        <h3 class="sub-heading">Einbringungs-Optionen</h3>
+        <ul class="bullet-list">
+          ${blade.introOptions.map(o => `<li><strong>${escapeHtml(o.label)}:</strong> ${escapeHtml(o.text)}</li>`).join("")}
+        </ul>
+      `;
+    }
+
+    // --- RENDERER: CHARAKTERSEITE ---
     function renderCharacterPage(charKey) {
       const c = CAMPAIGN_DATA.characters[charKey];
+
       const quickStatsHtml = c.quickStats.map(s => `
         <div class="stat-box">
           <span class="stat-label">${escapeHtml(s.label)}</span>
@@ -1079,17 +1491,17 @@
             </div>
           `).join("")}
         </div>
+        <h3 class="sub-heading">Erfahrungen (Experiences)</h3>
+        <ul class="bullet-list">
+          ${c.experiences.map(e => `<li><strong>${escapeHtml(e.name)}:</strong> ${escapeHtml(e.text)}</li>`).join("")}
+        </ul>
       `;
 
-      const domainHtml = c.domainCards.map(d => `
-        <div class="info-block">
-          <div class="info-block-header">
-            <span class="info-title">${escapeHtml(d.name)}</span>
-            <span class="badge badge-${d.badgeType || "purple"}">${escapeHtml(d.badge)}</span>
-          </div>
-          <p class="info-text">${escapeHtml(d.text)}</p>
-        </div>
-      `).join("");
+      const equipHtml = `
+        <ul class="bullet-list">
+          ${c.equipment.map(e => `<li><strong>${escapeHtml(e.label)}:</strong> ${escapeHtml(e.text)}</li>`).join("")}
+        </ul>
+      `;
 
       const featuresHtml = c.classFeatures.map(f => `
         <div class="info-block">
@@ -1101,27 +1513,47 @@
         </div>
       `).join("");
 
-      const equipHtml = `
-        <ul class="bullet-list">
-          ${c.equipment.map(e => `<li><strong>${escapeHtml(e.label)}:</strong> ${escapeHtml(e.text)}</li>`).join("")}
-        </ul>
-      `;
-
-      const bgHtml = c.background.map(b => `
+      const domainHtml = c.domainCards.map(d => `
         <div class="info-block">
           <div class="info-block-header">
-            <span class="info-title">${escapeHtml(b.name)}</span>
-            <span class="badge badge-petrol">${escapeHtml(b.badge)}</span>
+            <span class="info-title">${escapeHtml(d.name)}</span>
+            <span class="badge badge-${d.badgeType || "arcane"}">${escapeHtml(d.badge)}</span>
           </div>
-          <p class="info-text">${escapeHtml(b.text)}</p>
+          <p class="info-text">${escapeHtml(d.text)}</p>
         </div>
       `).join("");
 
-      const gmHtml = `
-        <ul class="bullet-list">
-          ${c.gmNotes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
-        </ul>
-      `;
+      const ancestryHtml = c.ancestryCommunity.map(a => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${escapeHtml(a.name)}</span>
+            <span class="badge badge-${a.badgeType || "gold"}">${escapeHtml(a.badge)}</span>
+          </div>
+          <p class="info-text">${escapeHtml(a.text)}</p>
+        </div>
+      `).join("");
+
+      let specialArtifactAccordion = "";
+      if (charKey === "malkus" && c.ringArtifact) {
+        specialArtifactAccordion = createAccordion(
+          c.ringArtifact.title,
+          renderRingModule(c.ringArtifact),
+          { open: true, badge: c.ringArtifact.statusBadge, badgeType: "gold", dotClass: "", extraClass: "highlight-artifact" }
+        );
+      } else if (charKey === "fly" && c.bladeArtifact) {
+        const bladeState = getBladeState();
+        specialArtifactAccordion = createAccordion(
+          c.bladeArtifact.title,
+          renderBladeModule(c.bladeArtifact),
+          { open: true, badge: bladeState.drawn ? "GEZOGEN!" : c.bladeArtifact.statusBadge, badgeType: bladeState.drawn ? "blood" : "gold", dotClass: "blood", extraClass: "highlight-blood" }
+        );
+      }
+
+      const storyAccordion = c.storyNotes ? createAccordion(
+        "Motivation & Story-Notizen",
+        `<ul class="bullet-list">${c.storyNotes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}</ul>`,
+        { dotClass: "poison" }
+      ) : "";
 
       return `
         <div class="page-toolbar">
@@ -1134,64 +1566,93 @@
 
         <div class="char-hero">
           <div class="char-hero-top">
-            <span class="badge badge-petrol">Spielercharakter</span>
-            <span class="player-pill">Spieler: ${escapeHtml(c.player)}</span>
+            <span class="badge badge-arcane">${escapeHtml(c.level)}</span>
+            <span class="badge badge-gold">Spieler: ${escapeHtml(c.player)}</span>
           </div>
+          <p class="info-text" style="margin-bottom: 10px;">${escapeHtml(c.patron)}</p>
           <div class="quick-stats-grid">${quickStatsHtml}</div>
         </div>
 
         <div class="accordion-list">
-          ${createAccordion("1. Attribute (Traits)", traitsHtml, true)}
-          ${createAccordion("2. Domain-Karten", domainHtml)}
-          ${createAccordion("3. Klassen- & Subklassenfähigkeiten", featuresHtml)}
-          ${createAccordion("4. Ausrüstung, Waffen & Inventar", equipHtml)}
-          ${createAccordion("5. Abstammung, Gemeinschaft & Erfahrungen", bgHtml)}
-          ${createAccordion("6. SL-Notizen & Story", gmHtml)}
+          ${specialArtifactAccordion}
+          ${createAccordion("Attribute (Traits) & Erfahrungen", traitsHtml, { open: charKey === "silvia", dotClass: "arcane" })}
+          ${createAccordion("Domain-Karten", domainHtml, { badge: String(c.domainCards.length), badgeType: "blood", dotClass: "blood" })}
+          ${createAccordion("Klassen- & Subklassenfähigkeiten", featuresHtml, { dotClass: "gold" })}
+          ${createAccordion("Waffen, Rüstung & Inventar", equipHtml, { dotClass: "poison" })}
+          ${createAccordion("Abstammung & Gemeinschaft", ancestryHtml, { dotClass: "arcane" })}
+          ${storyAccordion}
         </div>
       `;
     }
 
-    // --- Renderer: Quests-Seite ---
+    // --- RENDERER: QUESTS-TAB ---
     function renderQuestsPage() {
       const q = CAMPAIGN_DATA.questsTab;
 
-      const activeHtml = q.activeQuests.map(item => `
+      const mainQuestHtml = `
+        <div class="info-block gold-box">
+          <div class="info-block-header"><span class="info-title">${escapeHtml(q.mainQuest.title)}</span><span class="badge badge-gold">Hauptquest</span></div>
+          <p class="info-text">${escapeHtml(q.mainQuest.pretext)}</p>
+        </div>
+        <div class="info-block warn">
+          <div class="info-block-header"><span class="info-title">Wahre Aufgabe (GM-Info)</span><span class="badge badge-blood">Geheim</span></div>
+          <p class="info-text">${escapeHtml(q.mainQuest.truth)}</p>
+        </div>
+      `;
+
+      const v = q.voharBoss;
+      const bossHtml = `
+        <div class="quick-stats-grid" style="margin-top: 10px;">
+          ${v.stats.map(s => `
+            <div class="stat-box">
+              <span class="stat-label">${escapeHtml(s.label)}</span>
+              <span class="stat-val ${s.style || ""}">${escapeHtml(s.value)}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">Angriff & Erfahrungen</span></div>
+          <p class="info-text"><strong>Angriff:</strong> ${escapeHtml(v.attack)}<br/><strong>Exp:</strong> ${escapeHtml(v.experiences)}</p>
+        </div>
+        <ul class="bullet-list">
+          ${v.features.map(f => `<li><strong>${escapeHtml(f.name)}:</strong> ${escapeHtml(f.text)}</li>`).join("")}
+        </ul>
+        <div class="info-block gold-box">
+          <div class="info-block-header"><span class="info-title">Soziale Siege (Non-Lethal)</span><span class="badge badge-arcane">Diff 13</span></div>
+          <p class="info-text">${escapeHtml(v.socialVictory)}</p>
+        </div>
+      `;
+
+      const boardHtml = q.noticeBoard.map(n => `
         <div class="info-block">
           <div class="info-block-header">
-            <span class="info-title">${escapeHtml(item.title)}</span>
-            <span class="badge badge-${item.badgeType || "gold"}">${escapeHtml(item.status)}</span>
+            <span class="info-title">${escapeHtml(n.title)}</span>
+            <span class="badge badge-${n.badgeType}">${escapeHtml(n.status)}</span>
           </div>
-          <p class="info-text">${escapeHtml(item.desc)}</p>
+          <p class="info-text">${escapeHtml(n.text)}</p>
         </div>
       `).join("");
 
-      const itemsHtml = q.questItems.map(i => `
-        <div class="info-block">
-          <div class="info-block-header"><span class="info-title">${escapeHtml(i.name)}</span></div>
-          <p class="info-text">${escapeHtml(i.desc)}</p>
-        </div>
-      `).join("");
-
-      const npcsHtml = q.questNpcs.map(n => `
-        <div class="info-block">
-          <div class="info-block-header">
-            <span class="info-title">${escapeHtml(n.name)}</span>
-            <span class="badge badge-petrol">${escapeHtml(n.role)}</span>
+      const itemsNpcsHtml = `
+        <h3 class="sub-heading">Questgegenstände</h3>
+        <ul class="bullet-list">
+          ${q.questItems.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
+        </ul>
+        <h3 class="sub-heading">Wichtige Quest-NSCs</h3>
+        ${q.questNpcs.map(n => `
+          <div class="info-block">
+            <div class="info-block-header">
+              <span class="info-title">${escapeHtml(n.name)}</span>
+              <span class="badge badge-arcane">${escapeHtml(n.role)}</span>
+            </div>
+            <p class="info-text">${escapeHtml(n.text)}</p>
           </div>
-          <p class="info-text">${escapeHtml(n.desc)}</p>
-        </div>
-      `).join("");
-
-      const locsHtml = q.locations.map(l => `
-        <div class="info-block">
-          <div class="info-block-header"><span class="info-title">${escapeHtml(l.name)}</span></div>
-          <p class="info-text">${escapeHtml(l.desc)}</p>
-        </div>
-      `).join("");
+        `).join("")}
+      `;
 
       const longTermHtml = `
         <ul class="bullet-list">
-          ${q.longTerm.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+          ${q.longTermThreads.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
         </ul>
       `;
 
@@ -1199,110 +1660,136 @@
         <div class="page-toolbar">
           <div>
             <h1 class="page-heading">Quests & Kampagne</h1>
-            <p class="page-subtitle">Aktive Aufträge, Loot, NSCs & Handlungsstränge</p>
+            <p class="page-subtitle">Aktive Aufträge, Schwarzes Brett & Boss-Werte</p>
           </div>
           <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
         </div>
 
         <div class="accordion-list">
-          ${createAccordion("Aktive Quests", activeHtml, true)}
-          ${createAccordion("Questgegenstände & Gruppen-Loot", itemsHtml)}
-          ${createAccordion("Wichtige Quest-Charaktere", npcsHtml)}
-          ${createAccordion("Orte (Überblick)", locsHtml)}
-          ${createAccordion("Langfristige Handlungsstränge", longTermHtml)}
+          ${createAccordion("Aktive Hauptquest — Haus Mendoza & Vohar", mainQuestHtml, { open: true, badge: "Aktiv", badgeType: "gold", extraClass: "highlight-artifact" })}
+          ${createAccordion("Boss-Kurzwerte: " + v.name, bossHtml, { badge: v.tier, badgeType: "blood", dotClass: "blood", extraClass: "highlight-blood" })}
+          ${createAccordion("Schwarzes Brett von Barroazul", boardHtml, { badge: "5 Aushänge", badgeType: "arcane", dotClass: "arcane" })}
+          ${createAccordion("Questgegenstände & Wichtige Quest-NSCs", itemsNpcsHtml, { dotClass: "poison" })}
+          ${createAccordion("Langfristige Kampagnen-Fäden", longTermHtml, { dotClass: "gold" })}
         </div>
       `;
     }
 
-    // --- Renderer: Gebiet-Seite ---
+    // --- RENDERER: GEBIET-TAB ---
+    function renderResidentsListHtml() {
+      const residents = CAMPAIGN_DATA.regionTab.residents;
+      const query = residentSearch.trim().toLowerCase();
+
+      const filtered = residents.filter(r => {
+        const matchesGroup = residentGroupFilter === "ALLE" || r.group === residentGroupFilter;
+        const matchesText = !query || r.name.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query) || r.group.toLowerCase().includes(query);
+        return matchesGroup && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        return `<p class="info-text" style="margin-top: 10px;">Keine Einwohner für diesen Filter gefunden.</p>`;
+      }
+
+      // Gruppiert ausgeben
+      const groups = {};
+      filtered.forEach(r => {
+        if (!groups[r.group]) groups[r.group] = [];
+        groups[r.group].push(r);
+      });
+
+      return Object.keys(groups).map(groupName => `
+        <h3 class="sub-heading">${escapeHtml(groupName)} (${groups[groupName].length})</h3>
+        ${groups[groupName].map(r => `
+          <div class="info-block">
+            <div class="info-block-header"><span class="info-title">${escapeHtml(r.name)}</span></div>
+            <p class="info-text">${escapeHtml(r.desc)}</p>
+          </div>
+        `).join("")}
+      `).join("");
+    }
+
     function renderRegionPage() {
       const r = CAMPAIGN_DATA.regionTab;
       const env = r.environment;
       const localNpcs = getLocalNpcs();
 
       const envHtml = `
-        <div class="info-block">
-          <div class="info-block-header"><span class="info-title">Aktueller Ort</span></div>
-          <p class="info-text">${escapeHtml(env.currentLocation)}</p>
+        <div class="info-block gold-box">
+          <div class="info-block-header"><span class="info-title">${escapeHtml(env.title)}</span><span class="badge badge-arcane">~1.500 Einw.</span></div>
+          <p class="info-text"><strong>Bevölkerung:</strong> ${escapeHtml(env.population)}<br/>${escapeHtml(env.summary)}</p>
         </div>
         <div class="info-block">
           <div class="info-block-header"><span class="info-title">Atmosphäre & Sinne</span></div>
           <p class="info-text">${escapeHtml(env.atmosphere)}</p>
         </div>
-        <div class="info-block">
-          <div class="info-block-header"><span class="info-title">Markante Punkte</span></div>
-          <p class="info-text">${escapeHtml(env.landmarks)}</p>
-        </div>
-        <div class="info-block">
-          <div class="info-block-header"><span class="info-title">SL-Hinweis</span></div>
-          <p class="info-text">${escapeHtml(env.gmTip)}</p>
+        <div class="info-block warn">
+          <div class="info-block-header"><span class="info-title">Aktuelles Ereignis vor den Toren</span><span class="badge badge-blood">Rote Delegation</span></div>
+          <p class="info-text">${escapeHtml(env.currentEvent)}</p>
         </div>
       `;
 
-      const staticNpcsHtml = r.npcsInArea.map(p => `
+      const locsHtml = r.locations.map(l => `
         <div class="info-block">
-          <div class="info-block-header"><span class="info-title">${escapeHtml(p.name)}</span></div>
-          <p class="info-text">${escapeHtml(p.role)}</p>
+          <div class="info-block-header"><span class="info-title">${escapeHtml(l.name)}</span></div>
+          <p class="info-text">${escapeHtml(l.text)}</p>
         </div>
       `).join("");
 
-      const dynamicNpcsHtml = localNpcs.map((p, idx) => `
-        <div class="local-npc-item">
-          <div>
-            <div class="info-title">${escapeHtml(p.name)} <span class="badge badge-petrol">Lokal</span></div>
-            <p class="info-text">${escapeHtml(p.role)}</p>
-          </div>
-          <button class="delete-btn" data-delete-idx="${idx}" type="button" aria-label="Eintrag löschen">×</button>
+      const uniqueGroups = [...new Set(r.residents.map(x => x.group))];
+      const residentsHtml = `
+        <div class="filter-bar">
+          <input id="resident-search" class="form-input" type="search" placeholder="Einwohner suchen (Name, Volk, Rolle)..." value="${escapeHtml(residentSearch)}" />
+          <select id="resident-group" class="form-select">
+            <option value="ALLE" ${residentGroupFilter === "ALLE" ? "selected" : ""}>Alle Gruppen</option>
+            ${uniqueGroups.map(g => `<option value="${escapeHtml(g)}" ${residentGroupFilter === g ? "selected" : ""}>${escapeHtml(g)}</option>`).join("")}
+          </select>
         </div>
-      `).join("");
+        <div id="residents-list-container">${renderResidentsListHtml()}</div>
+      `;
 
-      const npcListHtml = `
-        ${staticNpcsHtml}
-        ${dynamicNpcsHtml}
-        <div class="hint-box">
-          Tipp: Feste Personen fürs Gebiet kannst du direkt in <strong>CAMPAIGN_DATA.regionTab.npcsInArea</strong> auf GitHub eintragen. Spontane NSCs am Tisch speicherst du einfach unten auf deinem Handy.
+      const localNpcsHtml = `
+        <form id="quick-npc-form" class="form-stack">
+          <input id="npc-name-input" class="form-input" type="text" placeholder="Name (z. B. Wache, Händler...)" required />
+          <input id="npc-role-input" class="form-input" type="text" placeholder="Kategorie / Volk / Ort" required />
+          <input id="npc-note-input" class="form-input" type="text" placeholder="Kurzbeschreibung / Notiz" />
+          <button class="btn btn-gold" type="submit">+ Spontan-NSC hinzufügen</button>
+        </form>
+        <div id="local-npcs-list">
+          ${localNpcs.length === 0
+            ? `<p class="info-text" style="margin-top: 10px;">Noch keine Spontan-NSCs gespeichert. Neue Einträge bleiben lokal auf deinem Smartphone erhalten.</p>`
+            : localNpcs.map((p, idx) => `
+              <div class="local-npc-item">
+                <div>
+                  <div class="info-title">${escapeHtml(p.name)} <span class="badge badge-arcane">${escapeHtml(p.role)}</span></div>
+                  ${p.note ? `<p class="info-text" style="margin-top: 3px;">${escapeHtml(p.note)}</p>` : ""}
+                </div>
+                <button class="delete-btn" data-delete-idx="${idx}" type="button" aria-label="NSC löschen">×</button>
+              </div>
+            `).join("")}
         </div>
       `;
 
       return `
         <div class="page-toolbar">
           <div>
-            <h1 class="page-heading">Aktuelles Gebiet</h1>
-            <p class="page-subtitle">Umgebung & Namensliste vor Ort</p>
+            <h1 class="page-heading">Gebiet: Barroazul</h1>
+            <p class="page-subtitle">Umgebung, Schauplätze & Einwohner-Namensliste</p>
           </div>
           <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
         </div>
 
         <div class="accordion-list">
-          ${createAccordion("Aktuelle Umgebungsbeschreibung", envHtml, true)}
-          ${createAccordion("Namensliste / Personen im Gebiet", npcListHtml, true)}
+          ${createAccordion("Umgebungsbeschreibung Barroazul", envHtml, { open: true, badge: "Blau/Schwarz", badgeType: "arcane", dotClass: "arcane" })}
+          ${createAccordion("Schauplätze in & um Barroazul", locsHtml, { badge: String(r.locations.length), badgeType: "gold", dotClass: "gold" })}
+          ${createAccordion("Einwohner-Namensliste (Durchsuchbar)", residentsHtml, { open: true, badge: String(r.residents.length), badgeType: "poison", dotClass: "poison" })}
+          ${createAccordion("Spontan-NSCs (Lokal auf Smartphone)", localNpcsHtml, { badge: String(localNpcs.length), badgeType: "arcane", dotClass: "arcane" })}
         </div>
-
-        <section class="quick-add-card">
-          <h2 class="quick-add-title">+ Schnell-Notiz / Person hinzufügen</h2>
-          <form id="quick-npc-form" class="form-row">
-            <input id="npc-name-input" class="form-input" type="text" placeholder="Name (z.B. Wirtin, Wache...)" required />
-            <input id="npc-role-input" class="form-input" type="text" placeholder="Rolle / kurze Notiz" required />
-            <button class="primary-btn" type="submit">Speichern</button>
-          </form>
-        </section>
       `;
     }
 
-    // --- Tab-Wechsel & Event-Binding ---
-    function renderApp() {
-      const container = document.getElementById("app-content");
-      allExpanded = false;
-
-      if (currentTab === "quests") {
-        container.innerHTML = renderQuestsPage();
-      } else if (currentTab === "gebiet") {
-        container.innerHTML = renderRegionPage();
-      } else {
-        container.innerHTML = renderCharacterPage(currentTab);
-      }
-
-      // Akkordeon-Klicks
+    // --- EVENT-BINDINGS NACH DEM RENDERN ---
+    function bindPageEvents(container) {
+      // Akkordeons
       container.querySelectorAll(".accordion-trigger").forEach(btn => {
         btn.addEventListener("click", () => {
           const item = btn.closest(".accordion-item");
@@ -1325,50 +1812,159 @@
         });
       }
 
-      // Schnell-Notiz Formular im Gebiet-Tab
+      // --- MALKUS RING EVENTS ---
+      const slot1Input = document.getElementById("ring-slot-1");
+      const slot2Input = document.getElementById("ring-slot-2");
+      if (slot1Input && slot2Input) {
+        const updateRingSlots = () => {
+          const state = getRingState();
+          state.slot1 = slot1Input.value;
+          state.slot2 = slot2Input.value;
+          saveJson(STORAGE_KEYS.ringState, state);
+
+          const filled = (state.slot1.trim() ? 1 : 0) + (state.slot2.trim() ? 1 : 0);
+          const meter = document.getElementById("ring-stress-meter");
+          if (meter) {
+            meter.className = "stress-meter level-" + filled;
+            const txt = filled === 0
+              ? "0 Stress-Druck — Ring ist leer & unauffällig."
+              : filled === 1
+                ? "1 Stress zum Unterdrücken nötig (1 Wort im Ring)!"
+                : "2 Stress zum Unterdrücken nötig (RING VOLL — strahlt stark)!";
+            const badgeCls = filled === 2 ? "badge-blood" : filled === 1 ? "badge-gold" : "badge-poison";
+            meter.innerHTML = `<span>${escapeHtml(txt)}</span><span class="badge ${badgeCls}">${filled} / 2</span>`;
+          }
+        };
+        slot1Input.addEventListener("input", updateRingSlots);
+        slot2Input.addEventListener("input", updateRingSlots);
+      }
+
+      // Gelernte Vokabeln speichern
+      container.querySelectorAll(".ring-learned-word, .ring-learned-effect").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const idx = parseInt(inp.getAttribute("data-idx"), 10);
+          const state = getRingState();
+          if (inp.classList.contains("ring-learned-word")) {
+            state.learned[idx].word = inp.value;
+          } else {
+            state.learned[idx].effect = inp.value;
+          }
+          saveJson(STORAGE_KEYS.ringState, state);
+        });
+      });
+
+      // Ring 1W6 + 1W12 Würfler
+      const rollBtn = document.getElementById("ring-roll-btn");
+      if (rollBtn) {
+        rollBtn.addEventListener("click", () => {
+          const d6 = Math.floor(Math.random() * 6) + 1;
+          const d12 = Math.floor(Math.random() * 12) + 1;
+          lastRingRoll = { d6, d12, isHit: d6 >= 3 };
+          renderApp(false);
+        });
+      }
+
+      // --- FLYS KLINGE EVENTS ---
+      const sheathedBtn = document.getElementById("blade-sheathed-btn");
+      const drawnBtn = document.getElementById("blade-drawn-btn");
+      if (sheathedBtn && drawnBtn) {
+        sheathedBtn.addEventListener("click", () => {
+          const s = getBladeState();
+          s.drawn = false;
+          saveJson(STORAGE_KEYS.bladeState, s);
+          renderApp(false);
+        });
+        drawnBtn.addEventListener("click", () => {
+          const s = getBladeState();
+          s.drawn = true;
+          saveJson(STORAGE_KEYS.bladeState, s);
+          renderApp(false);
+        });
+      }
+
+      const bladeNotes = document.getElementById("blade-notes-input");
+      if (bladeNotes) {
+        bladeNotes.addEventListener("input", () => {
+          const s = getBladeState();
+          s.notes = bladeNotes.value;
+          saveJson(STORAGE_KEYS.bladeState, s);
+        });
+      }
+
+      // --- GEBIET: EINWOHNER-SUCHE & FILTER ---
+      const searchInput = document.getElementById("resident-search");
+      const groupSelect = document.getElementById("resident-group");
+      const listContainer = document.getElementById("residents-list-container");
+      if (searchInput && groupSelect && listContainer) {
+        const updateList = () => {
+          residentSearch = searchInput.value;
+          residentGroupFilter = groupSelect.value;
+          listContainer.innerHTML = renderResidentsListHtml();
+        };
+        searchInput.addEventListener("input", updateList);
+        groupSelect.addEventListener("change", updateList);
+      }
+
+      // --- GEBIET: SPONTAN-NSC FORMULAR ---
       const quickForm = document.getElementById("quick-npc-form");
       if (quickForm) {
         quickForm.addEventListener("submit", (e) => {
           e.preventDefault();
-          const nameInput = document.getElementById("npc-name-input");
-          const roleInput = document.getElementById("npc-role-input");
-          const name = nameInput.value.trim();
-          const role = roleInput.value.trim();
+          const name = document.getElementById("npc-name-input").value.trim();
+          const role = document.getElementById("npc-role-input").value.trim();
+          const note = document.getElementById("npc-note-input").value.trim();
           if (!name || !role) return;
 
           const list = getLocalNpcs();
-          list.push({ name, role });
-          saveLocalNpcs(list);
-          renderApp();
+          list.unshift({ name, role, note });
+          saveJson(STORAGE_KEYS.localNpcs, list);
+          renderApp(false);
         });
       }
 
-      // Löschen-Buttons für lokale NSCs
       container.querySelectorAll("[data-delete-idx]").forEach(btn => {
         btn.addEventListener("click", () => {
           const idx = parseInt(btn.getAttribute("data-delete-idx"), 10);
           const list = getLocalNpcs();
           list.splice(idx, 1);
-          saveLocalNpcs(list);
-          renderApp();
+          saveJson(STORAGE_KEYS.localNpcs, list);
+          renderApp(false);
         });
       });
-
-      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    // Bottom-Navigation
+    // --- HAUPT-RENDER-FUNKTION ---
+    function renderApp(scrollToTop = true) {
+      const container = document.getElementById("app-content");
+      allExpanded = false;
+
+      if (currentTab === "quests") {
+        container.innerHTML = renderQuestsPage();
+      } else if (currentTab === "gebiet") {
+        container.innerHTML = renderRegionPage();
+      } else {
+        container.innerHTML = renderCharacterPage(currentTab);
+      }
+
+      bindPageEvents(container);
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+
+    // --- BOTTOM-NAVIGATION ---
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentTab = btn.getAttribute("data-tab");
-        renderApp();
+        renderApp(true);
       });
     });
 
     // Initiales Rendern
-    renderApp();
+    renderApp(true);
   </script>
 </body>
 </html>
