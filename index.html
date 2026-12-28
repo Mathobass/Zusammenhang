@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Osmieen · Daggerheart GM-Screen</title>
+  <style>
+    /* =========================================================================
+       DESIGN-TOKENS & FARBPALETTE (Dark-Fantasy / Magitech)
+       ========================================================================= */
+    :root {
+      --bg-main: #0e131b;
+      --bg-card: #161d29;
+      --bg-card-elevated: #1c2535;
+      --bg-input: #0b0f16;
+      --border-subtle: rgba(212, 163, 89, 0.16);
+      --border-strong: rgba(212, 163, 89, 0.35);
+
+      --accent-gold: #d4a359;
+      --accent-gold-soft: rgba(212, 163, 89, 0.14);
+      --accent-petrol: #38bdf8;
+      --accent-petrol-soft: rgba(56, 189, 248, 0.14);
+      --accent-danger: #f87171;
+      --accent-danger-soft: rgba(248, 113, 113, 0.14);
+      --accent-success: #4ade80;
+      --accent-success-soft: rgba(74, 222, 128, 0.14);
+      --accent-purple: #c084fc;
+      --accent-purple-soft: rgba(192, 132, 252, 0.14);
+
+      --text-primary: #edf2f7;
+      --text-secondary: #9fb0c7;
+      --text-muted: #6c7f99;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.32);
+
+      --header-height: 62px;
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       FIXIERTE KOPFZEILE & FEAR-COUNTER
+       ========================================================================= */
+    .app-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(14, 19, 27, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--accent-gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .fear-widget {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 6px;
+      flex-shrink: 0;
+    }
+
+    .fear-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-danger);
+      padding-left: 6px;
+    }
+
+    .fear-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .fear-btn:active {
+      transform: scale(0.92);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+    }
+
+    .fear-value {
+      min-width: 24px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       HAUPTBEREICH
+       ========================================================================= */
+    .app-main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: calc(var(--header-height) + 14px) 14px calc(var(--nav-height) + 26px);
+    }
+
+    .page-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .page-heading {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin: 2px 0 0;
+    }
+
+    .toggle-all-btn {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      color: var(--accent-petrol);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .toggle-all-btn:active {
+      transform: scale(0.96);
+      background: var(--accent-petrol-soft);
+    }
+
+    /* =========================================================================
+       CHARAKTER-HEADER & QUICK-STATS
+       ========================================================================= */
+    .char-hero {
+      background: linear-gradient(145deg, var(--bg-card) 0%, #121925 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .char-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .player-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    .quick-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-val.gold { color: var(--accent-gold); }
+    .stat-val.petrol { color: var(--accent-petrol); }
+
+    /* =========================================================================
+       AKKORDEON / DROPDOWN-KARTEN
+       ========================================================================= */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .accordion-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      padding: 14px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-trigger:active {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .accordion-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .accordion-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .accordion-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-gold);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    /* =========================================================================
+       INHALTS-BAUSTEINE (Traits, Karten, Listen, Badges)
+       ========================================================================= */
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .trait-card {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-sm);
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .trait-card.spellcast {
+      border-color: var(--accent-petrol);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .trait-name {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .trait-en {
+      display: block;
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .trait-mod {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .trait-card.spellcast .trait-mod {
+      color: var(--accent-petrol);
+    }
+
+    .info-block {
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-top: 10px;
+    }
+
+    .info-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .info-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .info-text {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-gold {
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      border-color: rgba(212, 163, 89, 0.35);
+    }
+
+    .badge-petrol {
+      color: var(--accent-petrol);
+      background: var(--accent-petrol-soft);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-danger {
+      color: var(--accent-danger);
+      background: var(--accent-danger-soft);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .badge-success {
+      color: var(--accent-success);
+      background: var(--accent-success-soft);
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .badge-purple {
+      color: var(--accent-purple);
+      background: var(--accent-purple-soft);
+      border-color: rgba(192, 132, 252, 0.35);
+    }
+
+    .bullet-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+    }
+
+    .bullet-list li {
+      margin-bottom: 6px;
+    }
+
+    .bullet-list strong {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       SCHNELL-NOTIZ FORMULAR IM GEBIET-TAB
+       ========================================================================= */
+    .quick-add-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quick-add-title {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-petrol);
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #d4a359 0%, #b8843b 100%);
+      color: #0e131b;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .local-npc-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .delete-btn {
+      background: var(--accent-danger-soft);
+      color: var(--accent-danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hint-box {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-left: 3px solid var(--accent-petrol);
+      background: rgba(56, 189, 248, 0.06);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* =========================================================================
+       FIXIERTE BOTTOM-NAVIGATION (5 TABS)
+       ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(14, 19, 27, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 2px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 1.9;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-gold);
+    }
+
+    .nav-btn.active svg {
+      filter: drop-shadow(0 0 6px rgba(212, 163, 89, 0.45));
+    }
+
+    @media (min-width: 640px) {
+      .quick-stats-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .traits-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .form-row {
+        flex-direction: row;
+      }
+      .primary-btn {
+        width: auto;
+        padding: 11px 18px;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIXIERTE KOPFZEILE -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-title">Osmieen · GM-Screen</span>
+      <span class="brand-sub">Daggerheart Dashboard</span>
+    </div>
+    <div class="fear-widget" aria-label="Daggerheart Fear Counter">
+      <span class="fear-label">Fear</span>
+      <button class="fear-btn" id="fear-minus" type="button" aria-label="Fear verringern">−</button>
+      <span class="fear-value" id="fear-value">0</span>
+      <button class="fear-btn" id="fear-plus" type="button" aria-label="Fear erhöhen">+</button>
+    </div>
+  </header>
+
+  <!-- HAUPTINHALT (WIRD PER JS GERENDERT) -->
+  <main class="app-main" id="app-content"></main>
+
+  <!-- FIXIERTE BOTTOM-NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Hauptnavigation">
+    <button class="nav-btn active" data-tab="malkus" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7l3-7z"/></svg>
+      <span>Malkus</span>
+    </button>
+    <button class="nav-btn" data-tab="silvia" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3h6m-5 0v5l-4.5 9A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.8-3L14 8V3"/></svg>
+      <span>Silvia</span>
+    </button>
+    <button class="nav-btn" data-tab="fly" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>
+      <span>Fly</span>
+    </button>
+    <button class="nav-btn" data-tab="quests" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Quests</span>
+    </button>
+    <button class="nav-btn" data-tab="gebiet" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+      <span>Gebiet</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // === HIER DEINE DATEN AKTUALISIEREN ===
+    // Du musst nur diesen Bereich auf GitHub bearbeiten, um Inventar, Quests,
+    // Werte, Umgebungsbeschreibungen oder Personen anzupassen!
+    // =========================================================================
+    const CAMPAIGN_DATA = {
+      characters: {
+        // ---------------------------------------------------------------------
+        // 1. MALKUS DELVIN (Vanessa)
+        // ---------------------------------------------------------------------
+        malkus: {
+          name: "Malkus Delvin",
+          player: "Vanessa",
+          subtitle: "Infernis (M) · Freeborne · Warlock (Pact of the Endless)",
+          quickStats: [
+            { label: "Evasion", value: "11", style: "gold" },
+            { label: "HP", value: "5", style: "" },
+            { label: "Rüstung", value: "3", style: "" },
+            { label: "Schwellen", value: "6 / 13", style: "" },
+            { label: "Spellcast", value: "Presence +2", style: "petrol" },
+            { label: "Start-Favor", value: "3", style: "gold" }
+          ],
+          traits: [
+            { de: "Beweglichkeit", en: "Agility", mod: "0" },
+            { de: "Stärke", en: "Strength", mod: "-1" },
+            { de: "Präzision", en: "Finesse", mod: "0" },
+            { de: "Instinkt", en: "Instinct", mod: "+1" },
+            { de: "Ausstrahlung", en: "Presence", mod: "+2", spellcast: true },
+            { de: "Wissen", en: "Knowledge", mod: "+1" }
+          ],
+          domainCards: [
+            {
+              name: "Voice of Dread",
+              badge: "Dread",
+              badgeType: "purple",
+              text: "Spellcast Roll gegen ein sichtbares Ziel. Bei Erfolg markiert das Ziel 1 Stress und ist vorübergehend gefesselt (temporarily Restrained)."
+            },
+            {
+              name: "Blighting Strike",
+              badge: "Dread",
+              badgeType: "purple",
+              text: "Spellcast Roll auf ein Ziel in ferner Reichweite (Far). Bei Erfolg magischer Schaden: 1W6+1 (mit Hope) oder 1W10+1 (mit Fear), jeweils mit Proficiency. Der nächste erfolgreiche Angriff des Ziels macht nur halben Schaden. Bei Fehlschlag: 1 Hope ausgeben oder 1 Stress markieren."
+            }
+          ],
+          classFeatures: [
+            {
+              name: "Patron's Boon",
+              badge: "Hope Feature",
+              badgeType: "gold",
+              text: "Bei einem Fehlschlag 3 Hope ausgeben, um den Wurf mit Vorteil (Advantage) zu wiederholen."
+            },
+            {
+              name: "Patron's Pact (Gabriel)",
+              badge: "Klasse",
+              badgeType: "petrol",
+              text: "Patron: Dämon Gabriel | Sphären: Geld (schätzen, handeln) & Mischief (schelmisch charismatisch). Vor einem passenden Aktionswurf 1 Favor ausgeben -> Patron-Würfel (W6, ab Lvl 5 W8) zum Ergebnis addieren."
+            },
+            {
+              name: "Favor (Gefallen)",
+              badge: "Ressource",
+              badgeType: "gold",
+              text: "Start mit 3 Favor. Bei Downtime Tribut zollen = +Spellcast-Trait Favor. Bei Erfolg mit Hope wahlweise 1 Favor statt Hope nehmen."
+            },
+            {
+              name: "Patron's Mantle",
+              badge: "Subklasse",
+              badgeType: "purple",
+              text: "1 Favor ausgeben -> Bonus auf Schadensschwellen in Höhe des Tiers + Vorteil auf Einschüchtern. Hält bis Severe Damage oder Szenenende."
+            },
+            {
+              name: "Deathless Embrace",
+              badge: "Subklasse",
+              badgeType: "purple",
+              text: "1x pro Rast beliebig viele Favor ausgeben -> gleiche Anzahl Patron-Würfel werfen; jede 4+ heilt 1 HP."
+            }
+          ],
+          equipment: [
+            { label: "Waffe", text: "Scepter (Presence | Far | 1W6 magisch | Zweihändig; Versatile: Presence, Melee, 1W8)" },
+            { label: "Rüstung", text: "Leather Armor (Schwellenwerte 6 / 13, Armor Score 3)" },
+            { label: "Klassengegenstand", text: "Unlösbarer Ring von Gabriel" },
+            { label: "Inventar & Notizen", text: "Hier laufendes Inventar, Münzen & gelernte Götterwörter eintragen." }
+          ],
+          background: [
+            { name: "Infernis – Dread Visage", badge: "Abstammung", text: "Furchteinflößendes Antlitz (Zähne/Nägel verlängern sich, Augenfarbe wechselt, Hörner verdrehen sich) bei Emotionen oder zum Einschüchtern." },
+            { name: "Freeborne – Unbound", badge: "Gemeinschaft", text: "1x pro Session einen Fear-Wurf in einen Hope-Wurf umwandeln." },
+            { name: "Schattenläufer", badge: "Erfahrung", text: "Stärkt Heimlichkeit und verborgene Aktivitäten." },
+            { name: "Akzentversteher", badge: "Erfahrung", text: "Akzente schnell zuordnen und ansatzweise nachmachen." }
+          ],
+          gmNotes: [
+            "Patron Gabriel spricht muttersprachlich Englisch und will über Malkus die \"Sprache der Götter\" (Deutsch – hart, unmelodiös, abgehackt) von Priestern ausspionieren."
+          ]
+        },
+
+        // ---------------------------------------------------------------------
+        // 2. SILVIA PEVEZ DE GUZMÁN (Mirco)
+        // ---------------------------------------------------------------------
+        silvia: {
+          name: "Silvia Pevez de Guzmán",
+          player: "Mirco",
+          subtitle: "Goblin (W, 1,0235 m / 1,035 m mit Ohren) · Loreborne · Witch (Moon)",
+          quickStats: [
+            { label: "Evasion", value: "11 (10+1)", style: "gold" },
+            { label: "HP", value: "6", style: "" },
+            { label: "Rüstung", value: "3", style: "" },
+            { label: "Schwellen", value: "5 / 11", style: "" },
+            { label: "Spellcast", value: "Instinct +2", style: "petrol" }
+          ],
+          traits: [
+            { de: "Beweglichkeit", en: "Agility", mod: "0" },
+            { de: "Stärke", en: "Strength", mod: "-1" },
+            { de: "Präzision", en: "Finesse", mod: "0" },
+            { de: "Instinkt", en: "Instinct", mod: "+2", spellcast: true },
+            { de: "Ausstrahlung", en: "Presence", mod: "+1" },
+            { de: "Wissen", en: "Knowledge", mod: "+1" }
+          ],
+          domainCards: [
+            {
+              name: "Umbral Veil",
+              badge: "Dread · Lvl 1",
+              badgeType: "purple",
+              text: "1x pro Rast 1 Stress markieren -> Token in Höhe der aktuellen GM-Fear auf die Karte legen. Nach einem Angriff auf dich beliebig viele Token ausgeben für je -1 auf das Ergebnis des Angreifers. Ungenutzte Token verfallen am Szenenende."
+            },
+            {
+              name: "Vicious Entangle",
+              badge: "Sage · Lvl 1",
+              badgeType: "success",
+              text: "Sage-Domänenkarte (genauen Kartentext bei Bedarf hier im Datenblock ergänzen)."
+            }
+          ],
+          classFeatures: [
+            {
+              name: "Witch's Charm",
+              badge: "Hope Feature",
+              badgeType: "gold",
+              text: "3 Hope ausgeben, um den fehlgeschlagenen Wurf eines Verbündeten in einen Erfolg mit Fear umzuwandeln."
+            },
+            {
+              name: "Night's Glamour",
+              badge: "Subklasse · Moon",
+              badgeType: "petrol",
+              text: "Zauberwurf (Schwierigkeit 13), um dich in eine Illusion zu hüllen. Vorteil auf Würfe mit dem illusorischen Aussehen. Gegner in \"Close\" müssen 1 Stress markieren, um dich anzugreifen. Fällt bei HP-Verlust oder Schaden austeilen (außer 1 Stress zahlen)."
+            }
+          ],
+          equipment: [
+            { label: "Waffe", text: "Dualstaff (Instinct | Far | 1W6+3 magisch | Zweihändig)" },
+            { label: "Rüstung", text: "Gambeson Armor (Schwellenwerte 5 / 11, Armor Score 3, Feature Flexible: +1 Evasion)" },
+            { label: "Klassengegenstand", text: "Kleines harmloses Haustier oder Wahrsagestein (Scrying Stone)" },
+            { label: "Inventar & Notizen", text: "Hier Laborutensilien, Proben, Sumpf-Wundsalbe etc. ergänzen." }
+          ],
+          background: [
+            { name: "Goblin – Surefooted", badge: "Abstammung", text: "Ignoriert Nachteil (Disadvantage) bei Agility-Würfen." },
+            { name: "Goblin – Danger Sense", badge: "Abstammung", text: "1x pro Rast 1 Stress markieren -> Gegner muss Angriff gegen dich oder Verbündeten in \"Very Close\" neu würfeln." },
+            { name: "Loreborne – Well-Read", badge: "Gemeinschaft", text: "Vorteil auf Würfe über Geschichte, Kultur oder Politik prominenter Personen/Orte." },
+            { name: "Experimentierfreudig", badge: "Erfahrung", text: "Offen für unkonventionelle, riskante Ansätze." },
+            { name: "Geschmackserfahren", badge: "Erfahrung", text: "Ausgeprägter Geschmackssinn (Zutaten/Gifte erkennen)." }
+          ],
+          gmNotes: [
+            "Wissenschaftlerin auf der Suche nach nicht-magischem Sprengstoff (von der blauen Akademie als Ketzerei verachtet).",
+            "Falsche Fährte: Knallgeräusche im Sumpf sind Vohars CO2-Ventile (Kalkstein + Säure), kein Salpeter."
+          ]
+        },
+
+        // ---------------------------------------------------------------------
+        // 3. FLY VIBORA / FLORINE (Sarah)
+        // ---------------------------------------------------------------------
+        fly: {
+          name: "Fly Vibora (Florine)",
+          player: "Sarah",
+          subtitle: "Katari (W) · Slyborne · Assassine (Poisoners Guild)",
+          quickStats: [
+            { label: "Evasion", value: "12", style: "gold" },
+            { label: "HP", value: "5", style: "" },
+            { label: "Rüstung", value: "3", style: "" },
+            { label: "Schwellen", value: "6 / 13", style: "" },
+            { label: "Spellcast", value: "Knowledge +1", style: "petrol" }
+          ],
+          traits: [
+            { de: "Beweglichkeit", en: "Agility", mod: "+2" },
+            { de: "Stärke", en: "Strength", mod: "-1" },
+            { de: "Präzision", en: "Finesse", mod: "+1" },
+            { de: "Instinkt", en: "Instinct", mod: "0" },
+            { de: "Ausstrahlung", en: "Presence", mod: "0" },
+            { de: "Wissen", en: "Knowledge", mod: "+1", spellcast: true }
+          ],
+          domainCards: [
+            {
+              name: "Uncanny Disguise",
+              badge: "Midnight · Lvl 1",
+              badgeType: "purple",
+              text: "Wenige Minuten Vorbereitung + 1 Stress -> Gestalt eines beliebigen Humanoiden. Vorteil auf Presence-Würfe gegen Prüfung. Tokens = Spellcast-Attribut. Jede Aktion verbraucht 1 Token; nach dem letzten fällt die Verkleidung."
+            },
+            {
+              name: "Get Back Up",
+              badge: "Blade · Lvl 1",
+              badgeType: "danger",
+              text: "Bei Severe Damage 1 Stress markieren -> Schwere des Schadens um eine Stufe (Threshold) reduzieren."
+            }
+          ],
+          classFeatures: [
+            {
+              name: "Deadly Determination",
+              badge: "Hope Feature",
+              badgeType: "gold",
+              text: "3 Hope ausgeben, um 2 Stress zu klären."
+            },
+            {
+              name: "Assassinen-Fähigkeiten",
+              badge: "Klasse",
+              badgeType: "petrol",
+              text: "Marked for Death & Get In & Get Out."
+            },
+            {
+              name: "Toxic Concoctions",
+              badge: "Poisoners Guild",
+              badgeType: "success",
+              text: "1 Stress markieren -> 1W4+1 Token auf diese Karte (verfallen bei langer Rast). Bei erfolgreichem Waffenangriff 1 Token ausgeben für ein Gift: Ghost Petal (Ziel vorübergehend Vulnerable), Grave Spore (Ziel markiert 1 Stress), Leech Weed (+1W6 Extraschaden)."
+            }
+          ],
+          equipment: [
+            { label: "Primärwaffe", text: "Broadsword (W8 physisch | Reliable: +1 auf Angriffswürfe)" },
+            { label: "Sekundärwaffe", text: "Shortsword (W8 physisch | Paired: +2 Schaden auf Angriffe der Primärwaffe in Melee)" },
+            { label: "Rüstung", text: "Leather Armor (Schwellenwerte 6 / 13, Armor Score 3)" },
+            { label: "Klassengegenstand", text: "Verrostete Klinge mit einer Insignie" },
+            { label: "Inventar & Notizen", text: "Hier Mafia-Ausrüstung, Gifte & Beute eintragen." }
+          ],
+          background: [
+            { name: "Katari – Feline Instincts", badge: "Abstammung", text: "Bei Agility-Wurf 2 Hope ausgeben, um den Hope-Würfel neu zu würfeln." },
+            { name: "Katari – Retracting Claws", badge: "Abstammung", text: "Agility-Wurf, um ein Ziel in Nahkampfreichweite (Melee) vorübergehend Vulnerable zu machen." },
+            { name: "Slyborne – Scoundrel", badge: "Gemeinschaft", text: "Vorteil bei Verhandlungen mit Kriminellen, Lügen erkennen oder Verstecke finden." },
+            { name: "(An)schleichen & Stimmen imitieren", badge: "Erfahrungen", text: "Spezialisiert auf lautloses Vorgehen und das Nachahmen von Stimmen." }
+          ],
+          gmNotes: [
+            "Mafia-Mitglied (schwarz/rot/blau) aus Alta Gracia. Auftrag: Klären, wer die Mafia-Leichen im Sumpf stiehlt.",
+            "Kontakte in Barroazul: Miguel (Schrotthändler) & Raúl (Späher). Rauchquarz dient als Unterwelt-Erkennungszeichen."
+          ]
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // 4. QUESTS, GEGENSTÄNDE, ORTE & LANGFRISTIGES
+      // -----------------------------------------------------------------------
+      questsTab: {
+        activeQuests: [
+          {
+            title: "Vohars Experimente & Knallgeräusche im Sumpf",
+            status: "HAUPTQUEST",
+            badgeType: "gold",
+            desc: "Alte Pumpstation im Sumpf von Barroazul. Ursache der Explosionen sind Vohars CO2-Druckventile (Kalkstein + Säure)."
+          },
+          {
+            title: "Gestohlene Mafia-Leichen im Sumpf",
+            status: "AKTIV",
+            badgeType: "danger",
+            desc: "Flys Auftrag aus Alta Gracia: Herausfinden, wer die entsorgten Leichen aus dem Sumpf entwendet."
+          },
+          {
+            title: "Schwarzes Brett: Siegelring des Hauses Mendoza",
+            status: "NEBENQUEST",
+            badgeType: "petrol",
+            desc: "Kontor / Don Valerio de Mendoza. Offiziell geht es um einen gestohlenen Siegelring (Vorwand für den gestohlenen Leichnam seines Sohnes)."
+          }
+        ],
+        questItems: [
+          { name: "Gusseiserner Siegelring mit Rubin", desc: "Gesucht von Don Valerio de Mendoza (Wappen des Hauses Mendoza)." },
+          { name: "Rauchquarz", desc: "Unterwelt-Erkennungszeichen für Geschäfte mit der Slyborne-Mafia." },
+          { name: "Sumpf-Wundsalbe & Gold", desc: "Belohnung von der Fungril-Heilerin Lucia." }
+        ],
+        questNpcs: [
+          { name: "Don Valerio de Mendoza", role: "Lokalpolitiker · Barde 6", desc: "Sucht offiziell seinen Ring, deckt heimlich Vohar wegen seines toten Sohnes." },
+          { name: "Vohar", role: "Tidekin-Magier · Klempner-Nekromant", desc: "Verstoßener Gelehrter in der alten Pumpstation im Sumpf." },
+          { name: "Galeno de Mendoza", role: "Reanimated", desc: "Toter Sohn von Don Valerio, von Vohar pneumatisch verkabelt." },
+          { name: "Miguel & Raúl", role: "Mafia-Kontakte", desc: "Flys Ansprechpartner in Barroazul (Schrotthändler & Späher)." }
+        ],
+        locations: [
+          { name: "Barroazul", desc: "\"Blauer Schlamm\", ~1.500 Einw., neue Kläranlage aus schwarzem Metall, verrottende alte Pumpstationen im Sumpf." },
+          { name: "Alta Gracia", desc: "\"Hohe Gnade\", ~2.500 Einw., Startstadt, Mafia-Hochburg & Sitz der Poisoners Guild." },
+          { name: "Azcanta", desc: "Blaue Hauptstadt, Akademiezentrum, Heimat von Gustavs Schwippschwager Rodrigo." },
+          { name: "Santa Brisa", desc: "Rote Metropole, Herkunft der Pilger-Prozession." }
+        ],
+        longTerm: [
+          "Silvias Forschung nach nicht-magischem Sprengstoff (Ketzerei-Gefahr bei der blauen Akademie).",
+          "Malkus' Pakt mit Gabriel (Ausspionieren der Göttersprache Deutsch).",
+          "Prozession aus Santa Brisa & die wachsamen Augen der Blauen Inquisition.",
+          "Gustavs Briefe an seinen Schwippschwager Rodrigo in Azcanta."
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // 5. AKTUELLES GEBIET & EIGENE NAMENSLISTE
+      // -----------------------------------------------------------------------
+      regionTab: {
+        environment: {
+          currentLocation: "Barroazul & angrenzendes Sumpfgebiet",
+          atmosphere: "Feuchte, schwere Luft; Geruch nach Schlamm, Rost, Ammoniak und alchemistischen Filtern. Im Hintergrund das rhythmische Hämmern der neuen Wasserkläranlage; nachts gelegentliches Zischen aus dem Sumpf.",
+          landmarks: "Neue Wasserkläranlage · Gasthaus \"Zum Zischenden Kupfer\" · Sicker-Markt · Verrottende alte Pumpstationen im Sumpf.",
+          gmTip: "Kühle Pragmatik (blau) trifft auf korruptes Wegsehen (schwarz). Bürger stehen unter dem Druck theokratischer Quoten."
+        },
+        // Hier kannst du im Code auf GitHub beliebig viele Personen für das aktuelle Gebiet eintragen:
+        npcsInArea: [
+          { name: "Rosa (Platzhalter-Beispiel)", role: "Wirtin im \"Zum Zischenden Kupfer\" – kennt den lokalen Klatsch." },
+          { name: "Gustav (Platzhalter-Beispiel)", role: "Ribbet-Fischer im Sumpf – norddeutscher Schnack, schreibt Briefe an Rodrigo." }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // APP-LOGIK (AB HIER MUSST DU NICHTS ÄNDERN)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      fear: "osmieen_gm_fear_v1",
+      localNpcs: "osmieen_gm_local_npcs_v1"
+    };
+
+    let currentTab = "malkus";
+    let allExpanded = false;
+
+    // --- Fear Counter ---
+    const fearValueEl = document.getElementById("fear-value");
+    let fearCount = parseInt(localStorage.getItem(STORAGE_KEYS.fear) || "0", 10);
+    if (isNaN(fearCount) || fearCount < 0) fearCount = 0;
+
+    function updateFearUI() {
+      fearValueEl.textContent = fearCount;
+      localStorage.setItem(STORAGE_KEYS.fear, String(fearCount));
+    }
+
+    document.getElementById("fear-minus").addEventListener("click", () => {
+      if (fearCount > 0) {
+        fearCount--;
+        updateFearUI();
+      }
+    });
+
+    document.getElementById("fear-plus").addEventListener("click", () => {
+      fearCount++;
+      updateFearUI();
+    });
+    updateFearUI();
+
+    // --- Lokale Schnell-Notizen (NSCs im Gebiet) ---
+    function getLocalNpcs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.localNpcs);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalNpcs(list) {
+      localStorage.setItem(STORAGE_KEYS.localNpcs, JSON.stringify(list));
+    }
+
+    // --- HTML-Helfer ---
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function createAccordion(title, innerHtml, openByDefault = false) {
+      return `
+        <section class="accordion-item ${openByDefault ? "open" : ""}">
+          <button class="accordion-trigger" type="button" aria-expanded="${openByDefault}">
+            <span class="accordion-title-wrap">
+              <span class="accordion-dot"></span>
+              <span>${escapeHtml(title)}</span>
+            </span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body">
+            ${innerHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Renderer: Charakterseite ---
+    function renderCharacterPage(charKey) {
+      const c = CAMPAIGN_DATA.characters[charKey];
+      const quickStatsHtml = c.quickStats.map(s => `
+        <div class="stat-box">
+          <span class="stat-label">${escapeHtml(s.label)}</span>
+          <span class="stat-val ${s.style || ""}">${escapeHtml(s.value)}</span>
+        </div>
+      `).join("");
+
+      const traitsHtml = `
+        <div class="traits-grid">
+          ${c.traits.map(t => `
+            <div class="trait-card ${t.spellcast ? "spellcast" : ""}">
+              <span class="trait-name">${escapeHtml(t.de)}</span>
+              <span class="trait-en">${escapeHtml(t.en)}${t.spellcast ? " ★" : ""}</span>
+              <span class="trait-mod">${escapeHtml(t.mod)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const domainHtml = c.domainCards.map(d => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${escapeHtml(d.name)}</span>
+            <span class="badge badge-${d.badgeType || "purple"}">${escapeHtml(d.badge)}</span>
+          </div>
+          <p class="info-text">${escapeHtml(d.text)}</p>
+        </div>
+      `).join("");
+
+      const featuresHtml = c.classFeatures.map(f => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${escapeHtml(f.name)}</span>
+            <span class="badge badge-${f.badgeType || "gold"}">${escapeHtml(f.badge)}</span>
+          </div>
+          <p class="info-text">${escapeHtml(f.text)}</p>
+        </div>
+      `).join("");
+
+      const equipHtml = `
+        <ul class="bullet-list">
+          ${c.equipment.map(e => `<li><strong>${escapeHtml(e.label)}:</strong> ${escapeHtml(e.text)}</li>`).join("")}
+        </ul>
+      `;
+
+      const bgHtml = c.background.map(b => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${escapeHtml(b.name)}</span>
+            <span class="badge badge-petrol">${escapeHtml(b.badge)}</span>
+          </div>
+          <p class="info-text">${escapeHtml(b.text)}</p>
+        </div>
+      `).join("");
+
+      const gmHtml = `
+        <ul class="bullet-list">
+          ${c.gmNotes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
+        </ul>
+      `;
+
+      return `
+        <div class="page-toolbar">
+          <div>
+            <h1 class="page-heading">${escapeHtml(c.name)}</h1>
+            <p class="page-subtitle">${escapeHtml(c.subtitle)}</p>
+          </div>
+          <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
+        </div>
+
+        <div class="char-hero">
+          <div class="char-hero-top">
+            <span class="badge badge-petrol">Spielercharakter</span>
+            <span class="player-pill">Spieler: ${escapeHtml(c.player)}</span>
+          </div>
+          <div class="quick-stats-grid">${quickStatsHtml}</div>
+        </div>
+
+        <div class="accordion-list">
+          ${createAccordion("1. Attribute (Traits)", traitsHtml, true)}
+          ${createAccordion("2. Domain-Karten", domainHtml)}
+          ${createAccordion("3. Klassen- & Subklassenfähigkeiten", featuresHtml)}
+          ${createAccordion("4. Ausrüstung, Waffen & Inventar", equipHtml)}
+          ${createAccordion("5. Abstammung, Gemeinschaft & Erfahrungen", bgHtml)}
+          ${createAccordion("6. SL-Notizen & Story", gmHtml)}
+        </div>
+      `;
+    }
+
+    // --- Renderer: Quests-Seite ---
+    function renderQuestsPage() {
+      const q = CAMPAIGN_DATA.questsTab;
+
+      const activeHtml = q.activeQuests.map(item => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${escapeHtml(item.title)}</span>
+            <span class="badge badge-${item.badgeType || "gold"}">${escapeHtml(item.status)}</span>
+          </div>
+          <p class="info-text">${escapeHtml(item.desc)}</p>
+        </div>
+      `).join("");
+
+      const itemsHtml = q.questItems.map(i => `
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">${escapeHtml(i.name)}</span></div>
+          <p class="info-text">${escapeHtml(i.desc)}</p>
+        </div>
+      `).join("");
+
+      const npcsHtml = q.questNpcs.map(n => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${escapeHtml(n.name)}</span>
+            <span class="badge badge-petrol">${escapeHtml(n.role)}</span>
+          </div>
+          <p class="info-text">${escapeHtml(n.desc)}</p>
+        </div>
+      `).join("");
+
+      const locsHtml = q.locations.map(l => `
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">${escapeHtml(l.name)}</span></div>
+          <p class="info-text">${escapeHtml(l.desc)}</p>
+        </div>
+      `).join("");
+
+      const longTermHtml = `
+        <ul class="bullet-list">
+          ${q.longTerm.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+        </ul>
+      `;
+
+      return `
+        <div class="page-toolbar">
+          <div>
+            <h1 class="page-heading">Quests & Kampagne</h1>
+            <p class="page-subtitle">Aktive Aufträge, Loot, NSCs & Handlungsstränge</p>
+          </div>
+          <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
+        </div>
+
+        <div class="accordion-list">
+          ${createAccordion("Aktive Quests", activeHtml, true)}
+          ${createAccordion("Questgegenstände & Gruppen-Loot", itemsHtml)}
+          ${createAccordion("Wichtige Quest-Charaktere", npcsHtml)}
+          ${createAccordion("Orte (Überblick)", locsHtml)}
+          ${createAccordion("Langfristige Handlungsstränge", longTermHtml)}
+        </div>
+      `;
+    }
+
+    // --- Renderer: Gebiet-Seite ---
+    function renderRegionPage() {
+      const r = CAMPAIGN_DATA.regionTab;
+      const env = r.environment;
+      const localNpcs = getLocalNpcs();
+
+      const envHtml = `
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">Aktueller Ort</span></div>
+          <p class="info-text">${escapeHtml(env.currentLocation)}</p>
+        </div>
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">Atmosphäre & Sinne</span></div>
+          <p class="info-text">${escapeHtml(env.atmosphere)}</p>
+        </div>
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">Markante Punkte</span></div>
+          <p class="info-text">${escapeHtml(env.landmarks)}</p>
+        </div>
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">SL-Hinweis</span></div>
+          <p class="info-text">${escapeHtml(env.gmTip)}</p>
+        </div>
+      `;
+
+      const staticNpcsHtml = r.npcsInArea.map(p => `
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">${escapeHtml(p.name)}</span></div>
+          <p class="info-text">${escapeHtml(p.role)}</p>
+        </div>
+      `).join("");
+
+      const dynamicNpcsHtml = localNpcs.map((p, idx) => `
+        <div class="local-npc-item">
+          <div>
+            <div class="info-title">${escapeHtml(p.name)} <span class="badge badge-petrol">Lokal</span></div>
+            <p class="info-text">${escapeHtml(p.role)}</p>
+          </div>
+          <button class="delete-btn" data-delete-idx="${idx}" type="button" aria-label="Eintrag löschen">×</button>
+        </div>
+      `).join("");
+
+      const npcListHtml = `
+        ${staticNpcsHtml}
+        ${dynamicNpcsHtml}
+        <div class="hint-box">
+          Tipp: Feste Personen fürs Gebiet kannst du direkt in <strong>CAMPAIGN_DATA.regionTab.npcsInArea</strong> auf GitHub eintragen. Spontane NSCs am Tisch speicherst du einfach unten auf deinem Handy.
+        </div>
+      `;
+
+      return `
+        <div class="page-toolbar">
+          <div>
+            <h1 class="page-heading">Aktuelles Gebiet</h1>
+            <p class="page-subtitle">Umgebung & Namensliste vor Ort</p>
+          </div>
+          <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
+        </div>
+
+        <div class="accordion-list">
+          ${createAccordion("Aktuelle Umgebungsbeschreibung", envHtml, true)}
+          ${createAccordion("Namensliste / Personen im Gebiet", npcListHtml, true)}
+        </div>
+
+        <section class="quick-add-card">
+          <h2 class="quick-add-title">+ Schnell-Notiz / Person hinzufügen</h2>
+          <form id="quick-npc-form" class="form-row">
+            <input id="npc-name-input" class="form-input" type="text" placeholder="Name (z.B. Wirtin, Wache...)" required />
+            <input id="npc-role-input" class="form-input" type="text" placeholder="Rolle / kurze Notiz" required />
+            <button class="primary-btn" type="submit">Speichern</button>
+          </form>
+        </section>
+      `;
+    }
+
+    // --- Tab-Wechsel & Event-Binding ---
+    function renderApp() {
+      const container = document.getElementById("app-content");
+      allExpanded = false;
+
+      if (currentTab === "quests") {
+        container.innerHTML = renderQuestsPage();
+      } else if (currentTab === "gebiet") {
+        container.innerHTML = renderRegionPage();
+      } else {
+        container.innerHTML = renderCharacterPage(currentTab);
+      }
+
+      // Akkordeon-Klicks
+      container.querySelectorAll(".accordion-trigger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".accordion-item");
+          const isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+
+      // Alle aufklappen / zuklappen
+      const toggleAllBtn = document.getElementById("toggle-all-btn");
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", () => {
+          allExpanded = !allExpanded;
+          container.querySelectorAll(".accordion-item").forEach(item => {
+            item.classList.toggle("open", allExpanded);
+            const trigger = item.querySelector(".accordion-trigger");
+            if (trigger) trigger.setAttribute("aria-expanded", String(allExpanded));
+          });
+          toggleAllBtn.textContent = allExpanded ? "Alle zuklappen" : "Alle aufklappen";
+        });
+      }
+
+      // Schnell-Notiz Formular im Gebiet-Tab
+      const quickForm = document.getElementById("quick-npc-form");
+      if (quickForm) {
+        quickForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById("npc-name-input");
+          const roleInput = document.getElementById("npc-role-input");
+          const name = nameInput.value.trim();
+          const role = roleInput.value.trim();
+          if (!name || !role) return;
+
+          const list = getLocalNpcs();
+          list.push({ name, role });
+          saveLocalNpcs(list);
+          renderApp();
+        });
+      }
+
+      // Löschen-Buttons für lokale NSCs
+      container.querySelectorAll("[data-delete-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-delete-idx"), 10);
+          const list = getLocalNpcs();
+          list.splice(idx, 1);
+          saveLocalNpcs(list);
+          renderApp();
+        });
+      });
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // Bottom-Navigation
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.getAttribute("data-tab");
+        renderApp();
+      });
+    });
+
+    // Initiales Rendern
+    renderApp();
+  </script>
+</body>
+</html>
