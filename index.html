@@ -1,36 +1,3313 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"><title>Osmieen · Daggerheart GM-Screen</title><style>:root{--bg-main:#0f1117;--bg-card:#181c26;--bg-card-elevated:#1f2533;--bg-input:#10131b;--border-subtle:#2a3040;--border-strong:#3d465c;--accent-blood-bright:#e05252;--accent-blood-soft:rgba(224,82,82,.14);--accent-gold:#d4a84f;--accent-gold-soft:rgba(212,168,79,.14);--accent-arcane:#4a90d9;--accent-arcane-soft:rgba(74,144,217,.15);--accent-poison:#3ea870;--accent-poison-soft:rgba(62,168,112,.15);--text-primary:#eef1f6;--text-secondary:#a7b1c4;--text-muted:#727d93;--radius-sm:10px;--radius-md:14px;--radius-lg:18px;--shadow-card:0 6px 20px rgba(0,0,0,.38);--header-height:64px;--nav-height:68px}html,body{margin:0;padding:0;background-color:var(--bg-main);color:var(--text-primary);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;overflow-x:hidden}.app-header{position:fixed;top:0;left:0;right:0;height:var(--header-height);background:rgba(15,17,23,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border-subtle);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 12px;gap:8px}.brand{display:flex;flex-direction:column;min-width:0}.brand-title{font-size:.98rem;font-weight:800;letter-spacing:.02em;color:var(--accent-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand-sub{font-size:.68rem;color:var(--text-muted);letter-spacing:.07em;text-transform:uppercase}.fear-widget{display:flex;align-items:center;gap:4px;background:var(--bg-card);border:1px solid rgba(224,82,82,.45);border-radius:999px;padding:3px 5px;flex-shrink:0}.fear-label{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-blood-bright);padding:0 4px 0 6px}.fear-btn{min-width:36px;min-height:36px;border-radius:50%;border:1px solid var(--border-strong);background:var(--bg-card-elevated);color:var(--text-primary);font-size:1.15rem;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s ease,background .15s ease}.fear-btn:active{transform:scale(.92);background:var(--accent-blood-soft);color:var(--accent-blood-bright)}.fear-reset-btn{min-width:32px;min-height:36px;border-radius:999px;border:1px solid var(--border-subtle);background:transparent;color:var(--text-muted);font-size:.72rem;font-weight:700;padding:0 7px;cursor:pointer}.fear-reset-btn:active{color:var(--text-primary);background:var(--bg-card-elevated)}.fear-value{min-width:22px;text-align:center;font-size:1.02rem;font-weight:800;color:var(--text-primary);font-variant-numeric:tabular-nums}.app-main{max-width:780px;margin:0 auto;padding:calc(var(--header-height) + 14px) 12px calc(var(--nav-height) + 28px)}.page-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.page-heading{margin:0;font-size:1.24rem;font-weight:800;color:var(--text-primary);line-height:1.2}.page-subtitle{font-size:.82rem;color:var(--text-secondary);margin:3px 0 0}.toggle-all-btn{flex-shrink:0;min-height:44px;background:var(--bg-card);color:var(--accent-arcane);border:1px solid rgba(74,144,217,.4);border-radius:var(--radius-sm);padding:8px 12px;font-size:.78rem;font-weight:700;cursor:pointer}.toggle-all-btn:active{background:var(--accent-arcane-soft)}.char-hero{background:linear-gradient(155deg,var(--bg-card) 0%,#131722 100%);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:14px;margin-bottom:14px;box-shadow:var(--shadow-card)}.char-hero-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}.quick-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat-box{background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:8px 6px;text-align:center}.stat-label{display:block;font-size:.65rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:2px}.stat-val{font-size:.94rem;font-weight:800;color:var(--text-primary)}.stat-val.gold{color:var(--accent-gold)}.stat-val.arcane{color:var(--accent-arcane)}.stat-val.blood{color:var(--accent-blood-bright)}.accordion-list{display:flex;flex-direction:column;gap:10px}.accordion-item{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-card)}.accordion-item.highlight-artifact{border-color:rgba(212,168,79,.55);box-shadow:0 0 0 1px rgba(212,168,79,.15),var(--shadow-card)}.accordion-item.highlight-blood{border-color:rgba(224,82,82,.55);box-shadow:0 0 0 1px rgba(224,82,82,.15),var(--shadow-card)}.accordion-trigger{width:100%;min-height:50px;background:transparent;border:none;color:var(--text-primary);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.94rem;font-weight:700;text-align:left;cursor:pointer}.accordion-trigger:active{background:rgba(255,255,255,.03)}.accordion-title-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}.accordion-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-gold);flex-shrink:0}.accordion-dot.blood{background:var(--accent-blood-bright)}.accordion-dot.arcane{background:var(--accent-arcane)}.accordion-dot.poison{background:var(--accent-poison)}.accordion-chevron{width:18px;height:18px;color:var(--text-secondary);transition:transform .2s ease;flex-shrink:0}.accordion-item.open .accordion-chevron{transform:rotate(180deg);color:var(--accent-gold)}.accordion-body{display:none;padding:2px 14px 14px;border-top:1px solid var(--border-subtle)}.accordion-item.open .accordion-body{display:block}.badge{display:inline-block;font-size:.67rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap}.badge-gold{color:var(--accent-gold);background:var(--accent-gold-soft);border-color:rgba(212,168,79,.4)}.badge-arcane{color:var(--accent-arcane);background:var(--accent-arcane-soft);border-color:rgba(74,144,217,.4)}.badge-blood{color:var(--accent-blood-bright);background:var(--accent-blood-soft);border-color:rgba(224,82,82,.45)}.badge-poison{color:var(--accent-poison);background:var(--accent-poison-soft);border-color:rgba(62,168,112,.45)}.badge-muted{color:var(--text-secondary);background:rgba(255,255,255,.06);border-color:var(--border-strong)}.traits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.trait-card{background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:9px 6px;text-align:center}.trait-card.spellcast{border-color:var(--accent-arcane);background:rgba(74,144,217,.1)}.trait-name{display:block;font-size:.72rem;color:var(--text-secondary);font-weight:600}.trait-en{display:block;font-size:.63rem;color:var(--text-muted);margin-bottom:3px}.trait-mod{font-size:1.18rem;font-weight:800;color:var(--accent-gold)}.trait-card.spellcast .trait-mod{color:var(--accent-arcane)}.info-block{background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:11px 12px;margin-top:10px}.info-block.warn{border-color:rgba(224,82,82,.55);background:rgba(192,57,43,.1)}.info-block.gold-box{border-color:rgba(212,168,79,.45);background:rgba(212,168,79,.06)}.info-block-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}.info-title{font-weight:700;font-size:.91rem;color:var(--text-primary)}.info-text{margin:0;font-size:.85rem;color:var(--text-secondary)}.bullet-list{margin:10px 0 0;padding-left:18px;color:var(--text-secondary);font-size:.86rem}.bullet-list li{margin-bottom:6px}.bullet-list strong{color:var(--text-primary)}.sub-heading{margin:14px 0 6px;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-gold)}.form-input,.form-textarea,.form-select{width:100%;min-height:44px;background:var(--bg-input);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:10px 12px;color:var(--text-primary);font-size:.9rem;font-family:inherit}.form-textarea{min-height:88px;resize:vertical}.form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:var(--accent-arcane)}.btn{min-height:44px;border-radius:var(--radius-sm);padding:10px 14px;font-size:.88rem;font-weight:700;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s ease,opacity .15s ease}.btn:active{transform:scale(.97)}.btn-gold{background:linear-gradient(135deg,#d4a84f 0%,#b58833 100%);color:#0f1117;width:100%}.grid-2{display:grid;grid-template-columns:1fr;gap:8px}.stress-meter{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);margin-top:8px;font-size:.86rem;font-weight:700}.stress-meter.level-0{background:var(--accent-poison-soft);border:1px solid rgba(62,168,112,.45);color:var(--accent-poison)}.stress-meter.level-1{background:var(--accent-gold-soft);border:1px solid rgba(212,168,79,.45);color:var(--accent-gold)}.stress-meter.level-2{background:var(--accent-blood-soft);border:1px solid rgba(224,82,82,.55);color:var(--accent-blood-bright)}.vocab-row{display:grid;grid-template-columns:1fr;gap:6px;background:var(--bg-card-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:8px;margin-top:8px}.roll-result-box{margin-top:10px;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--bg-card-elevated)}.roll-result-box.echo{border-color:var(--text-muted);background:rgba(114,125,147,.14)}.roll-result-box.hit{border-color:var(--accent-gold);background:rgba(212,168,79,.12)}.d12-table{display:flex;flex-direction:column;gap:6px;margin-top:10px}.d12-row{display:flex;gap:10px;align-items:flex-start;background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:8px 10px;font-size:.83rem;color:var(--text-secondary);transition:border-color .2s ease,background .2s ease}.d12-row.rolled{border-color:var(--accent-gold);background:rgba(212,168,79,.16);color:var(--text-primary)}.d12-num{min-width:26px;height:26px;border-radius:6px;background:var(--bg-card-elevated);color:var(--accent-gold);font-weight:800;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.blade-toggle-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.blade-state-btn{min-height:48px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--bg-input);color:var(--text-secondary);font-size:.84rem;font-weight:700;padding:8px;cursor:pointer}.blade-state-btn.active-sheathed{border-color:var(--accent-poison);background:var(--accent-poison-soft);color:var(--accent-poison)}.blade-state-btn.active-drawn{border-color:var(--accent-blood-bright);background:var(--accent-blood-soft);color:var(--accent-blood-bright);box-shadow:0 0 12px rgba(224,82,82,.28)}.filter-bar{display:flex;flex-direction:column;gap:8px;margin-top:10px}.local-npc-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:var(--bg-input);border:1px solid rgba(74,144,217,.35);border-radius:var(--radius-sm);padding:10px 12px;margin-top:8px}.delete-btn{min-width:38px;min-height:38px;background:var(--accent-blood-soft);color:var(--accent-blood-bright);border:1px solid rgba(224,82,82,.4);border-radius:8px;font-size:1.1rem;font-weight:700;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}.form-stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav-height);background:rgba(15,17,23,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border-subtle);display:grid;grid-template-columns:repeat(5,1fr);z-index:100;padding-bottom:env(safe-area-inset-bottom,0px)}.nav-btn{background:transparent;border:none;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:6px 2px;font-size:.7rem;font-weight:700;min-height:48px}.nav-btn svg{width:21px;height:21px;stroke-width:1.9}.nav-btn.active{color:var(--accent-gold)}.nav-btn.active svg{filter:drop-shadow(0 0 6px rgba(212,168,79,.45))}@media (min-width:600px){.quick-stats-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.traits-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.grid-2{grid-template-columns:1fr 1fr}.vocab-row{grid-template-columns:1fr 2fr}.filter-bar{flex-direction:row}}</style></head><body><header class="app-header"><div class="brand"><span class="brand-title">Osmieen · GM-Screen</span><span class="brand-sub">Barroazul · Daggerheart</span></div><div class="fear-widget" aria-label="Daggerheart Fear Counter"><span class="fear-label">Fear</span><button class="fear-btn" id="fear-minus" type="button" aria-label="Fear verringern">−</button><span class="fear-value" id="fear-value">0</span><button class="fear-btn" id="fear-plus" type="button" aria-label="Fear erhöhen">+</button><button class="fear-reset-btn" id="fear-reset" type="button" title="Fear zurücksetzen">0</button></div></header><main class="app-main" id="app-content"></main><nav class="bottom-nav" aria-label="Hauptnavigation"><button class="nav-btn active" data-tab="malkus" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7l3-7z"/></svg><span>Malkus</span></button><button class="nav-btn" data-tab="silvia" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3h6m-5 0v5l-4.5 9A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.8-3L14 8V3"/></svg><span>Silvia</span></button><button class="nav-btn" data-tab="fly" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg><span>Fly</span></button><button class="nav-btn" data-tab="quests" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Quests</span></button><button class="nav-btn" data-tab="gebiet" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg><span>Gebiet</span></button></nav><script>
-const D={
-characters:{
-malkus:{name:"Malkus Delvin",player:"Vanessa",level:"Level 2 (Tier 2)",subtitle:"Infernis (M) · Freeborne · Warlock (Pact of the Endless)",patron:"Patron: Gabriel (Dämon · Sphären: Geld & Mischief)",quickStats:[["Evasion","11","gold"],["HP","5","blood"],["Rüstung","3"],["Schwellen","6 / 13"],["Spellcast","Presence +2","arcane"]],traits:[["Beweglichkeit","Agility","0"],["Stärke","Strength","-1"],["Präzision","Finesse","0"],["Instinkt","Instinct","+1"],["Ausstrahlung","Presence","+2",1],["Wissen","Knowledge","+1"]],experiences:[["Schattenläufer","Stärkt Malkus in Heimlichkeit und bei verborgenen Aktivitäten."],["Akzentversteher","Ordnet Akzente schnell zu und ahmt sie geschickt nach."]],equipment:[["Scepter (Primärwaffe)","Presence | Far | 1d6 mag | Zweihändig | Versatile: alternativ Presence, Melee, 1d8 mag."],["Leather Armor","Schwellenwerte 6 / 13 · Armor Score 3."],["Klassengegenstand","Unlösbarer Pakt-Ring von Gabriel (siehe Spezial-Artefakt)."]],ringArtifact:{title:"Gabriels Pakt-Ring — Sprache der Götter",statusBadge:"Aktiv · Level 2",hook:"Gabriel meldet sich ungeduldig: \"Du hast letztens direkt neben einem Priester gestanden – ich erwarte langsam Resultate. Ich brauche mehr Vokabeln.\" (Hintergrund: Gabriel spricht Englisch, in Osmieen wird Spanisch gesprochen; die \"Sprache der Götter\" klingt hart, unmelodiös und abgehackt – Meta-Wissen: Deutsch).",storageRules:"Max. 2 Vokabel-Slots. Der Ring zieht jedes neu gehörte Wort der Göttersprache automatisch ein. Sind beide Slots voll, kann kein neues Wort gespeichert werden, bis eines ausgesprochen wird. Gabriel hört das Wort erst, wenn Malkus es laut ausspricht.",stressRules:"Solange Vokabeln im Ring liegen, kostet es 1 Stress pro gespeicherter Vokabel, die magische Präsenz zu unterdrücken (neue Szene, Priester/Wachen/Magiebegabte in der Nähe). Sonst strahlt der Ring spürbar wie gestohlene Kirchenmagie.",castSteps:["Slot im Ring wird geleert. Malkus macht einen Spellcast Roll (Presence, Standard-SG 12 oder Ziel-Schwierigkeit).","SL würfelt verdeckt 1W6: 1–2 = Hohles Echo (magisch passiert nichts, Gabriel hört's trotzdem); 3–6 = Das Wort greift! (W12-Effekttabelle oder passend zur Kultfarbe).","Erfolg mit FEAR: Effekt tritt ein, aber Gabriels überdrehte, spöttische englische Stimme platzt in Malkus' Kopf los.","Misserfolg mit FEAR: Gabriels Stimme dröhnt für ALLE im Raum laut hörbar direkt aus dem Ring! Malkus versteht nur Bruchstücke, alle anderen nur fremdartiges Gebrabbel."],gabrielQuotes:[["\"OH YES! Finally! Wait—did you just swallow the consonant? Pathetic, say it HARDER!\"","Malkus versteht: \"…JA! Endlich! … erbärmlich … HÄRTER!\""],["\"HAHA! Beautiful! That sounded like a dying goat, but I GOT IT! Do another one!\"","Malkus versteht: \"… Schön! … tote Ziege … ich HAB’S! … noch eins!\""],["\"Close, little thief, SO close! You butchered the ending—do you even HAVE a tongue?!\"","Malkus versteht: \"Nah … kleiner Dieb … Ende … Zunge?!\""]],d12Table:[["\"STILL-STAND!\"","Lähmung: Nächstes Ziel in Close macht Reaktionswurf (13) oder ist vorübergehend Restrained & verstummt."],["\"BREN-NE!\"","Göttliche Flamme: Ziel in Very Close nimmt 2W6 mag. Schaden + markiert 1 Stress."],["\"FORT!\"","Kraftstoß: Alles im Melee-Bereich wird auf Close zurückgeschleudert + 1W10 mag. Schaden."],["\"SCHLAF!\"","Bleierne Ruhe: Nächste Kreatur in Very Close macht Reaktionswurf (13) oder fällt in tiefen Schlaf (Asleep), bis Schaden oder SL 1 Fear ausgibt."],["\"NE-BEL!\"","Weihrauch-Schleier: Dichter Asche-Nebel füllt Very Close um Malkus und blockiert Sicht."],["\"BLUT-SCHULD!\"","Lebensraub: Ziel in Very Close nimmt 1W10+2 mag. Schaden; markiert es mind. 1 HP, heilt Malkus 1 HP."],["\"ZEI-GE!\"","Enttarnung: Alle verborgenen Objekte, Illusionen & Hidden-Kreaturen in Close glühen auf und werden sichtbar."],["\"KNI-E!\"","Welle der Autorität: Alle Kreaturen in Very Close (AUCH VERBÜNDETE!) markieren 1 Stress & werden vorübergehend Vulnerable."],["\"SCHUTZ!\"","Metallisches Siegel: Nächster erlittener Schaden für Malkus (oder Person direkt vor ihm) wird einmalig um 1W8 reduziert."],["\"VER-GISS!\"","Gedächtnislücke: Nächste Person in Melee macht Reaktionswurf (14) oder vergisst die letzte Minute restlos."],["\"BIN-DUNG!\"","Dornengriff: Ziel in Close nimmt 1W8+1 Schaden & wird vorübergehend Restrained."],["\"UN-HEIL!\"","Rückkopplung (Chaos): Alle Lichter in Far erlöschen, Glas zerspringt, jeder in Close (inkl. Malkus) markiert 1 Stress, SL erhält 1 Fear."]],longTermRule:"Vanessa notiert erlebte Wörter & Effekte selbst. Bekannte Wörter gezielt wirken: 1 Hope (oder 1 Stress) + Spellcast Roll (Presence), Fear-Risiko bleibt. Gedächtnis-Limit: Level + 1 aktive Wörter (Level 2 = 3 Wörter)."},classFeatures:[["Patron's Pact","Klasse","arcane","Vor Aktionswurf in Gabriels Sphären (Geld/Mischief) 1 Favor ausgeben -> Patron-Würfel (W6) addieren."],["Patron's Boon","Hope Feature","gold","Bei Fehlschlag 3 Hope ausgeben -> Wurf mit Advantage wiederholen."],["Patron's Mantle","Foundation","arcane","1 Favor -> schrecklicher Patron-Aspekt bis Severe Damage oder Szenenende; +Tier auf Damage Thresholds & Advantage beim Einschüchtern."],["Deathless Embrace","Foundation","blood","1x pro Rast beliebig viele Favors ausgeben -> je 1 Patron-Würfel werfen, bei 4+ je 1 HP klären."]],ancestryCommunity:[["Fearless","Infernis","blood","Bei Wurf mit Fear 2 Stress markieren -> wird zu Hope."],["Dread Visage","Infernis","blood","Advantage bei Einschüchterungs-Würfen gegen Feinde."],["Unbound","Freeborne","gold","1x pro Session einen Fear-Wurf in Hope umwandeln."]],domainCards:[["Voice of Dread","Dread","blood","Spellcast Roll gegen sichtbares Ziel -> Erfolg: Ziel markiert 1 Stress & ist vorübergehend Restrained."],["Blighting Strike","Dread","blood","Spellcast Roll gegen Ziel in Far -> Erfolg: 1W6+1 (mit Hope) / 1W10+1 (mit Fear) mag. Schaden (Proficiency); nächster erfolgreicher Angriff des Ziels macht nur halben Schaden. Fehlschlag: 1 Hope ausgeben oder 1 Stress markieren."]]},
-silvia:{name:"Silvia Pevez de Guzmán",player:"Mirco",level:"Level 2 (Tier 2)",subtitle:"Goblin (W · 1,0235 m / 1,035 m mit Ohren) · Loreborne · Witch (Moon)",patron:"Rolle: Wissenschaftlerin · Ziel: Nicht-magischer Sprengstoff",quickStats:[["Evasion","11 (10+1)","gold"],["HP","6","blood"],["Rüstung","3"],["Schwellen","5 / 11"],["Spellcast","Instinct +2","arcane"]],traits:[["Beweglichkeit","Agility","0"],["Stärke","Strength","-1"],["Präzision","Finesse","0"],["Instinkt","Instinct","+2",1],["Ausstrahlung","Presence","+1"],["Wissen","Knowledge","+1"]],experiences:[["Experimentierfreudig","Erprobt neue, riskante, unkonventionelle Ansätze."],["Geschmackserfahren","Leckt an Dingen, um sie wissenschaftlich zu identifizieren."]],equipment:[["Dualstaff (Primärwaffe)","Instinct | Far | 1d6+3 mag | Zweihändig."],["Gambeson Armor","Schwellenwerte 5 / 11 · Armor Score 3 · Flexible (+1 Evasion)."],["Klassengegenstand","Kleines, harmloses Haustier oder Wahrsagestein (Scrying Stone)."],["GM-Notiz Artefakt","Noch in Ausarbeitung (aktueller Favorit im Brainstorming: Lebende Quecksilber-Kugel / nicht-magischer Metall-Organismus)."]],classFeatures:[["Witch's Charm","Hope Feature","gold","Wenn du oder Verbündeter in Far scheitert, 3 Hope ausgeben -> Erfolg mit Fear."],["Hex","Klasse","arcane","1 Stress -> Ziel in Far verhexen (-Tier auf Schadenswürfe & Difficulty; max. Spellcast-Trait Ziele)."],["Commune","Klasse","arcane","1x pro langer Rast mit Ahne/Gott/Geist sprechen; W6 in Höhe von Instinct für Visionen/Antworten."],["Night's Glamour","Moon Foundation","poison","Spellcast Roll (13) -> Illusion; Advantage bei Nutzung des Aussehens; Gegner in Close müssen 1 Stress markieren, um anzugreifen; endet bei HP-Verlust oder Schaden austeilen (außer 1 Stress zum Halten)."]],ancestryCommunity:[["Surefooted","Goblin","poison","Ignoriert Disadvantage bei Agility-Würfen."],["Danger Sense","Goblin","poison","1x pro Rast 1 Stress -> Gegner in Very Close muss Angriff gegen dich/Verbündeten neu würfeln."],["Well-Read","Loreborne","arcane","Advantage auf Geschichte, Kultur oder Politik prominenter Personen/Orte."]],domainCards:[["Umbral Veil","Dread · Lvl 1","blood","1x pro Rast 1 Stress -> Token in Höhe GM-Fear auf Karte; nach Angriff auf dich Token ausgeben für je -1 aufs Gegner-Ergebnis (verfallen am Szenenende)."],["Vicious Entangle","Sage · Lvl 1","poison","Spellcast Roll gegen Ziel in Far -> 1d8+1 phy Schaden + Restrained; +1 Hope für weiteres Ziel in Very Close (Restrained)."]],storyNotes:["Unermüdliche Suche nach der perfekten Formel für einen nicht-magischen Sprengstoff (Ketzerei für die blaue Akademie)."]},
-fly:{name:"Fly Vibora (Florine)",player:"Sarah",level:"Level 2 (Tier 2)",subtitle:"Katari (W) · Slyborne · Assassine (Poisoners Guild)",patron:"Mafia aus Alta Gracia (schwarz/rot/blau)",quickStats:[["Evasion","12","gold"],["HP","5","blood"],["Rüstung","3"],["Schwellen","6 / 13"],["Spellcast","Knowledge +1","arcane"]],traits:[["Beweglichkeit","Agility","+2"],["Stärke","Strength","-1"],["Präzision","Finesse","+1"],["Instinkt","Instinct","0"],["Ausstrahlung","Presence","0"],["Wissen","Knowledge","+1",1]],experiences:[["(An)schleichen","Unbemerkt bewegen."],["Stimmen imitieren","Fremde Stimmen täuschend echt nachmachen."]],equipment:[["Broadsword (Primärwaffe)","Agility | Melee | 1d8 phy | Einhändig | Reliable (+1 auf Angriffswürfe)."],["Shortsword (Sekundärwaffe)","Agility | Melee | 1d8 phy | Einhändig | Paired (+2 Schaden für Primärwaffe im Nahkampf)."],["Leather Armor","Schwellenwerte 6 / 13 · Armor Score 3."],["Klassengegenstand","Verrostete Klinge mit einer Insignie (Anker für die Nightblood-Waffe!)."]],bladeArtifact:{title:"Erwachende Klinge (Nightblood-Konzept)",statusBadge:"Konzept fertig · Lvl-2-Werte noch offen",introOptions:[["Option A (Favorit)","Ihre bestehende \"verrostete Klinge mit Insignie\" erwacht. Der Rost ist eine versiegelnde Kruste (Blei/alchemistischer Schlamm), die durch Vohars Chemikalien, Gift oder die Nähe zur Roten Reliquie abplatzt."],["Option B","Beute aus dem Roten Pilgerlager vor den Toren."],["Option C","Vergifteter Mafia-Auftrag (schweres Rauchquarz-Paket: \"Im Sumpf versenken, NIEMALS ziehen!\")."],["Option D","Fundstück in Vohars Kläranlage (in ein bleiummanteltes Abflussrohr geschweißt)."]],personality:["Kein böser Dämon, sondern ein mächtiges, kindlich-naives Bewusstsein mit einem falsch verstandenen Befehl (z. B. \"Reinige die Verdorbenen\" oder \"Bestrafe alle Lügner\") — völlig ohne Sinn für Kontext (Malkus' Notlüge = genauso \"verdorben\" wie ein Inquisitor).","Kontrast zur Assassinin: Plappert telepathisch in den unpassendsten Schleich-Momenten dazwischen (\"Ziehen wir mich jetzt? Der da vorne sieht sehr böse aus!\").","Scheide als Sicherheitsriegel (Blei / Rauchquarz): Solange sie steckt, nur schwer und flüsternd. Erst das Ziehen entfesselt Macht & Preis."],drawbacks:[["Mentaler Tunnelblick (Knowledge & Instinct)","Das Einflüstern vernebelt rationales Denken -> starker Malus auf Knowledge UND Instinct (übersieht Fallen, Flankierungen, Hinterhalte)."],["Wegstecken-Wurf (Knowledge)","Um die Klinge freiwillig wieder wegzustecken (solange Gegner/\"Verdorbene\" in Sichtweite sind), muss Fly einen Knowledge-Wurf schaffen – durch den Malus drängt die Klinge sie mechanisch dazu, weiterzukämpfen."],["Mentaler Kater","Der Knowledge-Malus bleibt nach dem Kampf bis zur nächsten Rast (Short/Long Rest) bestehen (ausgelaugt in Sozial-/Ermittlungsphasen)."],["Ressourcen- & Lebenshunger","Trinkt im gezogenen Zustand aktiv an Fly (Stress, Hope, Gift-Tokens aus Toxic Concoctions, im Extremfall HP)."],["Tödlich für Heimlichkeit","Beim Ziehen quillt schwarzer, öliger Rauch hervor / unnatürliches Summen -> unbemerktes Agieren unmöglich."],["Anziehungspunkt für Theokratie","Hinterlässt magische Signatur, die Vampire & Inquisition auf Fly aufmerksam macht."]]},classFeatures:[["Deadly Determination","Hope Feature","gold","3 Hope -> 2 Stress klären."],["Marked for Death","Klasse","blood","Bei erfolgreichem Waffenangriff 1 Stress -> Ziel markieren (+d4 Schaden pro Tier; max. 1 Ziel; endet bei Tod, Rast oder wenn GM Tier-Fear ausgibt)."],["Get In & Get Out","Klasse","arcane","1 Hope -> GM nach schnellem/unauffälligem Weg rein/raus fragen; nächster Wurf damit hat Advantage."],["Toxic Concoctions","Poisoners Guild","poison","1 Stress -> 1d4+1 Gift-Token (verfallen bei langer Rast). Bei erfolgreichem Waffenangriff 1 Token ausgeben: Ghost Petal (Ziel vorübergehend Vulnerable) · Grave Spore (Ziel markiert 1 Stress) · Leech Weed (+1d6 Zusatzschaden)."]],ancestryCommunity:[["Feline Instincts","Katari","gold","Bei Agility-Wurf 2 Hope -> Hope-Würfel neu würfeln."],["Retracting Claws","Katari","blood","Agility-Wurf im Nahkampf -> Ziel vorübergehend Vulnerable."],["Scoundrel","Slyborne","arcane","Advantage beim Verhandeln mit Kriminellen, Lügen erkennen & Verstecke finden."]],domainCards:[["Uncanny Disguise","Midnight · Lvl 1","arcane","Nach kurzer Vorbereitung 1 Stress -> Fassade eines bekannten Humanoiden; Advantage auf Presence gegen Prüfung; Token = Spellcast Trait (Knowledge), je 1 Token pro Aktion, danach fällt Verkleidung."],["Get Back Up","Blade · Lvl 1","blood","Bei Severe Damage 1 Stress markieren -> Schadensschwere um 1 Stufe (Threshold) reduzieren."]]}},
-questsTab:{mainQuest:{title:"Das Geheimnis von Haus Mendoza & Vohar",pretext:"Offizieller Vorwand (Aushang 4): Gestohlener gusseiserner Siegelring mit blutrotem Rubin aus der Andachtskammer (Belohnung: Schwerer Sack Gold + politische Protektion).",truth:"Wahre Aufgabe (GM-Info): Vor 6 Tagen wurde der Leichnam von Valerios Sohn Galeno de Mendoza gestohlen. Valerio (Stufe-6 Wordsmith Barde, Highborne, arbeitet meist nachts) verdächtigt den verstoßenen Tidekin-Anatom Vohar, den er vor Monaten heimlich bezahlte, um Galeno zurückzuholen. Galeno existiert nun als qualvolles Reanimated-Konstrukt in Vohars alter Pumpstation."},voharBoss:{name:"Vohar, der Klempner-Nekromant",tier:"Tier 1 · Solo / Social Hybrid",stats:[["Difficulty","13","gold"],["Phys. Thresh","8 / 15"],["Sozial Thresh","6 / 12","arcane"],["HP","7","blood"],["Stress","5"]],attack:"+3 Toxische Säure-Pistole (Far, 1W10+2 mag)",experiences:"Klempner-Nekromantie +3 · Verstoßener Anatom +2",features:[["Relentless (2)","Kann bis zu 2x pro GM-Zug ins Spotlight genommen werden."],["Genialitäts-Komplex","Presence-Wurf ≤ 14 -> PC markiert 1 Stress."],["Überdruck-Explosion","1 Stress · Very Close Agility Reaction -> 2W8 mag (Erfolg: halber Schaden)."],["Erhebt euch!","1x/Szene 1 Stress -> 1W2 Schlauch-Zombies (Diff 8, HP 1, Minion 3, 2 phy)."],["Feige Flucht","Bei halben HP W6: 4+ Flucht, sonst +1 Fear."]],socialVictory:"Mafia-Erpressung (Fly/Malkus: Presence/Instinct) oder Wissenschaftliche Demontage (Silvia: Knowledge) gegen Diff 13."},noticeBoard:[["Aushang 4: Diskretes Gesuch","Aktiv","gold","Don Valerio de Mendoza – Vorwand Siegelring (Kontor / private Audienz)."],["Aushang 1: Prozessions-Sänftenträger gesucht","Offen","arcane","Santa Brisa Delegation, Prior Beltrán de Orellana; mind. 1,90 m, keine Hörner/Schwänze/Krallen; 1 Handvoll Gold."],["Aushang 2: Bestienstall ausmisten","Offen","arcane","Javier, Fuhrknecht; 3 Tage, 1 Handvoll Gold + Eintopf."],["Aushang 3: 12 Eichenstühle fürs Archiv","Offen","arcane","Balthasar Galdós; 3 Handvoll Gold minus 1 Handvoll Abgabe."],["Aushang 5: Verlorener Sporenbeutel","Erledigt","poison","Lucia, Fungril-Heilerin – bereits abgegeben & belohnt!"]],questItems:["Gestohlener Leichnam Galeno / Reanimated-Konstrukt","Sonnen-Reliquie der Roten Delegation","Gabriels Pakt-Ring (Göttersprache)","Flys verrostete Klinge (versiegelt)","Metallteile aus dem Sumpf (Vohars geplatzte Ventile)"],questNpcs:[["Don Valerio de Mendoza","Wordsmith Lvl 6","arcane","Absicherung: Privilege, My Land My Rules, Wachen 1d4+1, Thought Delver, Tell No Lies, Arcane Door/Teleport."],["Vohar","Verschmutzter Tidekin","arcane","Verstoßener Anatom & Klempner-Nekromant in der alten Pumpstation."],["Prior Beltrán de Orellana & Sacerdotisa Valeriana Cruz","Rote Delegation","arcane","Leiten das Pilgerlager aus Santa Brisa vor den Toren."],["Miguel","Mafia-Kontakt","arcane","Katari · Schmuggel-Koordinator (getarnt als Schrottsammler)."],["Gustav","Ribbet-Fischer","arcane","Beobachtet Gruppe mit Guckglas & schreibt Briefe an Schwippschwager Rodrigo in Azcanta."]],longTermThreads:["Silvias nicht-magischer Sprengstoff (Ketzerei für den Blauen Kult).","Gabriels Vokabel-Sammlung (Dämon lernt systematisch die Sprache der fünf Vampirgötter!).","Flys Mafia-Verbindung nach Alta Gracia & Erwachen der Klinge.","Die Rote Prozession aus Santa Brisa (3 Vampire + 40–50 Diener vor den Toren) & mögliche Ermittlungen der Blauen Inquisition (z. B. Inquisidor Mayor Lorenzo de Alcántara)."]},
-regionTab:{environment:{title:"Barroazul („Blauer Schlamm“)",population:"~1.500 Einwohner (+ ca. 30 ansässige blau-schwarze Vampire nach 50:1-Gesetz).",summary:"Forschungs- und Klärstadt im Sumpf an der Grenze zwischen Blauem (Efaro: Logik, Wissenschaft) und Schwarzem Kult (Erebia: Industrie, Pragmatismus, Egoismus).",atmosphere:"Feuchte, nach Chemikalien und Sumpfschlamm riechende Luft; gehetzte, pragmatische Bürger unter hartem Quoten-Druck; stilles Wegsehen bei Slyborne-Schmuggel.",currentEvent:"Lautes, fackelerleuchtetes Pilgerlager der Roten Delegation aus Santa Brisa (3 rote Vampire + 40–50 fanatische Kultisten/Sänftenträger mit prunkvollem rotem Hauptzelt und Sonnen-Reliquie)."},locations:[["Gasthaus „Zum Zischenden Kupfer“","Wirtin Rosa · Treffpunkt für Klatsch & Rast."],["Marktplatz (Mercado), Schwarzes Brett & Eisensilos","Zentraler Umschlagplatz & offizielle Aushänge."],["Kirche (Iglesia)","Guter Ort für Malkus, um Priestern in der Göttersprache zu lauschen!"],["Neue Wasserkläranlage & Alchemistische Pumpwerke","Chef-Ingenieur Victor Blanco."],["Akademie-Campus / Loreborne-Enklave","Gelehrte unter Dr. Elena Rostro."],["Karawanen-Raststätte „Eisenjoch“","Transport-Bestien & Fuhrknecht Javier."],["Sicker-Becken & Versteckter Schrein","Quacksalberin Lucia (Fungril)."],["Alte Pumpstation im Sumpf","Vohars Versteck, 5 Zugänge, kleiner Hafen im Norden."]],residents:[["Lokalpolitiker",[["Don Valerio de Mendoza","Mensch/Elf · Wichtigster Nicht-Vampir-Politiker, Wordsmith Barde 6."],["Galeno de Mendoza","Reanimated · Valerios toter Sohn in Vohars Pumpstation."],["Magistrat Ramón Vega","Zwerg · Pragmatischer, mürrischer Quoten-Verwalter."],["Senadora Isadora Cortez","Drakona/Mensch · Handelsverträge mit Alta Gracia."],["Balthasar Galdós","Ober-Archivar · Sucht 12 Eichenstühle (Aushang 3)."]]],["Gelehrte (Loreborne)",[["Dr. Elena Rostro","Elf · Leiterin der Akademie-Enklave."],["Mateo Solis","Gnom · Übermüdeter Assistent für Wasserproben."],["Beatriz Navarro","Aetheris/Mensch · Konservative Alchemistin."],["Victor Blanco","Clank · Hydraulik-Chef der neuen Kläranlage."],["Silas Varo","Mensch · Arroganter Anatom (verstieß Vohar)."]]],["Unterwelt (Slyborne)",[["Miguel","Katari · Schmuggel-Koordinator (getarnt als Schrottsammler)."],["Raúl","Simiah/Goblin · Späher & Straßendieb."]]],["Bürger & Arbeiter",[["Rosa","Firbolg/Mensch · Wirtin im „Zum Zischenden Kupfer“."],["Carlos","Earthkin · Kupferschmied."],["Javier","Ork · Fuhrknecht am Bestienstall."],["Inés","Tidekin · Marktfrau."],["Carmen","Zwerg · Mechanikerin."],["Tomás","Mensch · Bestechlicher Wachmann."],["Lucia","Fungril · Quacksalberin / Heilerin."],["Maria","Halbling · Bäuerin."],["Gustav","Ribbet · Neugieriger Sumpf-Fischer mit magischem Guckglas."]]],["Rote Delegation (Gäste)",[["Prior Beltrán de Orellana","Anführer der Prozession aus Santa Brisa (sucht Sänftenträger)."],["Sacerdotisa Valeriana Cruz","Priesterin der Roten Delegation."],["2–3 Blut-Kuratoren","Begleiten die Pilger und überwachen die Reinheit."],["3 Rote Vampire","Hohe Würdenträger im prunkvollen roten Hauptzelt."]]]].flatMap(([group,arr])=>arr.map(([name,desc])=>({name,group,desc})))}};
-const K={fear:"osmieen_gm_fear_v2",ring:"osmieen_gm_ring_v2",blade:"osmieen_gm_blade_v2",npcs:"osmieen_gm_local_npcs_v2"},$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"),load=(k,f)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):f}catch{return f}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let tab="malkus",allExp=false,lastRoll=null,resQ="",resG="ALLE",fear=parseInt(localStorage.getItem(K.fear)||"0",10);if(isNaN(fear)||fear<0)fear=0;
-const setFear=()=>{const e=$("fear-value");e.textContent=fear;try{localStorage.setItem(K.fear,String(fear))}catch{}};
-$("fear-minus").onclick=()=>{if(fear>0){fear--;setFear()}};$("fear-plus").onclick=()=>{fear++;setFear()};$("fear-reset").onclick=()=>{fear=0;setFear()};setFear();
-const getRing=()=>{const d={slot1:"",slot2:"",learned:[{word:"",effect:""},{word:"",effect:""},{word:"",effect:""}]},l=load(K.ring,d);if(!Array.isArray(l.learned)||l.learned.length!==3)l.learned=d.learned;return l},getBlade=()=>load(K.blade,{drawn:false,notes:""}),getNpcs=()=>load(K.npcs,[]);
-const statsHtml=a=>a.map(([l,v,s])=>`<div class="stat-box"><span class="stat-label">${esc(l)}</span><span class="stat-val ${s||""}">${esc(v)}</span></div>`).join(""),cardsHtml=a=>a.map(([t,b,bt,x])=>`<div class="info-block"><div class="info-block-header"><span class="info-title">${esc(t)}</span><span class="badge badge-${bt}">${esc(b)}</span></div><p class="info-text">${esc(x)}</p></div>`).join(""),listHtml=a=>a.map(([k,v])=>`<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`).join(""),stressData=n=>[n===0?"0 Stress-Druck — Ring ist leer & unauffällig.":n===1?"1 Stress zum Unterdrücken nötig (1 Wort im Ring)!":"2 Stress zum Unterdrücken nötig (RING VOLL — strahlt stark)!",n===2?"badge-blood":n===1?"badge-gold":"badge-poison"];
-const acc=(t,h,{open=false,badge="",badgeType="gold",dotClass="",extraClass=""}={})=>`<section class="accordion-item ${open?"open":""} ${extraClass}"><button class="accordion-trigger" type="button" aria-expanded="${open}"><span class="accordion-title-wrap"><span class="accordion-dot ${dotClass}"></span><span>${esc(t)}</span>${badge?`<span class="badge badge-${badgeType}">${esc(badge)}</span>`:""}</span><svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="accordion-body">${h}</div></section>`;
-const renderRing=r=>{const s=getRing(),n=(s.slot1.trim()?1:0)+(s.slot2.trim()?1:0),[st,sb]=stressData(n),rh=lastRoll?`<div class="roll-result-box ${lastRoll.isHit?"hit":"echo"}"><div class="info-block-header"><span class="info-title">1W6: ${lastRoll.d6} · ${lastRoll.isHit?"DAS WORT GREIFT! (3–6)":"HOHLES ECHO (1–2)"}</span><span class="badge ${lastRoll.isHit?"badge-gold":"badge-muted"}">${lastRoll.isHit?"W12: "+lastRoll.d12:"Kein Effekt"}</span></div><p class="info-text">${lastRoll.isHit?`<strong>${esc(r.d12Table[lastRoll.d12-1][0])}</strong> — ${esc(r.d12Table[lastRoll.d12-1][1])}`:"Magisch passiert nichts, aber Gabriel hat das Wort trotzdem gehört."}</p></div>`:"";return`<div class="info-block gold-box"><div class="info-block-header"><span class="info-title">Einstiegs-Hook & Hintergrund</span></div><p class="info-text">${esc(r.hook)}</p></div><h3 class="sub-heading">Aktuell im Ring gespeicherte Wörter (Max. 2 Slots)</h3><div class="grid-2"><input id="ring-slot-1" class="form-input" type="text" placeholder="Slot 1 (z.B. Götterwort...)" value="${esc(s.slot1)}"><input id="ring-slot-2" class="form-input" type="text" placeholder="Slot 2 (z.B. Götterwort...)" value="${esc(s.slot2)}"></div><div id="ring-stress-meter" class="stress-meter level-${n}"><span>${esc(st)}</span><span class="badge ${sb}">${n} / 2</span></div><h3 class="sub-heading">Interaktiver SL-Würfler</h3><button id="ring-roll-btn" class="btn btn-gold" type="button">🎲 Wort aussprechen (1W6 + 1W12 würfeln)</button><div id="ring-roll-output">${rh}</div><h3 class="sub-heading">Vokabelheft — Gelernte Wörter (Limit Lvl 2: 3)</h3><p class="info-text">${esc(r.longTermRule)}</p>${s.learned.map((x,i)=>`<div class="vocab-row"><input class="form-input ring-learned-word" data-idx="${i}" type="text" placeholder="Wort ${i+1}" value="${esc(x.word)}"><input class="form-input ring-learned-effect" data-idx="${i}" type="text" placeholder="Gemerkte Wirkung..." value="${esc(x.effect)}"></div>`).join("")}<h3 class="sub-heading">Speicher-, Stress- & Ablaufregeln</h3><ul class="bullet-list"><li><strong>Speicher:</strong> ${esc(r.storageRules)}</li><li><strong>Stress-Druck:</strong> ${esc(r.stressRules)}</li>${r.castSteps.map((x,i)=>`<li><strong>Schritt ${i+1}:</strong> ${esc(x)}</li>`).join("")}</ul><h3 class="sub-heading">Gabriels Zwischenruf-Vorlagen (bei Fear)</h3>${r.gabrielQuotes.map(([en,de])=>`<div class="info-block"><p class="info-text" style="color: var(--text-primary); font-style: italic;">${esc(en)}</p><p class="info-text" style="margin-top: 4px; color: var(--accent-gold);">${esc(de)}</p></div>`).join("")}<h3 class="sub-heading">W12-Effekttabelle (Sprache der Götter)</h3><div class="d12-table">${r.d12Table.map(([w,e],i)=>`<div class="d12-row ${lastRoll&&lastRoll.isHit&&lastRoll.d12===i+1?"rolled":""}"><span class="d12-num">${i+1}</span><div><strong>${esc(w)}</strong> ${esc(e)}</div></div>`).join("")}</div>`};
-const renderBlade=b=>{const s=getBlade(),w=s.drawn?`<div class="info-block warn"><div class="info-block-header"><span class="info-title">⚠️ KLINGE GEZOGEN — AKTIVE WARNHINWEISE</span><span class="badge badge-blood">Aktiv</span></div><ul class="bullet-list" style="margin-top: 6px;"><li><strong>Tunnelblick:</strong> Starker Malus auf <strong>Knowledge & Instinct</strong> (übersieht Fallen/Hinterhalte).</li><li><strong>Heimlichkeit unmöglich:</strong> Schwarzer, öliger Rauch & unnatürliches Summen!</li><li><strong>Wegstecken:</strong> Erfordert <strong>Knowledge-Wurf</strong> (mit Malus!), solange Gegner in Sichtweite sind.</li><li><strong>Hunger & Kater:</strong> Trinkt Stress/Hope/Gift-Tokens/HP; Knowledge-Malus bleibt bis zur nächsten Rast!</li></ul></div>`:`<div class="info-block"><div class="info-block-header"><span class="info-title">Status: In der Scheide (Blei / Rauchquarz)</span><span class="badge badge-poison">Gedämpft</span></div><p class="info-text">Die Klinge ist schwer und flüstert nur telepathisch dazwischen. Erst das Ziehen entfesselt Macht & Preis.</p></div>`;return`<div class="blade-toggle-wrap"><button id="blade-sheathed-btn" class="blade-state-btn ${!s.drawn?"active-sheathed":""}" type="button">In Scheide (gedämpft)</button><button id="blade-drawn-btn" class="blade-state-btn ${s.drawn?"active-drawn":""}" type="button">⚔️ Gezogen (Aktiv!)</button></div>${w}<h3 class="sub-heading">SL-Notizfeld (Finale Lvl-2-Werte / Name)</h3><textarea id="blade-notes-input" class="form-textarea" placeholder="Hier später finalen Namen, Schaden, Feature & Trigger der Klinge notieren (wird lokal gespeichert)...">${esc(s.notes)}</textarea><h3 class="sub-heading">Große Nachteile & Mechanik-Konzept</h3>${b.drawbacks.map(([n,t])=>`<div class="info-block"><div class="info-block-header"><span class="info-title">${esc(n)}</span></div><p class="info-text">${esc(t)}</p></div>`).join("")}<h3 class="sub-heading">Persönlichkeit & Rollenspiel-Flair</h3><ul class="bullet-list">${b.personality.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><h3 class="sub-heading">Einbringungs-Optionen</h3><ul class="bullet-list">${listHtml(b.introOptions)}</ul>`};
-const renderChar=k=>{const c=D.characters[k],traits=`<div class="traits-grid">${c.traits.map(([de,en,m,sc])=>`<div class="trait-card ${sc?"spellcast":""}"><span class="trait-name">${esc(de)}</span><span class="trait-en">${esc(en)}${sc?" ★":""}</span><span class="trait-mod">${esc(m)}</span></div>`).join("")}</div><h3 class="sub-heading">Erfahrungen (Experiences)</h3><ul class="bullet-list">${listHtml(c.experiences)}</ul>`,spec=k==="malkus"&&c.ringArtifact?acc(c.ringArtifact.title,renderRing(c.ringArtifact),{open:true,badge:c.ringArtifact.statusBadge,extraClass:"highlight-artifact"}):k==="fly"&&c.bladeArtifact?(()=>{const bs=getBlade();return acc(c.bladeArtifact.title,renderBlade(c.bladeArtifact),{open:true,badge:bs.drawn?"GEZOGEN!":c.bladeArtifact.statusBadge,badgeType:bs.drawn?"blood":"gold",dotClass:"blood",extraClass:"highlight-blood"})})():"",story=c.storyNotes?acc("Motivation & Story-Notizen",`<ul class="bullet-list">${c.storyNotes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`,{dotClass:"poison"}):"";return`<div class="page-toolbar"><div><h1 class="page-heading">${esc(c.name)}</h1><p class="page-subtitle">${esc(c.subtitle)}</p></div><button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button></div><div class="char-hero"><div class="char-hero-top"><span class="badge badge-arcane">${esc(c.level)}</span><span class="badge badge-gold">Spieler: ${esc(c.player)}</span></div><p class="info-text" style="margin-bottom: 10px;">${esc(c.patron)}</p><div class="quick-stats-grid">${statsHtml(c.quickStats)}</div></div><div class="accordion-list">${spec}${acc("Attribute (Traits) & Erfahrungen",traits,{open:k==="silvia",dotClass:"arcane"})}${acc("Domain-Karten",cardsHtml(c.domainCards),{badge:String(c.domainCards.length),badgeType:"blood",dotClass:"blood"})}${acc("Klassen- & Subklassenfähigkeiten",cardsHtml(c.classFeatures),{dotClass:"gold"})}${acc("Waffen, Rüstung & Inventar",`<ul class="bullet-list">${listHtml(c.equipment)}</ul>`,{dotClass:"poison"})}${acc("Abstammung & Gemeinschaft",cardsHtml(c.ancestryCommunity),{dotClass:"arcane"})}${story}</div>`};
-const renderQuests=()=>{const q=D.questsTab,v=q.voharBoss;return`<div class="page-toolbar"><div><h1 class="page-heading">Quests & Kampagne</h1><p class="page-subtitle">Aktive Aufträge, Schwarzes Brett & Boss-Werte</p></div><button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button></div><div class="accordion-list">${acc("Aktive Hauptquest — Haus Mendoza & Vohar",`<div class="info-block gold-box"><div class="info-block-header"><span class="info-title">${esc(q.mainQuest.title)}</span><span class="badge badge-gold">Hauptquest</span></div><p class="info-text">${esc(q.mainQuest.pretext)}</p></div><div class="info-block warn"><div class="info-block-header"><span class="info-title">Wahre Aufgabe (GM-Info)</span><span class="badge badge-blood">Geheim</span></div><p class="info-text">${esc(q.mainQuest.truth)}</p></div>`,{open:true,badge:"Aktiv",extraClass:"highlight-artifact"})}${acc("Boss-Kurzwerte: "+v.name,`<div class="quick-stats-grid" style="margin-top: 10px;">${statsHtml(v.stats)}</div><div class="info-block"><div class="info-block-header"><span class="info-title">Angriff & Erfahrungen</span></div><p class="info-text"><strong>Angriff:</strong> ${esc(v.attack)}<br><strong>Exp:</strong> ${esc(v.experiences)}</p></div><ul class="bullet-list">${listHtml(v.features)}</ul><div class="info-block gold-box"><div class="info-block-header"><span class="info-title">Soziale Siege (Non-Lethal)</span><span class="badge badge-arcane">Diff 13</span></div><p class="info-text">${esc(v.socialVictory)}</p></div>`,{badge:v.tier,badgeType:"blood",dotClass:"blood",extraClass:"highlight-blood"})}${acc("Schwarzes Brett von Barroazul",cardsHtml(q.noticeBoard),{badge:"5 Aushänge",badgeType:"arcane",dotClass:"arcane"})}${acc("Questgegenstände & Wichtige Quest-NSCs",`<h3 class="sub-heading">Questgegenstände</h3><ul class="bullet-list">${q.questItems.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><h3 class="sub-heading">Wichtige Quest-NSCs</h3>${cardsHtml(q.questNpcs)}`,{dotClass:"poison"})}${acc("Langfristige Kampagnen-Fäden",`<ul class="bullet-list">${q.longTermThreads.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`,{dotClass:"gold"})}</div>`};
-const renderResList=()=>{const q=resQ.trim().toLowerCase(),f=D.regionTab.residents.filter(r=>(resG==="ALLE"||r.group===resG)&&(!q||r.name.toLowerCase().includes(q)||r.desc.toLowerCase().includes(q)||r.group.toLowerCase().includes(q)));if(!f.length)return`<p class="info-text" style="margin-top: 10px;">Keine Einwohner für diesen Filter gefunden.</p>`;const g={};f.forEach(r=>(g[r.group]||=[]).push(r));return Object.keys(g).map(k=>`<h3 class="sub-heading">${esc(k)} (${g[k].length})</h3>${g[k].map(r=>`<div class="info-block"><div class="info-block-header"><span class="info-title">${esc(r.name)}</span></div><p class="info-text">${esc(r.desc)}</p></div>`).join("")}`).join("")};
-const renderRegion=()=>{const r=D.regionTab,e=r.environment,npcs=getNpcs(),ug=[...new Set(r.residents.map(x=>x.group))];return`<div class="page-toolbar"><div><h1 class="page-heading">Gebiet: Barroazul</h1><p class="page-subtitle">Umgebung, Schauplätze & Einwohner-Namensliste</p></div><button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button></div><div class="accordion-list">${acc("Umgebungsbeschreibung Barroazul",`<div class="info-block gold-box"><div class="info-block-header"><span class="info-title">${esc(e.title)}</span><span class="badge badge-arcane">~1.500 Einw.</span></div><p class="info-text"><strong>Bevölkerung:</strong> ${esc(e.population)}<br>${esc(e.summary)}</p></div><div class="info-block"><div class="info-block-header"><span class="info-title">Atmosphäre & Sinne</span></div><p class="info-text">${esc(e.atmosphere)}</p></div><div class="info-block warn"><div class="info-block-header"><span class="info-title">Aktuelles Ereignis vor den Toren</span><span class="badge badge-blood">Rote Delegation</span></div><p class="info-text">${esc(e.currentEvent)}</p></div>`,{open:true,badge:"Blau/Schwarz",badgeType:"arcane",dotClass:"arcane"})}${acc("Schauplätze in & um Barroazul",r.locations.map(([n,t])=>`<div class="info-block"><div class="info-block-header"><span class="info-title">${esc(n)}</span></div><p class="info-text">${esc(t)}</p></div>`).join(""),{badge:String(r.locations.length),dotClass:"gold"})}${acc("Einwohner-Namensliste (Durchsuchbar)",`<div class="filter-bar"><input id="resident-search" class="form-input" type="search" placeholder="Einwohner suchen (Name, Volk, Rolle)..." value="${esc(resQ)}"><select id="resident-group" class="form-select"><option value="ALLE" ${resG==="ALLE"?"selected":""}>Alle Gruppen</option>${ug.map(g=>`<option value="${esc(g)}" ${resG===g?"selected":""}>${esc(g)}</option>`).join("")}</select></div><div id="residents-list-container">${renderResList()}</div>`,{open:true,badge:String(r.residents.length),badgeType:"poison",dotClass:"poison"})}${acc("Spontan-NSCs (Lokal auf Smartphone)",`<form id="quick-npc-form" class="form-stack"><input id="npc-name-input" class="form-input" type="text" placeholder="Name (z. B. Wache, Händler...)" required><input id="npc-role-input" class="form-input" type="text" placeholder="Kategorie / Volk / Ort" required><input id="npc-note-input" class="form-input" type="text" placeholder="Kurzbeschreibung / Notiz"><button class="btn btn-gold" type="submit">+ Spontan-NSC hinzufügen</button></form><div id="local-npcs-list">${npcs.length?npcs.map((p,i)=>`<div class="local-npc-item"><div><div class="info-title">${esc(p.name)} <span class="badge badge-arcane">${esc(p.role)}</span></div>${p.note?`<p class="info-text" style="margin-top: 3px;">${esc(p.note)}</p>`:""}</div><button class="delete-btn" data-delete-idx="${i}" type="button" aria-label="NSC löschen">×</button></div>`).join(""):`<p class="info-text" style="margin-top: 10px;">Noch keine Spontan-NSCs gespeichert. Neue Einträge bleiben lokal auf deinem Smartphone erhalten.</p>`}</div>`,{badge:String(npcs.length),badgeType:"arcane",dotClass:"arcane"})}</div>`};
-const bind=c=>{
-c.querySelectorAll(".accordion-trigger").forEach(b=>b.onclick=()=>{const o=b.closest(".accordion-item").classList.toggle("open");b.setAttribute("aria-expanded",String(o))});
-const ta=$("toggle-all-btn");if(ta)ta.onclick=()=>{allExp=!allExp;c.querySelectorAll(".accordion-item").forEach(i=>{i.classList.toggle("open",allExp);const t=i.querySelector(".accordion-trigger");if(t)t.setAttribute("aria-expanded",String(allExp))});ta.textContent=allExp?"Alle zuklappen":"Alle aufklappen"};
-const s1=$("ring-slot-1"),s2=$("ring-slot-2");if(s1&&s2){const u=()=>{const st=getRing();st.slot1=s1.value;st.slot2=s2.value;save(K.ring,st);const n=(st.slot1.trim()?1:0)+(st.slot2.trim()?1:0),m=$("ring-stress-meter");if(m){const[t,b]=stressData(n);m.className="stress-meter level-"+n;m.innerHTML=`<span>${esc(t)}</span><span class="badge ${b}">${n} / 2</span>`}};s1.oninput=s2.oninput=u}
-c.querySelectorAll(".ring-learned-word,.ring-learned-effect").forEach(i=>i.oninput=()=>{const x=parseInt(i.dataset.idx,10),st=getRing();st.learned[x][i.classList.contains("ring-learned-word")?"word":"effect"]=i.value;save(K.ring,st)});
-const rb=$("ring-roll-btn");if(rb)rb.onclick=()=>{const d6=Math.floor(Math.random()*6)+1;lastRoll={d6,d12:Math.floor(Math.random()*12)+1,isHit:d6>=3};render(false)};
-const bs=$("blade-sheathed-btn"),bd=$("blade-drawn-btn");if(bs&&bd){const setB=v=>{const s=getBlade();s.drawn=v;save(K.blade,s);render(false)};bs.onclick=()=>setB(false);bd.onclick=()=>setB(true)}
-const bn=$("blade-notes-input");if(bn)bn.oninput=()=>{const s=getBlade();s.notes=bn.value;save(K.blade,s)};
-const sq=$("resident-search"),sg=$("resident-group"),sl=$("residents-list-container");if(sq&&sg&&sl){const u=()=>{resQ=sq.value;resG=sg.value;sl.innerHTML=renderResList()};sq.oninput=u;sg.onchange=u}
-const qf=$("quick-npc-form");if(qf)qf.onsubmit=e=>{e.preventDefault();const name=$("npc-name-input").value.trim(),role=$("npc-role-input").value.trim(),note=$("npc-note-input").value.trim();if(!name||!role)return;const l=getNpcs();l.unshift({name,role,note});save(K.npcs,l);render(false)};
-c.querySelectorAll("[data-delete-idx]").forEach(b=>b.onclick=()=>{const l=getNpcs();l.splice(parseInt(b.dataset.deleteIdx,10),1);save(K.npcs,l);render(false)})};
-const render=(top=true)=>{const c=$("app-content");allExp=false;c.innerHTML=tab==="quests"?renderQuests():tab==="gebiet"?renderRegion():renderChar(tab);bind(c);if(top)window.scrollTo({top:0,behavior:"instant"})};
-document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");tab=b.dataset.tab;render(true)});
-render(true);
-</script></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Osmieen · Daggerheart GM-Screen (Stufe 2)</title>
+  <style>
+    /* =========================================================================
+       DESIGN-TOKENS & DARK-FANTASY THEME
+       ========================================================================= */
+    :root {
+      --bg-main: #0f1117;
+      --bg-card: #181c26;
+      --bg-card-elevated: #202636;
+      --bg-input: #11141d;
+      --border-subtle: #2a3142;
+      --border-strong: #3d4760;
+
+      --accent-gold: #d4a84f;
+      --accent-gold-soft: rgba(212, 168, 79, 0.14);
+
+      --accent-red: #c94040;
+      --accent-red-bright: #e65555;
+      --accent-red-soft: rgba(201, 64, 64, 0.18);
+
+      --accent-blue: #4da6ff;
+      --accent-blue-soft: rgba(77, 166, 255, 0.15);
+
+      --accent-magic: #a855f7;
+      --accent-magic-soft: rgba(168, 85, 247, 0.16);
+
+      --accent-emerald: #22c55e;
+      --accent-emerald-soft: rgba(34, 197, 94, 0.15);
+
+      --accent-orange: #f59e0b;
+      --accent-orange-soft: rgba(245, 158, 11, 0.16);
+
+      --text-primary: #eef2f8;
+      --text-secondary: #aeb8cc;
+      --text-muted: #78849e;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.44);
+
+      --header-height: 62px;
+      --nav-height: 66px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & FEAR-POOL-COUNTER
+       ========================================================================= */
+    .app-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: rgba(15, 17, 23, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.18;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .fear-widget {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-card);
+      border: 1px solid rgba(201, 64, 64, 0.6);
+      border-radius: 999px;
+      padding: 3px 5px;
+      flex-shrink: 0;
+    }
+
+    .fear-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-red-bright);
+      padding: 0 3px 0 6px;
+    }
+
+    .fear-btn {
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .fear-btn:active {
+      transform: scale(0.92);
+      background: var(--accent-red-soft);
+      color: var(--accent-red-bright);
+    }
+
+    .fear-value {
+      min-width: 24px;
+      text-align: center;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--accent-red-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       TOAST-BENACHRICHTIGUNG
+       ========================================================================= */
+    .toast-container {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: var(--text-primary);
+      border: 1px solid var(--accent-gold);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-container.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       HAUPTBEREICH & TOOLBAR
+       ========================================================================= */
+    .app-main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: calc(var(--header-height) + 14px) 12px calc(var(--nav-height) + 28px);
+    }
+
+    .page-toolbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .page-heading {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.22;
+    }
+
+    .page-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 3px 0 0;
+    }
+
+    .toggle-all-btn {
+      flex-shrink: 0;
+      min-height: 42px;
+      background: var(--bg-card);
+      color: var(--accent-gold);
+      border: 1px solid rgba(212, 168, 79, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toggle-all-btn:active {
+      background: var(--accent-gold-soft);
+    }
+
+    /* =========================================================================
+       BANNER, STAT-BAR, ATTRIBUTE-GRID & EXPERIENCES
+       ========================================================================= */
+    .todo-banner {
+      background: var(--accent-orange-soft);
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: #fde68a;
+      line-height: 1.45;
+    }
+
+    .status-banner {
+      background: linear-gradient(155deg, rgba(212, 168, 79, 0.12) 0%, var(--bg-card) 100%);
+      border: 1px solid rgba(212, 168, 79, 0.45);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .status-banner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .status-banner-grid strong { color: var(--text-primary); }
+
+    .char-hero {
+      background: linear-gradient(155deg, var(--bg-card) 0%, #121621 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quick-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .stat-box.alert-red {
+      border-color: var(--accent-red-bright);
+      background: var(--accent-red-soft);
+    }
+
+    .stat-box.alert-orange {
+      border-color: var(--accent-orange);
+      background: var(--accent-orange-soft);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-val.gold { color: var(--accent-gold); }
+    .stat-val.magic { color: var(--accent-magic); }
+    .stat-val.red { color: var(--accent-red-bright); }
+    .stat-val.emerald { color: var(--accent-emerald); }
+    .stat-val.orange { color: var(--accent-orange); }
+    .stat-val.blue { color: var(--accent-blue); }
+
+    .traits-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .trait-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 5px;
+      text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .trait-card.spellcast {
+      border-color: var(--accent-magic);
+      background: var(--accent-magic-soft);
+    }
+
+    .trait-card.debuff-red {
+      border-color: var(--accent-red-bright) !important;
+      background: var(--accent-red-soft) !important;
+    }
+
+    .trait-card.debuff-orange {
+      border-color: var(--accent-orange) !important;
+      background: var(--accent-orange-soft) !important;
+    }
+
+    .trait-name {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .trait-sub {
+      display: block;
+      font-size: 0.63rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .trait-mod {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+    }
+
+    .trait-card.spellcast .trait-mod { color: var(--accent-magic); }
+    .trait-card.debuff-red .trait-mod { color: var(--accent-red-bright); }
+    .trait-card.debuff-orange .trait-mod { color: var(--accent-orange); }
+
+    .exp-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .exp-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .exp-pill strong { color: var(--accent-gold); }
+
+    /* =========================================================================
+       AKKORDEONS
+       ========================================================================= */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .accordion-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .accordion-item.highlight-gold { border-color: rgba(212, 168, 79, 0.58); }
+    .accordion-item.highlight-red { border-color: rgba(201, 64, 64, 0.62); }
+    .accordion-item.highlight-magic { border-color: rgba(168, 85, 247, 0.58); }
+    .accordion-item.highlight-emerald { border-color: rgba(34, 197, 94, 0.52); }
+    .accordion-item.highlight-blue { border-color: rgba(77, 166, 255, 0.52); }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-trigger:active { background: rgba(255, 255, 255, 0.03); }
+
+    .accordion-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .accordion-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-gold);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 2px 14px 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* =========================================================================
+       BADGES, INFO-BLÖCKE, TABELLEN & LISTEN
+       ========================================================================= */
+    .badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-gold { color: var(--accent-gold); background: var(--accent-gold-soft); border-color: rgba(212, 168, 79, 0.45); }
+    .badge-magic { color: var(--accent-magic); background: var(--accent-magic-soft); border-color: rgba(168, 85, 247, 0.45); }
+    .badge-red { color: var(--accent-red-bright); background: var(--accent-red-soft); border-color: rgba(201, 64, 64, 0.5); }
+    .badge-orange { color: var(--accent-orange); background: var(--accent-orange-soft); border-color: rgba(245, 158, 11, 0.45); }
+    .badge-emerald { color: var(--accent-emerald); background: var(--accent-emerald-soft); border-color: rgba(34, 197, 94, 0.45); }
+    .badge-blue { color: var(--accent-blue); background: var(--accent-blue-soft); border-color: rgba(77, 166, 255, 0.45); }
+    .badge-muted { color: var(--text-secondary); background: rgba(255, 255, 255, 0.06); border-color: var(--border-strong); }
+
+    .info-block {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-top: 10px;
+    }
+
+    .info-block.warn { border-color: rgba(201, 64, 64, 0.65); background: var(--accent-red-soft); }
+    .info-block.orange-box { border-color: rgba(245, 158, 11, 0.62); background: var(--accent-orange-soft); }
+    .info-block.gold-box { border-color: rgba(212, 168, 79, 0.52); background: var(--accent-gold-soft); }
+    .info-block.magic-box { border-color: rgba(168, 85, 247, 0.55); background: var(--accent-magic-soft); }
+    .info-block.emerald-box { border-color: rgba(34, 197, 94, 0.5); background: var(--accent-emerald-soft); }
+    .info-block.blue-box { border-color: rgba(77, 166, 255, 0.5); background: var(--accent-blue-soft); }
+
+    .info-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .info-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .info-text {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .bullet-list li { margin-bottom: 6px; }
+    .bullet-list strong { color: var(--text-primary); }
+
+    .sub-heading {
+      margin: 14px 0 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+    }
+
+    .compact-table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .compact-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      background: var(--bg-input);
+    }
+
+    .compact-table th, .compact-table td {
+      padding: 8px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .compact-table th {
+      background: var(--bg-card-elevated);
+      color: var(--accent-gold);
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .compact-table tr:last-child td { border-bottom: none; }
+
+    /* =========================================================================
+       FORMULARE, BUTTONS, TRACKER & CHIPS
+       ========================================================================= */
+    .form-input, .form-textarea {
+      width: 100%;
+      min-height: 44px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .form-textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .form-select {
+      width: 100%;
+      min-height: 44px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .form-select:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .race-select-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .race-select-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .race-field-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .race-field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .swap-btn {
+      min-width: 44px;
+      min-height: 44px;
+      margin-top: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-elevated);
+      color: var(--accent-gold);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .swap-btn:active {
+      background: var(--accent-gold-soft);
+      transform: scale(0.95);
+    }
+
+    .ancestry-result-box {
+      background: var(--bg-input);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .ancestry-result-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 4px 0 6px;
+    }
+
+    .ancestry-desc-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .ancestry-desc-list li {
+      margin-bottom: 3px;
+    }
+
+    .ancestry-lore-note {
+      margin-top: 7px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--accent-orange-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 0.76rem;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    .btn {
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4a84f 0%, #b5842e 100%);
+      color: #0f1117;
+      width: 100%;
+    }
+
+    .btn-magic {
+      background: var(--accent-magic-soft);
+      border-color: rgba(168, 85, 247, 0.55);
+      color: #d8b4fe;
+      width: 100%;
+    }
+
+    .btn-outline {
+      background: var(--bg-card-elevated);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      background: var(--accent-red-soft);
+      border-color: rgba(201, 64, 64, 0.55);
+      color: var(--accent-red-bright);
+    }
+
+    .btn-emerald {
+      background: var(--accent-emerald-soft);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: var(--accent-emerald);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 10px;
+      font-size: 0.77rem;
+    }
+
+    .slot-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .slot-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .slot-actions .btn { flex: 1; }
+
+    .stress-meter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .stress-meter.level-0 { background: var(--accent-emerald-soft); border: 1px solid rgba(34, 197, 94, 0.45); color: var(--accent-emerald); }
+    .stress-meter.level-1 { background: var(--accent-orange-soft); border: 1px solid rgba(245, 158, 11, 0.5); color: var(--accent-orange); }
+    .stress-meter.level-2 { background: var(--accent-red-soft); border: 1px solid rgba(201, 64, 64, 0.55); color: var(--accent-red-bright); }
+
+    .roll-result-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-elevated);
+    }
+
+    .roll-result-box.hit { border-color: var(--accent-gold); background: rgba(212, 168, 79, 0.14); }
+    .roll-result-box.echo { border-color: var(--text-muted); background: rgba(120, 132, 158, 0.15); }
+
+    .d12-table {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .d12-row {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .d12-row.rolled {
+      border-color: var(--accent-gold);
+      background: rgba(212, 168, 79, 0.22);
+      color: var(--text-primary);
+    }
+
+    .d12-num {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-card-elevated);
+      color: var(--accent-gold);
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vocab-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      margin-top: 8px;
+    }
+
+    /* Nightblood 3-Wege-Schalter & Fund-Toggle */
+    .loot-toggle-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .loot-toggle-banner.pending {
+      background: var(--accent-orange-soft);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+
+    .loot-toggle-banner.owned {
+      background: var(--accent-emerald-soft);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      color: var(--accent-emerald);
+    }
+
+    .blade-toggle-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .blade-state-btn {
+      min-height: 48px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .blade-state-btn.active-sheathed {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    .blade-state-btn.active-drawn {
+      border-color: var(--accent-red-bright);
+      background: var(--accent-red-soft);
+      color: var(--accent-red-bright);
+      box-shadow: 0 0 12px rgba(201, 64, 64, 0.3);
+    }
+
+    .blade-state-btn.active-hangover {
+      border-color: var(--accent-orange);
+      background: var(--accent-orange-soft);
+      color: var(--accent-orange);
+    }
+
+    /* Checklisten & Listen */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+      margin-top: 7px;
+    }
+
+    .checklist-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .checklist-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent-gold);
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .checklist-label.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .filter-chip {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .local-item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid rgba(212, 168, 79, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .delete-btn {
+      min-width: 36px;
+      min-height: 36px;
+      background: var(--accent-red-soft);
+      color: var(--accent-red-bright);
+      border: 1px solid rgba(201, 64, 64, 0.45);
+      border-radius: 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .inline-add-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    /* =========================================================================
+       NAMENSGENERATOR SPEZIFISCHES STYLING
+       ========================================================================= */
+    .gen-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill-btn {
+      flex: 1 1 auto;
+      min-height: 40px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .pill-btn.full-row {
+      flex: 1 1 100%;
+      text-align: left;
+    }
+
+    .group-section {
+      transition: opacity 0.2s ease;
+    }
+
+    .group-section.disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .toggle-option-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .check-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .check-option input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--accent-gold);
+    }
+
+    .name-result-card {
+      background: linear-gradient(155deg, rgba(212, 168, 79, 0.12) 0%, var(--bg-card) 100%);
+      border: 1px solid rgba(212, 168, 79, 0.6);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .name-result-big {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      margin: 4px 0 8px;
+      word-break: break-word;
+    }
+
+    .address-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .address-box strong { color: var(--accent-gold); }
+
+    .name-grid-ref {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .name-ref-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .name-ref-num {
+      color: var(--accent-gold);
+      font-weight: 800;
+      font-size: 0.72rem;
+      min-width: 20px;
+    }
+
+    /* Footer Reset (2-Schritt) */
+    .app-footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .reset-confirm-box {
+      margin-top: 10px;
+      background: var(--accent-red-soft);
+      border: 1px solid rgba(201, 64, 64, 0.58);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.83rem;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       FIXIERTE BOTTOM-NAVIGATION (6 TABS)
+       ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(15, 17, 23, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 5px 2px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      min-height: 48px;
+    }
+
+    .nav-icon {
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-gold);
+    }
+
+    @media (min-width: 560px) {
+      .quick-stats-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .traits-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .vocab-row { grid-template-columns: 1fr 2fr; }
+      .name-grid-ref { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER MIT FEAR-POOL-COUNTER -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-title">Osmieen · GM-Screen</span>
+      <span class="brand-sub">Stufe 2 (Tier 2)</span>
+    </div>
+    <div class="fear-widget" aria-label="Fear-Pool-Counter">
+      <span class="fear-label">Fear</span>
+      <button class="fear-btn" id="fear-minus" type="button" aria-label="Fear verringern">−</button>
+      <span class="fear-value" id="fear-value">0</span>
+      <button class="fear-btn" id="fear-plus" type="button" aria-label="Fear erhöhen">+</button>
+    </div>
+  </header>
+
+  <!-- HAUPTINHALT -->
+  <main class="app-main" id="app-content"></main>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- FIXIERTE BOTTOM-NAVIGATION (6 TABS) -->
+  <nav class="bottom-nav" aria-label="Hauptnavigation">
+    <button class="nav-btn active" data-tab="malkus" type="button">
+      <span class="nav-icon">🧙</span>
+      <span>Malkus</span>
+    </button>
+    <button class="nav-btn" data-tab="silvia" type="button">
+      <span class="nav-icon">🌙</span>
+      <span>Silvia</span>
+    </button>
+    <button class="nav-btn" data-tab="fly" type="button">
+      <span class="nav-icon">🗡️</span>
+      <span>Fly</span>
+    </button>
+    <button class="nav-btn" data-tab="quests" type="button">
+      <span class="nav-icon">📜</span>
+      <span>Quests</span>
+    </button>
+    <button class="nav-btn" data-tab="gebiet" type="button">
+      <span class="nav-icon">🗺️</span>
+      <span>Gebiet</span>
+    </button>
+    <button class="nav-btn" data-tab="namen" type="button">
+      <span class="nav-icon">🎲</span>
+      <span>Namen</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // === HIER DEINE DATEN AKTUALISIEREN ===
+    // Alle Kampagnendaten und alle 300 Namen liegen zentral in CAMPAIGN_DATA.
+    // =========================================================================
+    const CAMPAIGN_DATA = {
+      characters: {
+        // ---------------------------------------------------------------------
+        // TAB 1: MALKUS DELVIN (Vanessa) — Stufe 2 (Tier 2)
+        // ---------------------------------------------------------------------
+        malkus: {
+          name: "Malkus Delvin",
+          player: "Vanessa",
+          todoBanner: "⚠️ Level-2-Daten von Vanessa noch offen: 2 gewählte Upgrades, neue 3. Experience (+2) & neue Domänenkarte (Lvl 1–2) nachfragen.",
+          subtitle: "Infernis · Freeborne · Warlock (Pact of the Endless) · Patron: Gabriel (Geld & Mischief)",
+          quickStats: [
+            { label: "Evasion", value: "11", style: "gold" },
+            { label: "HP", value: "5", style: "red" },
+            { label: "Stress", value: "6", style: "" },
+            { label: "Leather", value: "8/15 (3)", style: "" },
+            { label: "Prof.", value: "2", style: "emerald" },
+            { label: "Spellcast", value: "Pre +2", style: "magic" }
+          ],
+          traits: [
+            { key: "agility", label: "Agility", mod: 0 },
+            { key: "strength", label: "Strength", mod: -1 },
+            { key: "finesse", label: "Finesse", mod: 0 },
+            { key: "instinct", label: "Instinct", mod: 1 },
+            { key: "presence", label: "Presence", mod: 2, spellcast: true },
+            { key: "knowledge", label: "Knowledge", mod: 1 }
+          ],
+          experiences: [
+            { name: "Schattenläufer", bonus: "+2" },
+            { name: "Akzentversteher", bonus: "+2" },
+            { name: "3. Experience (noch offen)", bonus: "+2" }
+          ],
+          equipment: [
+            { label: "Scepter (2H)", text: "Presence +2 | Far: 2d6 mag (Prof. 2) · Versatile: Melee 2d8 mag." },
+            { label: "Leather Armor", text: "Schwellen 8 / 15 · Armor Score 3." },
+            { label: "Klassengegenstand", text: "Unlösbarer Pakt-Ring von Gabriel." }
+          ],
+          classFeatures: [
+            { name: "Patron's Pact", badge: "Warlock", badgeType: "magic", text: "1 Favor ausgeben → W6 Patron-Würfel auf Geld- oder Mischief-Wurf addieren." },
+            { name: "Patron's Boon", badge: "3 Hope", badgeType: "gold", text: "Fehlschlag mit Vorteil wiederholen." },
+            { name: "Patron's Mantle", badge: "1 Favor", badgeType: "magic", text: "+Tier (+2) auf Schadensschwellenwerte & Vorteil beim Einschüchtern." },
+            { name: "Deathless Embrace", badge: "1x/Rast", badgeType: "red", text: "Beliebig viele Favors als W6 würfeln; jedes Ergebnis 4+ heilt 1 HP." }
+          ],
+          domainCards: [
+            { name: "Voice of Dread", badge: "Dread · Lvl 1", badgeType: "magic", text: "Spellcast (Presence +2) → Ziel markiert 1 Stress & ist vorübergehend Restrained." },
+            { name: "Blighting Strike", badge: "Dread · Lvl 1", badgeType: "magic", text: "Far, 2d6+1 mag bei Hope / 2d10+1 mag bei Fear; nächster Angriff des Ziels macht halben Schaden." },
+            { name: "Stufe-2-Domänenkarte", badge: "Noch offen", badgeType: "orange", text: "Neue Karte aus Dread oder Grace (Lvl 1–2) noch bei Vanessa nachfragen." }
+          ],
+          ancestryCommunity: [
+            { name: "Infernis", badge: "Abstammung", badgeType: "red", text: "Fearless (2 Stress → Fear zu Hope) · Dread Visage (Vorteil beim Einschüchtern)." },
+            { name: "Freeborne", badge: "Gemeinschaft", badgeType: "gold", text: "Unbound (1x/Session → Fear-Wurf in Hope-Wurf umwandeln)." }
+          ],
+          ringArtifact: {
+            d12Table: [
+              { roll: 1, word: "STILL-STAND!", effect: "Close, Reakt. 13: Restrained & verstummt" },
+              { roll: 2, word: "BREN-NE!", effect: "Very Close, 2W6 mag + 1 Stress" },
+              { roll: 3, word: "FORT!", effect: "Melee → auf Close geschleudert, 1W10 mag" },
+              { roll: 4, word: "SCHLAF!", effect: "Very Close, Reakt. 13: Asleep bis Schaden oder 1 Fear" },
+              { roll: 5, word: "NE-BEL!", effect: "Very Close dichter Aschenebel, blockiert Sicht" },
+              { roll: 6, word: "BLUT-SCHULD!", effect: "Very Close, 1W10+2 mag; bei ≥1 HP heilt Malkus 1 HP" },
+              { roll: 7, word: "ZEI-GE!", effect: "Close: Verborgenes/Illusionen/Hidden aufgedeckt" },
+              { roll: 8, word: "KNI-E!", effect: "Very Close ALLE inkl. Verbündete: 1 Stress + Vulnerable" },
+              { roll: 9, word: "SCHUTZ!", effect: "Nächster Schaden -1W8" },
+              { roll: 10, word: "VER-GISS!", effect: "Melee, Reakt. 14: vergisst letzte Minute" },
+              { roll: 11, word: "BIN-DUNG!", effect: "Close, 1W8+1 + Restrained" },
+              { roll: 12, word: "UN-HEIL!", effect: "Rückkopplung: Lichter aus, Glas bricht, alle in Close inkl. Malkus +1 Stress, SL +1 Fear" }
+            ],
+            gabrielQuotes: [
+              { en: "„OH YES! Finally! Wait—did you just swallow the consonant? Pathetic, say it HARDER!“", de: "Malkus versteht: „…JA! Endlich! … erbärmlich … HÄRTER!“" },
+              { en: "„HAHA! Beautiful! That sounded like a dying goat, but I GOT IT! Do another one!“", de: "Malkus versteht: „… Schön! … tote Ziege … ich HAB’S! … noch eins!“" },
+              { en: "„Close, little thief, SO close! You butchered the ending—do you even HAVE a tongue?!“", de: "Malkus versteht: „Nah … kleiner Dieb … Ende … Zunge?!“" }
+            ]
+          }
+        },
+
+        // ---------------------------------------------------------------------
+        // TAB 2: SILVIA PEVEZ DE GUZMÁN (Mirco) — Stufe 2 (Tier 2)
+        // ---------------------------------------------------------------------
+        silvia: {
+          name: "Silvia Pevez de Guzmán",
+          player: "Mirco",
+          subtitle: "Goblin (1,0235 m / 1,035 m Ohren) · Loreborne · Witch (Moon) · Ziel: nicht-magischer Sprengstoff",
+          quickStats: [
+            { label: "Evasion", value: "11", style: "gold" },
+            { label: "HP", value: "6", style: "red" },
+            { label: "Stress", value: "7", style: "emerald" },
+            { label: "Gambeson", value: "7/13 (3)", style: "" },
+            { label: "Prof.", value: "2", style: "emerald" },
+            { label: "Spellcast", value: "Ins +2", style: "magic" }
+          ],
+          traits: [
+            { key: "agility", label: "Agility", mod: 0 },
+            { key: "strength", label: "Strength", mod: -1 },
+            { key: "finesse", label: "Finesse", mod: 0 },
+            { key: "instinct", label: "Instinct", mod: 2, spellcast: true },
+            { key: "presence", label: "Presence", mod: 1 },
+            { key: "knowledge", label: "Knowledge", mod: 1 }
+          ],
+          experiences: [
+            { name: "Experimentierfreudig", bonus: "+2" },
+            { name: "Geschmackserfahren", bonus: "+2" },
+            { name: "Hyperfokus", bonus: "+2" }
+          ],
+          skullDefaultHooks: [
+            { id: "sk1", text: "Hinweis auf verborgene Nightblood-Klinge streuen", done: false },
+            { id: "sk2", text: "Reaktion beim Grenzübertritt ins Schwarze Gebiet", done: false },
+            { id: "sk3", text: "Reaktion auf Vampirpriester / Inquisition", done: false }
+          ],
+          equipment: [
+            { label: "Dualstaff (2H)", text: "Instinct +2 | Far | 2d6+3 mag (Prof. 2)." },
+            { label: "Gambeson Armor", text: "Schwellen 7 / 13 · Score 3 · Flexible (+1 Evasion → 11)." },
+            { label: "Sprechender Schädel", text: "SL-Plot-Auslöser (u. a. Spur zu Nightblood)." },
+            { label: "Wahrsagestein / Haustier", text: "Klassen-/Forschungsgegenstände & Sprengstoff-Utensilien." }
+          ],
+          classFeatures: [
+            { name: "Witch's Charm", badge: "3 Hope", badgeType: "gold", text: "Fehlschlag in einen Erfolg mit Fear umwandeln." },
+            { name: "Hex", badge: "1 Stress · Far", badgeType: "magic", text: "-2 auf Schaden & Difficulty, max. 2 Ziele gleichzeitig." },
+            { name: "Commune", badge: "1x/Long Rest", badgeType: "blue", text: "2W6 Visionen / Antwort von Ahnen, Geist oder Gott." },
+            { name: "Night's Glamour", badge: "Moon · SC 13", badgeType: "magic", text: "Illusion; Gegner in Close zahlen 1 Stress zum Angreifen." }
+          ],
+          domainCards: [
+            { name: "Siphon Essence", badge: "Dread · Lvl 2", badgeType: "red", text: "1x/Long Rest, Very Close, 2d12+4 mag (bei Erfolg mit Fear: 3d12+4 mag!). Heilt so viele HP, wie das Ziel markiert." },
+            { name: "Natural Familiar", badge: "Sage · Lvl 2", badgeType: "emerald", text: "1 Hope (2 Hope fliegend): Vertrauter für einfache Aufgaben, 1 Stress um durch Augen zu sehen, +1d6 Schaden gegen Gegner in Melee zum Vertrauten." },
+            { name: "Vicious Entangle", badge: "Sage · Lvl 1", badgeType: "emerald", text: "Far, 1d8+1 phy + Restrained; 1 Hope für 2. Ziel in Very Close." },
+            { name: "Umbral Veil", badge: "Dread · Lvl 1", badgeType: "magic", text: "1x/Rast, 1 Stress → Token = aktueller GM-Fear-Pool, -1 auf gegnerische Angriffe pro Token." }
+          ],
+          ancestryCommunity: [
+            { name: "Goblin (1,0235 m / 1,035 m Ohren)", badge: "Abstammung", badgeType: "emerald", text: "Surefooted (ignoriert Nachteil bei Agility) · Danger Sense (1x/Rast, 1 Stress: Gegner in Very Close muss neu würfeln)." },
+            { name: "Loreborne", badge: "Gemeinschaft", badgeType: "blue", text: "Well-Read (Vorteil bei Geschichte, Kultur & Politik)." }
+          ]
+        },
+
+        // ---------------------------------------------------------------------
+        // TAB 3: FLY VIBORA / FLORINE (Sarah) — Stufe 2 (Tier 2)
+        // ---------------------------------------------------------------------
+        fly: {
+          name: "Fly Vibora (Florine)",
+          player: "Sarah",
+          subtitle: "Katari · Slyborne (Mafia aus Alta Gracia: schwarz/rot/blau) · Assassin (Poisoners Guild)",
+          quickStats: [
+            { label: "Evasion", value: "13", style: "gold" },
+            { label: "HP", value: "5", style: "red" },
+            { label: "Stress", value: "6", style: "" },
+            { label: "Leather", value: "8/15 (3)", style: "" },
+            { label: "Prof.", value: "2", style: "emerald" },
+            { label: "Spellcast", value: "Kno +1", style: "magic", dynamicSpellcast: true }
+          ],
+          traits: [
+            { key: "agility", label: "Agility", mod: 2 },
+            { key: "strength", label: "Strength", mod: -1 },
+            { key: "finesse", label: "Finesse", mod: 1 },
+            { key: "instinct", label: "Instinct", mod: 0 },
+            { key: "presence", label: "Presence", mod: 0 },
+            { key: "knowledge", label: "Knowledge", mod: 1, spellcast: true }
+          ],
+          experiences: [
+            { name: "(An)schleichen", bonus: "+3" },
+            { name: "Stimmen imitieren", bonus: "+3" },
+            { name: "Lügen", bonus: "+2" }
+          ],
+          equipment: [
+            { label: "Broadsword + Shortsword", text: "Nahkampf: Treffer +3 (Agi +2, Reliable +1), Schaden 2d8+2 phy (Paired +2)." },
+            { label: "Leather Armor", text: "Schwellen 8 / 15 · Armor Score 3." },
+            { label: "Klassengegenstand", text: "Streitkolben mit einer Insignie (WICHTIG: kein Schwert!)." }
+          ],
+          classFeatures: [
+            { name: "Deadly Determination", badge: "3 Hope", badgeType: "gold", text: "2 Stress klären." },
+            { name: "Marked for Death", badge: "1 Stress · Tier 2", badgeType: "red", text: "+2d4 Schaden (Tier 2); GM zahlt 2 Fear zum Entfernen." },
+            { name: "Get In & Get Out", badge: "1 Hope", badgeType: "blue", text: "Schneller/unauffälliger Weg + Vorteil auf nächsten Wurf." },
+            { name: "Toxic Concoctions", badge: "Poisoners Guild", badgeType: "emerald", text: "1 Stress → 1d4+1 Token: Ghost Petal (Vulnerable) · Grave Spore (+1 Stress) · Leech Weed (+1d6 Schaden)." }
+          ],
+          domainCards: [
+            { name: "Rain of Blades", badge: "Midnight · Lvl 1", badgeType: "magic", text: "1 Hope, Spellcast (Knowledge) auf alle Ziele in Very Close: 2d8+2 mag (Prof. 2), +1d8 Extraschaden gegen Vulnerable-Ziele (Top-Kombo nach Ghost Petal!)." },
+            { name: "Uncanny Disguise", badge: "Midnight · Lvl 1", badgeType: "magic", text: "1 Stress, Humanoiden-Verkleidung, Vorteil Presence, Token = Spellcast Trait." },
+            { name: "Get Back Up", badge: "Blade · Lvl 1", badgeType: "red", text: "Bei Severe Damage 1 Stress markieren → Schwere um 1 Stufe reduzieren." }
+          ],
+          ancestryCommunity: [
+            { name: "Katari", badge: "Abstammung", badgeType: "gold", text: "Feline Instincts (2 Hope: Hope-Würfel bei Agility neu würfeln) · Retracting Claws (Agility Melee → Vulnerable)." },
+            { name: "Slyborne", badge: "Gemeinschaft", badgeType: "magic", text: "Scoundrel (Vorteil bei Kriminellen, Lügen erkennen & Versteck finden)." }
+          ]
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // TAB 4: QUESTS & KAMPAGNENSTAND
+      // -----------------------------------------------------------------------
+      questsTab: {
+        status: {
+          position: "Kleines Dorf im Blauen Gebiet (kurz vor Grenze zur Schwarzen Region)",
+          goal: "Nord-Nordost → Minen im Schwarzen Gebiet",
+          time: "Morgen nach Übernachtung; Wachen aus Barroazul haben den gefangenen Kutschen-Entführer abgeholt"
+        },
+        defaultChecklist: [
+          { id: "q1", text: "Vanessas Stufe-2-Upgrades, 3. Experience & neue Domänenkarte für Malkus einsammeln", done: false },
+          { id: "q2", text: "Übergang ins Schwarze Gebiet & ersten Minen-Aufhänger planen", done: false },
+          { id: "q3", text: "Nightblood-Spur über Silvias sprechenden Schädel streuen", done: false },
+          { id: "q4", text: "Tier-2-Waffen/-Rüstungen als baldigen Loot einplanen", done: false },
+          { id: "q5", text: "Schicksal von Vohar (bei Don Valerio) & namenlosem Vampirpriester im Hinterkopf behalten", done: false }
+        ],
+        openThreads: [
+          { title: "Grenzübertritt ins Schwarze Gebiet", badge: "Aktuell", badgeType: "orange", text: "Klimawechsel zu Korruption, Erpressung, Blutraffinerien und den Schwarzen Minen." },
+          { title: "Entführte Kutsche", badge: "Spur", badgeType: "blue", text: "Wer waren die Auftraggeber? Gibt es Dokumente oder Verbindungen zu den Minen?" },
+          { title: "Namenloser Vampirpriester auf der Straße", badge: "SL-Joker", badgeType: "red", text: "Ruhige Begegnung Richtung Grenzdorf – perfekter Rückkehr-Joker bei Kontrollen." },
+          { title: "Vohar lebt in Don Valerios Hand", badge: "Offen", badgeType: "red", text: "Lebend an Valerio übergeben – eingesperrt, beseitigt oder heimlich weiter aktiv?" },
+          { title: "Gabriels Vokabeljagd", badge: "Malkus", badgeType: "magic", text: "Malkus sammelt deutsche Götterwörter über den unlösbaren Pakt-Ring." },
+          { title: "Silvias Sprengstoff-Suche", badge: "Silvia", badgeType: "emerald", text: "Suche nach physikalischem, nicht-magischem Sprengstoff (gilt als Ketzerei)." },
+          { title: "Rote Reliquien-Delegation (Santa Brisa)", badge: "Welt", badgeType: "red", text: "Capitán Ignacio Valdés, Sacerdotisa Valeriana Cruz & Don Ramiro „El Toro“." }
+        ],
+        storyArchive: [
+          { title: "Barroazul & Vohar", text: "Kräuter bei Lucia abgegeben → Audienz bei Don Valerio → Vohar in der Alten Pumpstation per Social besiegt → Vohar lebend + Galenos Leiche in 2 Säcken nach Barroazul gebracht & Belohnung kassiert." },
+          { title: "Aufbruch Nord-Nordost & Vampirpriester", text: "Barroazul Richtung Schwarze Minen verlassen; ruhiges Gespräch mit einem namenlosen Vampirpriester auf der Straße." },
+          { title: "Grenzdorf & Kutschen-Entführer", text: "Entführte Kutsche enttarnt (1 Entführer niedergeschlagen, 1 auf der Flucht erschossen). Am Morgen holten Wachen aus Barroazul den Gefangenen ab." }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // TAB 5: GEBIET, ORTE & PERSONEN
+      // -----------------------------------------------------------------------
+      regionTab: {
+        currentArea: {
+          title: "Grenzdorf & Übergang ins Schwarze Gebiet",
+          badge: "Blau → Schwarz",
+          description: "Kleines Dorf am äußersten Rand des Blauen Gebiets, kurz vor der Grenze zur Schwarzen Region. Der Sumpfnebel weicht langsam Rauch, Eisen und Kohle."
+        },
+        directory: [
+          { name: "Namenloser Vampirpriester", cat: "Grenzdorf/Reise", role: "SL-Joker · Straße NNO", desc: "Ruhiges Gespräch auf der Straße Richtung Grenzdorf." },
+          { name: "Barroazul-Wachen", cat: "Grenzdorf/Reise", role: "Eskorte · Stadtwache", desc: "Holten morgens den gefangenen Kutschen-Entführer ab." },
+          { name: "Don Valerio de Mendoza", cat: "Barroazul-Politik", role: "Mensch/Elf · Barde Lvl 6", desc: "Verwitweter Lokalpolitiker; hält Vohar in Gewahrsam, erhielt Galenos Leiche." },
+          { name: "Galeno de Mendoza", cat: "Barroazul-Politik", role: "Reanimated · Toter Sohn", desc: "Leiche aus Vohars Pumpstation geborgen und an Valerio übergeben." },
+          { name: "Magistrat Ramón Vega", cat: "Barroazul-Politik", role: "Zwerg · Verwalter", desc: "Sturer, pragmatischer Verwalter für Metall- und Wasserquoten." },
+          { name: "Senadora Isadora Cortez", cat: "Barroazul-Politik", role: "Drakona/Mensch · Senatorin", desc: "Einschüchternde politische Präsenz mit feinen Schuppen." },
+          { name: "Vohar", cat: "Gelehrte", role: "Tidekin · Klempner-Nekromant", desc: "Verstoßener Anatom; lebt in Don Valerios Gewahrsam." },
+          { name: "Dr. Elena Rostro", cat: "Gelehrte", role: "Elf · Akademie-Leitung", desc: "Leitende Theoretikerin mit aquatischen Zügen." },
+          { name: "Mateo Solis", cat: "Gelehrte", role: "Gnom · Laborassistent", desc: "Übermüdeter Assistent für Wasserproben." },
+          { name: "Beatriz Navarro", cat: "Gelehrte", role: "Aetheris/Mensch · Alchemistin", desc: "Verachtet nicht-magischen Sprengstoff als Ketzerei." },
+          { name: "Victor Blanco", cat: "Gelehrte", role: "Clank · Hydraulik-Ingenieur", desc: "Chef-Ingenieur der neuen Wasserkläranlage in Barroazul." },
+          { name: "Silas Varo", cat: "Gelehrte", role: "Mensch · Forscher", desc: "Arroganter Gelehrter, der Vohar aus der Gilde warf." },
+          { name: "Miguel", cat: "Unterwelt/Bürger", role: "Katari · Mafia-Kontakt", desc: "Schmuggel-Koordinator (Slyborne) aus Alta Gracia." },
+          { name: "Raúl", cat: "Unterwelt/Bürger", role: "Simiah/Goblin · Späher", desc: "Flinker Straßendieb & Spion." },
+          { name: "Carlos", cat: "Unterwelt/Bürger", role: "Earthkin · Kupferschmied", desc: "Unempfindlich gegen Schmiedehitze." },
+          { name: "Rosa", cat: "Unterwelt/Bürger", role: "Firbolg/Mensch · Wirtin", desc: "Resolute Wirtin der Taverne in Barroazul." },
+          { name: "Javier", cat: "Unterwelt/Bürger", role: "Ork · Fuhrknecht", desc: "Treibt die schweren Transport-Bestien an." },
+          { name: "Inés", cat: "Unterwelt/Bürger", role: "Tidekin · Marktfrau", desc: "Händlerin für Sumpffisch." },
+          { name: "Carmen", cat: "Unterwelt/Bürger", role: "Zwerg · Mechanikerin", desc: "Wartet schwere Ventile an der Kläranlage." },
+          { name: "Tomás", cat: "Unterwelt/Bürger", role: "Mensch · Stadtwache", desc: "Korrupter Wachmann am Stadttor." },
+          { name: "Lucia", cat: "Unterwelt/Bürger", role: "Fungril · Heilerin", desc: "Illegale Sumpf-Quacksalberin; erhielt ihren Kräuterbeutel zurück." },
+          { name: "Maria", cat: "Unterwelt/Bürger", role: "Halbling · Bäuerin", desc: "Abergläubische Bäuerin vom Stadtrand." },
+          { name: "Gustav & Rodrigo", cat: "Unterwelt/Bürger", role: "Ribbet-Fischer & Echo-Direktor (Azcanta)", desc: "Gustav beobachtet die Gruppe heimlich und schreibt Briefe an Schwippschwager Rodrigo." },
+          { name: "Inquisidor Mayor Lorenzo de Alcántara", cat: "Inquisition", role: "Distrikt-Inquisitor (Blau)", desc: "Eiskalter Analytiker & Meister der magischen Spurenanalyse." },
+          { name: "Aktuelles Grenzdorf", cat: "Orte/Städte", role: "Standort (Blau)", desc: "Letzter Halt im Blauen Gebiet vor der Schwarzen Grenze." },
+          { name: "Schwarzes Gebiet / Minen", cat: "Orte/Städte", role: "Reiseziel (NNO · Schwarz)", desc: "Industrielles Bergbaugebiet & Blutraffinerien." },
+          { name: "Barroazul", cat: "Orte/Städte", role: "Sumpf- & Klärstadt (Blau)", desc: "Ca. 1.500 EW; Schauplatz der Vohar- und Mendoza-Quest." },
+          { name: "Alta Gracia", cat: "Orte/Städte", role: "Mafia-Hochburg", desc: "Ca. 2.500 EW; Flys Heimat & Poisoners Guild." },
+          { name: "Adanto (Weiß · Elidia)", cat: "Orte/Städte", role: "Hauptstadt · Weiß", desc: "Gesetz, Bürokratie & Sonnenlicht-Immunität." },
+          { name: "Azcanta (Blau · Efaro)", cat: "Orte/Städte", role: "Hauptstadt · Blau", desc: "Akademien, Uhrwerk, Wasserinfrastruktur & Rodrigos Echo-Kommission." },
+          { name: "Aclazotz (Schwarz · Erebia)", cat: "Orte/Städte", role: "Hauptstadt · Schwarz", desc: "Minen, Blutraffinerien, Korruption & Industrie." },
+          { name: "Bastión Escupefuego (Rot · Porfira)", cat: "Orte/Städte", role: "Hauptstadt · Rot", desc: "Feuer, Ekstase, Arena-Spektakel & Leidenschaft." },
+          { name: "Itlimoc (Grün · Nileo)", cat: "Orte/Städte", role: "Hauptstadt · Grün", desc: "Urwald, Bestien & biologische Schöpfung." }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // TAB 6: OSMIEEN NPC-NAMENSGENERATOR (ALLE 300 NAMEN EXAKT)
+      // -----------------------------------------------------------------------
+      nameGenerator: {
+        commonMale: [
+          "Pablo","Luis","Pedro","Jorge","Juan","Marcos","Andrés","Sergio","Manuel","David",
+          "Hugo","Rubén","Álvaro","Mario","Iván","Óscar","Adrián","Jaime","Félix","Bruno",
+          "Nicolás","Samuel","Héctor","Emilio","Arturo","Daniel","Damián","Joaquín","Martín","Lucas",
+          "César","Alberto","Roberto","Eduardo","Enrique","Rafael","Julio","Antonio","Francisco","José",
+          "Ernesto","Vicente","Esteban","Germán","Darío","Simón","Fabián","Julián","Román","Abel"
+        ],
+        commonFemale: [
+          "Ana","Marta","Sara","Laura","Paula","Clara","Sofía","Alba","Irene","Eva",
+          "Julia","Olga","Nora","Luisa","Teresa","Pilar","Nuria","Lola","Alicia","Rocío",
+          "Sonia","Celia","Diana","Vera","Gloria","Raquel","Mónica","Claudia","Patricia","Susana",
+          "Blanca","Esther","Elisa","Noelia","Lidia","Marina","Carla","Mirta","Alma","Berta",
+          "Nadia","Paloma","Sandra","Emma","Daniela","Lorena","Rebeca","Gema","Lina","Juana"
+        ],
+        commonLast: [
+          "García","López","Pérez","Gómez","Díaz","Ruiz","Moreno","Muñoz","Romero","Alonso",
+          "Torres","Ramos","Gil","Serrano","Molina","Morales","Ortega","Delgado","Castro","Ortiz",
+          "Rubio","Marín","Sanz","Núñez","Iglesias","Medina","Garrido","Lozano","Cano","Méndez",
+          "Prieto","Flores","Herrera","Peña","León","Márquez","Cabrera","Campos","Vidal","Carrasco",
+          "Nieto","Reyes","Pascual","Pardo","Montero","Suárez","Giménez","Ibáñez","Ferrer","Durán"
+        ],
+        importantMale: [
+          "Octavio","Baltasar","Anselmo","Estanislao","Leopoldo","Maximiliano","Casimiro","Severino","Teodoro","Fernando",
+          "Alfonso","Gonzalo","Federico","Guillermo","Jerónimo","Mauricio","Patricio","Ambrosio","Cipriano","Demetrio",
+          "Faustino","Gregorio","Horacio","Rogelio","Lisandro","Evaristo","Augusto","Belisario","Bernardino","Bonifacio",
+          "Virgilio","Constantino","Cornelio","Dionisio","Edmundo","Eleuterio","Calixto","Eugenio","Flavio","Fulgencio",
+          "Gaspar","Heriberto","Hilario","Jacinto","Laureano","Tiberio","Marcelo","Narciso","Olegario","Próspero"
+        ],
+        importantFemale: [
+          "Serafina","Carlota","Constanza","Esmeralda","Magdalena","Valentina","Celestina","Leonor","Mercedes","Soledad",
+          "Victoria","Angélica","Casandra","Dorotea","Eulalia","Margarita","Ginebra","Hortensia","Lucrecia","Milagros",
+          "Ofelia","Úrsula","Berenice","Viviana","Jimena","Adelaida","Agustina","Amalia","Anastasia","Cayetana",
+          "Araceli","Bárbara","Benedicta","Brígida","Candelaria","Clotilde","Clementina","Consuelo","Dolores","Edelmira",
+          "Prudencia","Estefanía","Evangelina","Graciela","Felipa","Filomena","Genoveva","Olimpia","Herminia","Inocencia"
+        ],
+        importantLastGroups: {
+          patrizier: {
+            label: "🏛️ Patrizier, Gelehrte & Handel (1–20)",
+            shortLabel: "Patrizier / Gelehrte",
+            startNum: 1,
+            names: [
+              "Montemayor","Valenzuela","Santillana","Salazar","Zúñiga","Pacheco","Enríquez","Sarmiento","Saavedra","Quevedo",
+              "Góngora","Calderón","Maldonado","Pimentel","Altamirano","Rivadeneira","Villafañe","Peñalosa","Castejón","Osorio"
+            ]
+          },
+          gotisch: {
+            label: "🦇 Gotisch: Vampire, Inquisition, Militär (21–35)",
+            shortLabel: "Gotisch / Inquisition",
+            startNum: 21,
+            names: [
+              "Cienfuegos","Bocanegra","Villalobos","Montenegro","Valcárcel","Peñafiel","Belmonte","Valderrama","Torquemada","Piedrahita",
+              "Manrique","Sandoval","Carvajal","Sotomayor","Almansa"
+            ]
+          },
+          baskisch: {
+            label: "⛓️ Baskisch / Nordiberisch: Schwarz & Weiß (36–45)",
+            shortLabel: "Baskisch / Nordiberisch",
+            startNum: 36,
+            names: [
+              "Echeverría","Mendizábal","Aristegui","Aguirre","Zumárraga","Urrutia","Goyeneche","Montcada","Cardona","Legazpi"
+            ]
+          },
+          herkunft: {
+            label: "📜 Herkunft mit de/del (46–50)",
+            shortLabel: "Herkunft (de/del)",
+            startNum: 46,
+            names: [
+              "del Solar","de la Guardia","del Castillo","de Córdoba","de la Serna"
+            ]
+          }
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // ALLE 30 ABSTAMMUNGEN (DAGGERHEART + OSMIEEN-LORE)
+      // -----------------------------------------------------------------------
+      ancestries: [
+        // 23 Sterbliche Völker
+        { id: "aetheris", name: "Aetheris", group: "mortal", desc: "Engelsnachfahren mit Flügeln & leuchtenden heiligen Markierungen (~350 J.)." },
+        { id: "drakona", name: "Drakona", group: "mortal", desc: "Flügellose Drachenblütige mit harten Schuppen & Elementarodem (~350 J.)." },
+        { id: "earthkin", name: "Earthkin", group: "mortal", desc: "Körper aus Fleisch, Gestein, Kohle oder Erz; extrem hitzeresistent (~200 J.)." },
+        { id: "elf", name: "Elf", group: "mortal", desc: "Hochgewachsen, spitze Ohren, meditieren in Trance, mystische Anpassung (~350 J.)." },
+        { id: "emberkin", name: "Emberkin", group: "mortal", desc: "Feuerelementare Humanoide mit glühenden Adern, Aschehaar & innerer Hitze (~250 J.)." },
+        { id: "faun", name: "Faun", group: "mortal", desc: "Ziegenbeine, Hufe, geschwungene Hörner & Schlitzpupillen; enorme Sprungkraft (~225 J.)." },
+        { id: "faerie", name: "Fee (Faerie)", group: "mortal", desc: "Geflügelte Humanoide mit insektoiden Zügen & kurzer Lebensspanne (~50 J.)." },
+        { id: "firbolg", name: "Firbolg", group: "mortal", desc: "Große, rinderartige Humanoide mit breiten Nasen & langen Hängeohren (~150 J.)." },
+        { id: "fungril", name: "Fungril", group: "mortal", desc: "Pilz-Humanoide in Erd- oder Leuchtfarben; verbunden über Myzelnetzwerk (300+ J.)." },
+        { id: "galapa", name: "Galapa", group: "mortal", desc: "Schildkröten-Humanoide mit schwerem, mineralischem Rückenpanzer (~150 J.)." },
+        { id: "gnome", name: "Gnom", group: "mortal", desc: "Klein, konischer Kopf, große Augen, flinke Finger & kurze Teleportation (~150 J.)." },
+        { id: "goblin", name: "Goblin", group: "mortal", desc: "Klein (0,9–1,2 m), riesige membranartige Ohren, Dunkelsicht & feines Gehör (~100 J.)." },
+        { id: "halfling", name: "Halbling", group: "mortal", desc: "Klein, behaarte Füße, jugendliche Züge & innerer Erdmagnet-Kompass (~150 J.)." },
+        { id: "infernis", name: "Infernis", group: "mortal", desc: "Dämonenblütige mit Hörnern, spitzen Zähnen, Krallen & Dread Visage (~350 J.)." },
+        { id: "katari", name: "Katari", group: "mortal", desc: "Katzenartige Humanoide mit einziehbaren Krallen, Drehohren & Schlitzpupillen (~120 J.)." },
+        { id: "human", name: "Mensch", group: "mortal", desc: "Vielseitig, ausdauernd; bilden das demografische Rückgrat Osmieens (~100 J.)." },
+        { id: "orc", name: "Ork", group: "mortal", desc: "Kräftige, muskulöse Statur mit lebenslang wachsenden Unterkiefer-Hauern (~125 J.)." },
+        { id: "ribbet", name: "Ribbet", group: "mortal", desc: "Froschartige Amphibien mit hervorstehenden Augen, Schwimmhäuten & langer Zunge (~100 J.)." },
+        { id: "giant", name: "Riese (Giant)", group: "mortal", desc: "Massiv (2,0–2,6 m), 1–3 Augen, enorme Reichweite & Muskelkraft (~75 J.)." },
+        { id: "simiah", name: "Simiah", group: "mortal", desc: "Affenartige Humanoide mit langen Gliedmaßen & geschickten Greiffüßen (~100 J.)." },
+        { id: "skykin", name: "Skykin", group: "mortal", desc: "Luftelementare Humanoide; Haut wechselt mit Himmelsfarben, Haare wie Wolken (~300 J.)." },
+        { id: "tidekin", name: "Tidekin", group: "mortal", desc: "Körper aus Fleisch und Wasser, Flossenohren & Schwimmhäute; amphibisch (~150 J.)." },
+        { id: "dwarf", name: "Zwerg (Dwarf)", group: "mortal", desc: "Kompakt, extrem muskulös, dichtes Haar & robuste Haut (~250 J.)." },
+
+        // 5 Osmieen-Vampire (Reinrassig)
+        { id: "vamp_white", name: "Vampir (Weiß – Elidia)", group: "vampire", desc: "Alabasterhaut, Sonnenlicht-Immunität; Richter, Verwalter & Inquisitoren (Untot)." },
+        { id: "vamp_blue", name: "Vampir (Blau – Efaro)", group: "vampire", desc: "Alabasterhaut, Präzisions-Intellekt & höchste Magie-/Technikaffinität (Untot)." },
+        { id: "vamp_black", name: "Vampir (Schwarz – Erebia)", group: "vampire", desc: "Alabasterhaut, Nebel- & Fledermausgestalt; Aristokratie & Blutraffinerien (Untot)." },
+        { id: "vamp_red", name: "Vampir (Rot – Porfira)", group: "vampire", desc: "Alabasterhaut, rohe physische Intensität & Kampfadrenalin; Militär & Arena (Untot)." },
+        { id: "vamp_green", name: "Vampir (Grün – Nileo)", group: "vampire", desc: "Alabasterhaut, Manipulation von Fleisch/Mutation & verbotener Verwandlungsbiss (Untot)." },
+
+        // 2 Sonderfälle / Konstrukte
+        { id: "clank", name: "Clank", group: "construct", desc: "Mechanisches Wesen aus Metall/Holz/Stein; im Reich nur als Akademie-Ausnahme geduldet." },
+        { id: "reanimated", name: "Reanimated", group: "construct", desc: "Durch Nekromantie oder Pneumatik wiederbelebte Leiche; gilt als seelenloses Konstrukt." }
+      ]
+    };
+
+    // =========================================================================
+    // STATE & LOCALSTORAGE
+    // =========================================================================
+    const LS_PREFIX = "osmieen_gm_v5_";
+    const KEYS = {
+      fear: LS_PREFIX + "fear",
+      ring: LS_PREFIX + "ring",
+      malkusNotes: LS_PREFIX + "malkus_notes",
+      silviaNotes: LS_PREFIX + "silvia_notes",
+      skullHooks: LS_PREFIX + "skull_hooks",
+      skullNotes: LS_PREFIX + "skull_notes",
+      flyNotes: LS_PREFIX + "fly_notes",
+      nightbloodOwned: LS_PREFIX + "nb_owned",
+      bladeState: LS_PREFIX + "blade_state",
+      nbNotes: LS_PREFIX + "nb_notes",
+      checklist: LS_PREFIX + "checklist",
+      areaNotes: LS_PREFIX + "area_notes",
+      localNpcs: LS_PREFIX + "local_npcs",
+      nameHistory: LS_PREFIX + "name_history"
+    };
+
+    let currentTab = "malkus";
+    let allExpanded = false;
+    let lastRingRoll = null;
+    let lastGabrielQuote = null;
+    let dirSearch = "";
+    let dirFilter = "Alle";
+    let showResetConfirm = false;
+
+    // Namensgenerator-State
+    const genState = {
+      gender: "random",       // male | female | random
+      importance: "important",// common | important
+      group: "all",           // all | patrizier | gotisch | baskisch | herkunft
+      doubleLast: false,
+      firstOnly: false,
+      raceMode: "random",     // random | pure | mixed
+      race1: "random",        // "random" oder ancestry.id
+      race2: "random",        // "random" oder ancestry.id
+      allowSpecialInRandom: false,
+      current: null,          // zuletzt gewürfeltes Objekt
+      refSearch: ""
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtMod(n) { return n > 0 ? "+" + n : String(n); }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function loadText(key, fallback = "") {
+      try { return localStorage.getItem(key) ?? fallback; } catch (e) { return fallback; }
+    }
+
+    function saveText(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("📋 Kopiert: " + text);
+      } catch (e) {
+        showToast("⚠️ Kopieren nicht möglich");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // --- FEAR-COUNTER ---
+    const fearValueEl = document.getElementById("fear-value");
+    let fearCount = parseInt(loadText(KEYS.fear, "0"), 10);
+    if (isNaN(fearCount) || fearCount < 0) fearCount = 0;
+
+    function updateFearUI() {
+      fearValueEl.textContent = fearCount;
+      saveText(KEYS.fear, String(fearCount));
+    }
+
+    document.getElementById("fear-minus").addEventListener("click", () => {
+      if (fearCount > 0) { fearCount--; updateFearUI(); }
+    });
+    document.getElementById("fear-plus").addEventListener("click", () => {
+      fearCount++; updateFearUI();
+    });
+    updateFearUI();
+
+    // --- STATE GETTERS ---
+    function getRingState() {
+      const def = {
+        slot1: "",
+        slot2: "",
+        learned: [{ word: "", effect: "" }, { word: "", effect: "" }, { word: "", effect: "" }]
+      };
+      const loaded = loadJson(KEYS.ring, def);
+      if (!Array.isArray(loaded.learned) || loaded.learned.length !== 3) loaded.learned = def.learned;
+      return loaded;
+    }
+
+    function getBladeState() {
+      const val = loadText(KEYS.bladeState, "sheathed");
+      return ["sheathed", "drawn", "hangover"].includes(val) ? val : "sheathed";
+    }
+
+    function isNightbloodOwned() {
+      return loadText(KEYS.nightbloodOwned, "false") === "true";
+    }
+
+    function getSkullHooks() {
+      return loadJson(KEYS.skullHooks, CAMPAIGN_DATA.characters.silvia.skullDefaultHooks);
+    }
+
+    function getChecklist() {
+      return loadJson(KEYS.checklist, CAMPAIGN_DATA.questsTab.defaultChecklist);
+    }
+
+    function getNameHistory() {
+      return loadJson(KEYS.nameHistory, []);
+    }
+
+    function addSpontanNpc(name, role, note = "") {
+      const list = loadJson(KEYS.localNpcs, []);
+      list.unshift({ name, role, note });
+      saveJson(KEYS.localNpcs, list);
+      showToast("✅ Als Spontan-NSC gespeichert: " + name);
+    }
+
+    // --- AKKORDEON HELPER ---
+    function acc(title, bodyHtml, opts = {}) {
+      const { open = false, badge = "", badgeType = "gold", extraClass = "" } = opts;
+      return `
+        <section class="accordion-item ${open ? "open" : ""} ${extraClass}">
+          <button class="accordion-trigger" type="button" aria-expanded="${open}">
+            <span class="accordion-title-wrap">
+              <span>${esc(title)}</span>
+              ${badge ? `<span class="badge badge-${badgeType}">${esc(badge)}</span>` : ""}
+            </span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body">${bodyHtml}</div>
+        </section>
+      `;
+    }
+
+    // --- FOOTER MIT 2-SCHRITT-RESET ---
+    function renderFooter() {
+      return `
+        <footer class="app-footer">
+          <button id="reset-trigger-btn" class="btn btn-danger btn-sm" type="button">🗑️ Lokale Daten zurücksetzen</button>
+          ${showResetConfirm ? `
+            <div class="reset-confirm-box">
+              <div><strong>Wirklich alles löschen?</strong> (Setzt Fear, Notizen, Ring-Slots, Schädel-Hooks, Nightblood-Status, Checkliste, Spontan-NSCs & Namensverlauf zurück)</div>
+              <div class="slot-actions" style="margin-top: 8px;">
+                <button id="reset-confirm-yes" class="btn btn-danger btn-sm" type="button">Ja, alles löschen</button>
+                <button id="reset-confirm-no" class="btn btn-outline btn-sm" type="button">Abbrechen</button>
+              </div>
+            </div>
+          ` : ""}
+        </footer>
+      `;
+    }
+
+    // =========================================================================
+    // MODUL: MALKUS PAKT-RING
+    // =========================================================================
+    function renderRingModule(ring) {
+      const st = getRingState();
+      const filled = (st.slot1.trim() ? 1 : 0) + (st.slot2.trim() ? 1 : 0);
+      const stressMsg = filled === 0
+        ? "0 Stress"
+        : filled === 1
+          ? "⚠️ 1 Stress zum Unterdrücken"
+          : "🔥 2 Stress zum Unterdrücken";
+
+      const rollHtml = lastRingRoll ? `
+        <div class="roll-result-box ${lastRingRoll.isHit ? "hit" : "echo"}">
+          <div class="info-block-header">
+            <span class="info-title">1W6: ${lastRingRoll.d6} · ${lastRingRoll.isHit ? "Das Wort greift! (3–6)" : "Nur hohles Echo (1–2)"}</span>
+            <span class="badge ${lastRingRoll.isHit ? "badge-gold" : "badge-muted"}">${lastRingRoll.isHit ? "W12: #" + lastRingRoll.d12 : "Kein Effekt"}</span>
+          </div>
+          <p class="info-text">
+            ${lastRingRoll.isHit
+              ? `<strong>${esc(ring.d12Table[lastRingRoll.d12 - 1].word)}</strong> — ${esc(ring.d12Table[lastRingRoll.d12 - 1].effect)}`
+              : "Nur hohles Echo – magisch passiert nichts, aber Gabriel hört es trotzdem."}
+          </p>
+        </div>
+      ` : "";
+
+      const quoteHtml = lastGabrielQuote ? `
+        <div class="info-block magic-box">
+          <div class="info-block-header">
+            <span class="info-title">😈 Gabriel (Fear-Zwischenruf)</span>
+            <span class="badge badge-magic">Englisch</span>
+          </div>
+          <p class="info-text" style="color: var(--text-primary); font-style: italic;">${esc(lastGabrielQuote.en)}</p>
+          <p class="info-text" style="margin-top: 5px; color: var(--accent-gold);">${esc(lastGabrielQuote.de)}</p>
+          <p class="info-text" style="margin-top: 5px; font-size: 0.77rem;"><strong>Regel:</strong> Erfolg mit Fear = im Kopf; Misserfolg mit Fear = laut aus dem Ring für alle hörbar.</p>
+        </div>
+      ` : "";
+
+      return `
+        <h3 class="sub-heading">2-Slot-Vokabel-Tracker</h3>
+        <div class="slot-card">
+          <input id="ring-slot-1" class="form-input" type="text" placeholder="Slot 1: Gespeichertes deutsches Götterwort..." value="${esc(st.slot1)}" />
+          <div class="slot-actions">
+            <button class="btn btn-outline btn-sm ring-save-btn" type="button">💾 Speichern</button>
+            <button class="btn btn-danger btn-sm ring-cast-clear-btn" data-slot="slot1" type="button">🗣️ Aussprechen & Leeren</button>
+          </div>
+        </div>
+        <div class="slot-card">
+          <input id="ring-slot-2" class="form-input" type="text" placeholder="Slot 2: Gespeichertes deutsches Götterwort..." value="${esc(st.slot2)}" />
+          <div class="slot-actions">
+            <button class="btn btn-outline btn-sm ring-save-btn" type="button">💾 Speichern</button>
+            <button class="btn btn-danger btn-sm ring-cast-clear-btn" data-slot="slot2" type="button">🗣️ Aussprechen & Leeren</button>
+          </div>
+        </div>
+
+        <div class="stress-meter level-${filled}">
+          <span>${esc(stressMsg)}</span>
+          <span class="badge ${filled === 2 ? "badge-red" : filled === 1 ? "badge-orange" : "badge-emerald"}">${filled} / 2 Slots</span>
+        </div>
+
+        <h3 class="sub-heading">Interaktiver SL-Würfler & Gabriel</h3>
+        <div class="form-stack">
+          <button id="ring-roll-btn" class="btn btn-gold" type="button">🎲 1W6 + 1W12 würfeln</button>
+          <button id="gabriel-quote-btn" class="btn btn-magic" type="button">😈 Gabriels Fear-Spruch (Englisch)</button>
+        </div>
+        ${rollHtml}
+        ${quoteHtml}
+
+        <h3 class="sub-heading">W12-Effekttabelle</h3>
+        <div class="d12-table">
+          ${ring.d12Table.map(r => `
+            <div class="d12-row ${lastRingRoll && lastRingRoll.isHit && lastRingRoll.d12 === r.roll ? "rolled" : ""}">
+              <span class="d12-num">${r.roll}</span>
+              <div><strong>${esc(r.word)}</strong> (${esc(r.effect)})</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <h3 class="sub-heading">3er-Vokabelheft (Level + 1 = 3 gelernte Wörter)</h3>
+        <p class="info-text">Gezieltes Wirken für 1 Hope/Stress + Spellcast.</p>
+        ${st.learned.map((item, i) => `
+          <div class="vocab-row">
+            <input class="form-input ring-learned-word" data-idx="${i}" type="text" placeholder="Wort ${i + 1}" value="${esc(item.word)}" />
+            <input class="form-input ring-learned-effect" data-idx="${i}" type="text" placeholder="Effekt..." value="${esc(item.effect)}" />
+          </div>
+        `).join("")}
+      `;
+    }
+
+    // =========================================================================
+    // MODUL: SILVIAS SPRECHENDER SCHÄDEL
+    // =========================================================================
+    function renderSkullModule() {
+      const hooks = getSkullHooks();
+      const skullNotes = loadText(KEYS.skullNotes, "");
+
+      return `
+        <div class="info-block magic-box">
+          <div class="info-block-header">
+            <span class="info-title">⚔️ Flys Nightblood-Klinge aufspüren</span>
+            <span class="badge badge-magic">Primärer Plot-Hook</span>
+          </div>
+          <p class="info-text">Fly trägt nur einen <strong>Streitkolben mit Insignie</strong> (kein Schwert). Der Schädel kann kryptische Hinweise, Visionen oder Richtungsgefühle geben, um die Gruppe zur verborgenen Klinge zu führen.</p>
+        </div>
+
+        <h3 class="sub-heading">Plot-Hook-Tracker (lokal gespeichert)</h3>
+        ${hooks.map((h, idx) => `
+          <div class="checklist-item">
+            <label class="checklist-label ${h.done ? "done" : ""}">
+              <input type="checkbox" class="skull-hook-cb" data-idx="${idx}" ${h.done ? "checked" : ""} />
+              <span>${esc(h.text)}</span>
+            </label>
+            <button class="delete-btn skull-hook-del" data-idx="${idx}" type="button" aria-label="Hook löschen">×</button>
+          </div>
+        `).join("")}
+
+        <form id="skull-hook-form" class="inline-add-row">
+          <input id="skull-hook-input" class="form-input" type="text" placeholder="Neuer Schädel-Hook..." required />
+          <button class="btn btn-gold" style="width: auto; white-space: nowrap;" type="submit">➕ Hook</button>
+        </form>
+
+        <h3 class="sub-heading">Schädel-Sprüche & Geheimnisse</h3>
+        <textarea id="skull-notes-input" class="form-textarea" placeholder="Sprüche, Visionen & Geheimnisse des Schädels notieren...">${esc(skullNotes)}</textarea>
+      `;
+    }
+
+    // =========================================================================
+    // MODUL: FLYS NIGHTBLOOD (AUSSCHLIESSLICH STUFE 2 / TIER 2)
+    // =========================================================================
+    function renderNightbloodModule() {
+      const owned = isNightbloodOwned();
+      const state = getBladeState();
+      const nbNotes = loadText(KEYS.nbNotes, "");
+
+      let warnHtml = "";
+      if (state === "drawn") {
+        warnHtml = `
+          <div class="info-block warn">
+            <div class="info-block-header">
+              <span class="info-title">🔥 GEZOGEN! (Aktive Warnungen)</span>
+              <span class="badge badge-red">Kno -2 · Ins -3</span>
+            </div>
+            <ul class="bullet-list">
+              <li><strong>Schwarzer Rauch:</strong> Keine Heimlichkeit möglich!</li>
+              <li><strong>Frisst Ressourcen:</strong> Zieht Stress / Hope / Gift-Token.</li>
+              <li><strong>Wegstecken-Wurf:</strong> Über <strong>Knowledge (mit Malus -2!)</strong>.</li>
+              <li><strong>Leuchtfeuer:</strong> Zieht Inquisition & Vampire an.</li>
+            </ul>
+          </div>
+        `;
+      } else if (state === "hangover") {
+        warnHtml = `
+          <div class="info-block orange-box">
+            <div class="info-block-header">
+              <span class="info-title">😵 Geistiger Kater</span>
+              <span class="badge badge-orange">Kno -1 · SC -1</span>
+            </div>
+            <p class="info-text">Knowledge -2 (effektiv -1) & Spellcast -1 bis zur nächsten Rast.</p>
+          </div>
+        `;
+      } else {
+        warnHtml = `
+          <div class="info-block emerald-box">
+            <div class="info-block-header">
+              <span class="info-title">🛡️ In der Scheide</span>
+              <span class="badge badge-emerald">Normalwerte</span>
+            </div>
+            <p class="info-text">Keine aktiven Attributs-Mali (Knowledge +1, Instinct 0, Spellcast +1).</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="loot-toggle-banner ${owned ? "owned" : "pending"}">
+          <span>${owned ? "✅ In Flys Besitz" : "🔍 Noch nicht im Besitz (über Silvias Schädel findbar)"}</span>
+          <button id="nb-owned-toggle" class="btn btn-sm ${owned ? "btn-outline" : "btn-emerald"}" type="button">
+            ${owned ? "Status zurücksetzen" : "Als gefunden markieren"}
+          </button>
+        </div>
+
+        <h3 class="sub-heading">3-Wege-Statusschalter (aktualisiert Attribute oben live)</h3>
+        <div class="blade-toggle-3">
+          <button class="blade-state-btn ${state === "sheathed" ? "active-sheathed" : ""}" data-blade="sheathed" type="button">🛡️ In der Scheide</button>
+          <button class="blade-state-btn ${state === "drawn" ? "active-drawn" : ""}" data-blade="drawn" type="button">🔥 Gezogen!</button>
+          <button class="blade-state-btn ${state === "hangover" ? "active-hangover" : ""}" data-blade="hangover" type="button">😵 Geistiger Kater</button>
+        </div>
+        ${warnHtml}
+
+        <h3 class="sub-heading">Kampfwerte (Stufe 2 / Tier 2)</h3>
+        <div class="compact-table-wrap">
+          <table class="compact-table">
+            <thead>
+              <tr><th>Hände</th><th>Attribut</th><th>Reichweite</th><th>Treffer</th><th>Schaden</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Zweihändig</td>
+                <td>Agility</td>
+                <td>Melee</td>
+                <td><strong>+4</strong> (Agi +2, Waffe +2)</td>
+                <td><strong>2d12+8 mag</strong> (Ø 21,0)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">Persönlichkeit</span></div>
+          <p class="info-text">Kindlich-naives Bewusstsein, Befehl <em>„Reinige die Verdorbenen“</em> ohne Kontextgefühl, plappert beim Schleichen dazwischen.</p>
+        </div>
+
+        <h3 class="sub-heading">SL-Notizen zu Nightblood</h3>
+        <textarea id="nb-notes-input" class="form-textarea" placeholder="Fundort, Reaktionen, Sprüche von Nightblood...">${esc(nbNotes)}</textarea>
+      `;
+    }
+
+    // =========================================================================
+    // RENDERER: CHARAKTER-TABS (MALKUS, SILVIA, FLY)
+    // =========================================================================
+    function renderCharacterTab(charKey) {
+      const c = CAMPAIGN_DATA.characters[charKey];
+      const bladeState = charKey === "fly" ? getBladeState() : "sheathed";
+      const notesKey = charKey === "malkus" ? KEYS.malkusNotes : charKey === "silvia" ? KEYS.silviaNotes : KEYS.flyNotes;
+
+      const quickStatsHtml = c.quickStats.map(s => {
+        let val = s.value;
+        let cls = s.style || "";
+        let boxCls = "";
+        if (s.dynamicSpellcast && bladeState === "drawn") {
+          val = "Kno -2";
+          cls = "red";
+          boxCls = "alert-red";
+        } else if (s.dynamicSpellcast && bladeState === "hangover") {
+          val = "Kno -1";
+          cls = "orange";
+          boxCls = "alert-orange";
+        }
+        return `
+          <div class="stat-box ${boxCls}">
+            <span class="stat-label">${esc(s.label)}</span>
+            <span class="stat-val ${cls}">${esc(val)}</span>
+          </div>
+        `;
+      }).join("");
+
+      const traitsHtml = c.traits.map(t => {
+        let modText = fmtMod(t.mod);
+        let extraCls = t.spellcast ? "spellcast" : "";
+        let sub = t.spellcast ? "Spellcast ★" : "Basis";
+
+        if (charKey === "fly" && bladeState === "drawn") {
+          if (t.key === "knowledge") { modText = "-2"; extraCls = "debuff-red"; sub = "Nightblood -3"; }
+          if (t.key === "instinct") { modText = "-3"; extraCls = "debuff-red"; sub = "Nightblood -3"; }
+        } else if (charKey === "fly" && bladeState === "hangover") {
+          if (t.key === "knowledge") { modText = "-1"; extraCls = "debuff-orange"; sub = "Kater -2"; }
+        }
+
+        return `
+          <div class="trait-card ${extraCls}">
+            <span class="trait-name">${esc(t.label)}</span>
+            <span class="trait-sub">${esc(sub)}</span>
+            <span class="trait-mod">${esc(modText)}</span>
+          </div>
+        `;
+      }).join("");
+
+      const expStripHtml = `
+        <div class="exp-strip">
+          ${c.experiences.map(e => `<span class="exp-pill">${esc(e.name)} <strong>${esc(e.bonus)}</strong></span>`).join("")}
+        </div>
+      `;
+
+      const equipHtml = `<ul class="bullet-list">${c.equipment.map(e => `<li><strong>${esc(e.label)}:</strong> ${esc(e.text)}</li>`).join("")}</ul>`;
+      const renderCardList = arr => arr.map(f => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${esc(f.name)}</span>
+            <span class="badge badge-${f.badgeType}">${esc(f.badge)}</span>
+          </div>
+          <p class="info-text">${esc(f.text)}</p>
+        </div>
+      `).join("");
+
+      const notesHtml = `<textarea id="char-notes-input" class="form-textarea" data-notes-key="${esc(notesKey)}" placeholder="Lokale SL-Notizen zu ${esc(c.name)}...">${esc(loadText(notesKey, ""))}</textarea>`;
+
+      let accordions = "";
+      if (charKey === "malkus") {
+        accordions = `
+          ${acc("💍 Gabriels Pakt-Ring (Sprache der Götter)", renderRingModule(c.ringArtifact), { open: true, badge: "Interaktiv", badgeType: "gold", extraClass: "highlight-gold" })}
+          ${acc("⚔️ Waffen & Ausrüstung", equipHtml)}
+          ${acc("✨ Klassenfähigkeiten (Warlock – Pact of the Endless)", renderCardList(c.classFeatures))}
+          ${acc("🃏 Domänenkarten (Dread & Grace)", renderCardList(c.domainCards), { badge: "2 + 1 offen", badgeType: "magic" })}
+          ${acc("🧬 Abstammung & Gemeinschaft", renderCardList(c.ancestryCommunity))}
+          ${acc("📝 SL-Notizen zu Malkus", notesHtml)}
+        `;
+      } else if (charKey === "silvia") {
+        accordions = `
+          ${acc("💀 Silvias Sprechender Schädel (SL-Plot-Auslöser)", renderSkullModule(), { open: true, badge: "Plot-Tool", badgeType: "magic", extraClass: "highlight-magic" })}
+          ${acc("⚔️ Waffen & Ausrüstung", equipHtml)}
+          ${acc("✨ Klassenfähigkeiten (Witch – Moon)", renderCardList(c.classFeatures))}
+          ${acc("🃏 Domänenkarten (alle 4 auf Stufe 2)", renderCardList(c.domainCards), { badge: "4 Karten", badgeType: "emerald" })}
+          ${acc("🧬 Abstammung & Gemeinschaft", renderCardList(c.ancestryCommunity))}
+          ${acc("📝 Ziel & SL-Notizen zu Silvia", `<p class="info-text" style="margin: 8px 0;"><strong>Ziel:</strong> Suche nach nicht-magischem Sprengstoff.</p>${notesHtml}`)}
+        `;
+      } else {
+        const bladeBadge = bladeState === "drawn" ? "🔥 GEZOGEN!" : bladeState === "hangover" ? "😵 KATER" : "🛡️ In Scheide";
+        const bladeBadgeType = bladeState === "drawn" ? "red" : bladeState === "hangover" ? "orange" : "emerald";
+        accordions = `
+          ${acc("⚔️ Nightblood-Klinge (Stufe 2 / Tier 2)", renderNightbloodModule(), { open: true, badge: bladeBadge, badgeType: bladeBadgeType, extraClass: "highlight-red" })}
+          ${acc("🗡️ Waffen & Ausrüstung", equipHtml)}
+          ${acc("✨ Klassenfähigkeiten (Assassin – Poisoners Guild)", renderCardList(c.classFeatures))}
+          ${acc("🃏 Domänenkarten (alle 3 auf Stufe 2)", renderCardList(c.domainCards), { badge: "3 Karten", badgeType: "magic" })}
+          ${acc("🧬 Abstammung & Gemeinschaft", renderCardList(c.ancestryCommunity))}
+          ${acc("📝 Hintergrund & SL-Notizen zu Fly", `<p class="info-text" style="margin: 8px 0;"><strong>Hintergrund:</strong> Mafia aus Alta Gracia (schwarz/rot/blau).</p>${notesHtml}`)}
+        `;
+      }
+
+      return `
+        <div class="page-toolbar">
+          <div>
+            <h1 class="page-heading">${esc(c.name)}</h1>
+            <p class="page-subtitle">Spieler: ${esc(c.player)}</p>
+          </div>
+          <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
+        </div>
+
+        ${c.todoBanner ? `<div class="todo-banner">${esc(c.todoBanner)}</div>` : ""}
+
+        <div class="char-hero">
+          <p class="info-text">${esc(c.subtitle)}</p>
+          <div class="quick-stats-grid">${quickStatsHtml}</div>
+        </div>
+
+        <div class="traits-panel">
+          <div class="traits-grid">${traitsHtml}</div>
+          ${expStripHtml}
+        </div>
+
+        <div class="accordion-list">${accordions}</div>
+        ${renderFooter()}
+      `;
+    }
+
+    // =========================================================================
+    // RENDERER: TAB 4 (QUESTS & KAMPAGNENSTAND)
+    // =========================================================================
+    function renderQuestsTab() {
+      const q = CAMPAIGN_DATA.questsTab;
+      const checklist = getChecklist();
+
+      const checklistHtml = `
+        ${checklist.map((item, idx) => `
+          <div class="checklist-item">
+            <label class="checklist-label ${item.done ? "done" : ""}">
+              <input type="checkbox" class="todo-checkbox" data-idx="${idx}" ${item.done ? "checked" : ""} />
+              <span>${esc(item.text)}</span>
+            </label>
+            <button class="delete-btn todo-del-btn" data-idx="${idx}" type="button" aria-label="Löschen">×</button>
+          </div>
+        `).join("")}
+        <form id="todo-add-form" class="inline-add-row">
+          <input id="todo-new-input" class="form-input" type="text" placeholder="Neuen Punkt zur SL-Checkliste hinzufügen..." required />
+          <button class="btn btn-gold" style="width: auto;" type="submit">+</button>
+        </form>
+      `;
+
+      const threadsHtml = q.openThreads.map(t => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${esc(t.title)}</span>
+            <span class="badge badge-${t.badgeType}">${esc(t.badge)}</span>
+          </div>
+          <p class="info-text">${esc(t.text)}</p>
+        </div>
+      `).join("");
+
+      const archiveHtml = q.storyArchive.map(s => `
+        <div class="info-block">
+          <div class="info-block-header"><span class="info-title">${esc(s.title)}</span></div>
+          <p class="info-text">${esc(s.text)}</p>
+        </div>
+      `).join("");
+
+      return `
+        <div class="page-toolbar">
+          <div>
+            <h1 class="page-heading">Quests & Kampagnenstand</h1>
+            <p class="page-subtitle">Aktuelle Position, SL-Checkliste & Fäden</p>
+          </div>
+          <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
+        </div>
+
+        <div class="status-banner">
+          <div class="status-banner-grid">
+            <div><strong>📍 Position:</strong> ${esc(q.status.position)}</div>
+            <div><strong>🧭 Ziel:</strong> ${esc(q.status.goal)}</div>
+            <div><strong>🌅 Zeitpunkt:</strong> ${esc(q.status.time)}</div>
+          </div>
+        </div>
+
+        <div class="accordion-list">
+          ${acc("✅ SL-Checkliste", checklistHtml, { open: true, badge: `${checklist.filter(x => x.done).length} / ${checklist.length}`, badgeType: "emerald", extraClass: "highlight-emerald" })}
+          ${acc("🎯 Offene Handlungsstränge & SL-Konsequenzen", threadsHtml, { open: true, badge: String(q.openThreads.length), badgeType: "gold", extraClass: "highlight-gold" })}
+          ${acc("📜 Abgeschlossenes Story-Archiv (Barroazul & Reise)", archiveHtml, { badge: "Archiv", badgeType: "muted" })}
+        </div>
+        ${renderFooter()}
+      `;
+    }
+
+    // =========================================================================
+    // RENDERER: TAB 5 (GEBIET, ORTE & PERSONEN)
+    // =========================================================================
+    function renderDirectoryItems() {
+      const q = dirSearch.trim().toLowerCase();
+      const items = CAMPAIGN_DATA.regionTab.directory.filter(item => {
+        const matchCat = dirFilter === "Alle" || item.cat === dirFilter;
+        const matchText = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.role.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.cat.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (items.length === 0) {
+        return `<p class="info-text" style="margin-top: 10px;">Keine Einträge für diesen Filter gefunden.</p>`;
+      }
+
+      return items.map(it => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${esc(it.name)}</span>
+            <span class="badge ${it.cat === "Inquisition" ? "badge-red" : it.cat === "Orte/Städte" ? "badge-blue" : it.cat === "Grenzdorf/Reise" ? "badge-gold" : "badge-muted"}">${esc(it.role)}</span>
+          </div>
+          <p class="info-text">${esc(it.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderRegionTab() {
+      const r = CAMPAIGN_DATA.regionTab;
+      const areaNotes = loadText(KEYS.areaNotes, "");
+      const localNpcs = loadJson(KEYS.localNpcs, []);
+      const cats = ["Alle", "Grenzdorf/Reise", "Barroazul-Politik", "Gelehrte", "Unterwelt/Bürger", "Inquisition", "Orte/Städte"];
+
+      const localNpcHtml = `
+        <form id="npc-add-form" class="form-stack">
+          <input id="npc-name" class="form-input" type="text" placeholder="Name (z. B. Grenzwache, Vorarbeiter...)" required />
+          <input id="npc-role" class="form-input" type="text" placeholder="Rolle / Ort / Notiz" required />
+          <button class="btn btn-gold" type="submit">➕ NSC speichern</button>
+        </form>
+        ${localNpcs.length === 0
+          ? `<p class="info-text" style="margin-top: 10px;">Noch keine Spontan-NSCs gespeichert (du kannst auch Namen direkt aus dem Tab „🎲 Namen“ übernehmen).</p>`
+          : localNpcs.map((n, idx) => `
+            <div class="local-item-row">
+              <div>
+                <div class="info-title">${esc(n.name)} <span class="badge badge-gold">${esc(n.role)}</span></div>
+                ${n.note ? `<p class="info-text" style="margin-top: 3px;">${esc(n.note)}</p>` : ""}
+              </div>
+              <button class="delete-btn npc-del-btn" data-idx="${idx}" type="button" aria-label="NSC löschen">×</button>
+            </div>
+          `).join("")}
+      `;
+
+      const dirHtml = `
+        <input id="dir-search" class="form-input" style="margin-top: 10px;" type="search" placeholder="Suche nach Name, Rolle, Ort..." value="${esc(dirSearch)}" />
+        <div class="chip-row">
+          ${cats.map(cat => `<button class="filter-chip ${dirFilter === cat ? "active" : ""}" data-cat="${esc(cat)}" type="button">${esc(cat)}</button>`).join("")}
+        </div>
+        <div id="dir-list-container">${renderDirectoryItems()}</div>
+      `;
+
+      return `
+        <div class="page-toolbar">
+          <div>
+            <h1 class="page-heading">Gebiet, Orte & Personen</h1>
+            <p class="page-subtitle">Grenzdorf, Spontan-NSCs & Weltregister</p>
+          </div>
+          <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
+        </div>
+
+        <div class="char-hero">
+          <div class="info-block-header">
+            <span class="info-title" style="color: var(--accent-gold);">🗺️ ${esc(r.currentArea.title)}</span>
+            <span class="badge badge-blue">${esc(r.currentArea.badge)}</span>
+          </div>
+          <p class="info-text" style="margin-top: 6px;">${esc(r.currentArea.description)}</p>
+          <h3 class="sub-heading">Gebietsbeschreibung & Notizen (live gespeichert)</h3>
+          <textarea id="area-notes-input" class="form-textarea" style="min-height: 105px;" placeholder="Grenzposten, Wetter, erste Siedlung im Schwarzen Gebiet oder Begegnungen notieren...">${esc(areaNotes)}</textarea>
+        </div>
+
+        <div class="accordion-list">
+          ${acc("➕ Spontan-NSC-Manager", localNpcHtml, { open: true, badge: String(localNpcs.length), badgeType: "gold", extraClass: "highlight-gold" })}
+          ${acc("👥 Personen- & Weltregister", dirHtml, { open: true, badge: String(r.directory.length), badgeType: "blue", extraClass: "highlight-blue" })}
+        </div>
+        ${renderFooter()}
+      `;
+    }
+
+    // =========================================================================
+    // TAB 6: OSMIEEN NPC-NAMENSGENERATOR (LOGIK & RENDERER)
+    // =========================================================================
+    function pickRandom(arr, excludeVal = null) {
+      if (arr.length <= 1) return { item: arr[0], idx: 0 };
+      let idx = Math.floor(Math.random() * arr.length);
+      if (excludeVal !== null && arr[idx] === excludeVal) {
+        idx = (idx + 1) % arr.length;
+      }
+      return { item: arr[idx], idx };
+    }
+
+    function getAncestryById(id) {
+      return CAMPAIGN_DATA.ancestries.find(a => a.id === id) || null;
+    }
+
+    function rollAncestry(mode, r1Id, r2Id, allowSpecial, excludeKey = null) {
+      const allAnc = CAMPAIGN_DATA.ancestries;
+      const mortals = allAnc.filter(a => a.group === "mortal");
+      const purePool = allowSpecial ? allAnc : mortals;
+
+      const fixed1 = r1Id !== "random" ? getAncestryById(r1Id) : null;
+      const fixed2 = r2Id !== "random" ? getAncestryById(r2Id) : null;
+
+      // Bestimmen, ob Reinrassig oder Mischung
+      let isMixed = false;
+      if (mode === "mixed") {
+        isMixed = true;
+      } else if (mode === "pure") {
+        isMixed = false;
+      } else {
+        // mode === "random": Osmieen-Lore-Schutz für Vampire bei Zufall
+        if (fixed1 && fixed1.group === "vampire" && !fixed2) {
+          isMixed = false;
+        } else {
+          isMixed = Math.random() < 0.35;
+        }
+      }
+
+      // Sonderfall: Beide fest gewählt und identisch → sauber als Reinrassig
+      if (isMixed && fixed1 && fixed2 && fixed1.id === fixed2.id) {
+        return {
+          isMixed: false,
+          races: [fixed1],
+          display: fixed1.name,
+          badgeText: fixed1.group === "vampire" ? "🩸 Untoter Herrscher" : fixed1.group === "construct" ? "⚙️ Konstrukt" : "🧬 Reinrassig",
+          badgeType: fixed1.group === "vampire" ? "red" : fixed1.group === "construct" ? "orange" : "emerald",
+          loreNote: "Beide Auswahlfelder waren identisch – als reinrassig übernommen."
+        };
+      }
+
+      if (!isMixed) {
+        let chosen = fixed1;
+        if (!chosen) {
+          const picked = pickRandom(purePool, excludeKey ? getAncestryById(excludeKey) : null);
+          chosen = picked.item;
+        }
+        return {
+          isMixed: false,
+          races: [chosen],
+          display: chosen.name,
+          badgeText: chosen.group === "vampire" ? "🩸 Untoter Herrscher" : chosen.group === "construct" ? "⚙️ Konstrukt" : "🧬 Reinrassig",
+          badgeType: chosen.group === "vampire" ? "red" : chosen.group === "construct" ? "orange" : "emerald",
+          loreNote: ""
+        };
+      }
+
+      // Mischung (2 verschiedene Rassen)
+      let firstRace = fixed1;
+      let secondRace = fixed2;
+
+      if (firstRace && !secondRace) {
+        const candidates = mortals.filter(a => a.id !== firstRace.id);
+        secondRace = pickRandom(candidates).item;
+      } else if (!firstRace && secondRace) {
+        const candidates = mortals.filter(a => a.id !== secondRace.id);
+        firstRace = pickRandom(candidates).item;
+      } else if (!firstRace && !secondRace) {
+        firstRace = pickRandom(mortals).item;
+        const candidates = mortals.filter(a => a.id !== firstRace.id);
+        secondRace = pickRandom(candidates).item;
+      }
+
+      const hasVampire = firstRace.group === "vampire" || secondRace.group === "vampire";
+      return {
+        isMixed: true,
+        races: [firstRace, secondRace],
+        display: `${firstRace.name} / ${secondRace.name}`,
+        badgeText: "🔀 Mischling",
+        badgeType: "magic",
+        loreNote: hasVampire
+          ? "Osmieen-Lore: Vampire werden im neuen Alabasterkörper reinkarniert und zeigen keine sterblichen Hybrid-Merkmale."
+          : ""
+      };
+    }
+
+    function renderAncestryOptions(selectedId) {
+      const mortals = CAMPAIGN_DATA.ancestries.filter(a => a.group === "mortal");
+      const vampires = CAMPAIGN_DATA.ancestries.filter(a => a.group === "vampire");
+      const constructs = CAMPAIGN_DATA.ancestries.filter(a => a.group === "construct");
+      const opt = a => `<option value="${esc(a.id)}" ${selectedId === a.id ? "selected" : ""}>${esc(a.name)}</option>`;
+      return `
+        <option value="random" ${selectedId === "random" ? "selected" : ""}>🎲 Zufällig</option>
+        <optgroup label="Sterbliche Völker (${mortals.length})">${mortals.map(opt).join("")}</optgroup>
+        <optgroup label="Vampire – Osmieen (Reinrassig)">${vampires.map(opt).join("")}</optgroup>
+        <optgroup label="Sonderfälle / Konstrukte (${constructs.length})">${constructs.map(opt).join("")}</optgroup>
+      `;
+    }
+
+    function rollFirstName(gender, importance, excludeVal = null) {
+      const ng = CAMPAIGN_DATA.nameGenerator;
+      const actualGender = gender === "random"
+        ? (Math.random() < 0.5 ? "male" : "female")
+        : gender;
+
+      const pool = importance === "important"
+        ? (actualGender === "male" ? ng.importantMale : ng.importantFemale)
+        : (actualGender === "male" ? ng.commonMale : ng.commonFemale);
+
+      const picked = pickRandom(pool, excludeVal);
+      return {
+        first: picked.item,
+        firstNum: picked.idx + 1,
+        actualGender
+      };
+    }
+
+    function rollLastName(importance, group, doubleLast, excludeVal = null) {
+      const ng = CAMPAIGN_DATA.nameGenerator;
+
+      if (importance === "common") {
+        const p1 = pickRandom(ng.commonLast, excludeVal);
+        if (!doubleLast) {
+          return {
+            last: p1.item,
+            lastPrimary: p1.item,
+            lastNumText: "#" + (p1.idx + 1),
+            groupShort: "Gewöhnlich"
+          };
+        }
+        const p2 = pickRandom(ng.commonLast, p1.item);
+        return {
+          last: `${p1.item} ${p2.item}`,
+          lastPrimary: p1.item,
+          lastNumText: `#${p1.idx + 1} / #${p2.idx + 1}`,
+          groupShort: "Gewöhnlich (Doppelname)"
+        };
+      }
+
+      const groups = ng.importantLastGroups;
+      const poolEntries = [];
+      let fixedGroupLabel = "";
+
+      if (group === "all" || !groups[group]) {
+        Object.values(groups).forEach(gr => {
+          gr.names.forEach((name, i) => {
+            poolEntries.push({ name, num: gr.startNum + i, shortLabel: gr.shortLabel });
+          });
+        });
+      } else {
+        const gr = groups[group];
+        fixedGroupLabel = gr.shortLabel;
+        gr.names.forEach((name, i) => {
+          poolEntries.push({ name, num: gr.startNum + i, shortLabel: gr.shortLabel });
+        });
+      }
+
+      const pickEntry = (entries, exclName) => {
+        if (entries.length <= 1) return entries[0];
+        let idx = Math.floor(Math.random() * entries.length);
+        if (exclName && entries[idx].name === exclName) {
+          idx = (idx + 1) % entries.length;
+        }
+        return entries[idx];
+      };
+
+      const e1 = pickEntry(poolEntries, excludeVal);
+      if (!doubleLast) {
+        return {
+          last: e1.name,
+          lastPrimary: e1.name,
+          lastNumText: "#" + e1.num,
+          groupShort: fixedGroupLabel || e1.shortLabel
+        };
+      }
+
+      const e2 = pickEntry(poolEntries, e1.name);
+      return {
+        last: `${e1.name} ${e2.name}`,
+        lastPrimary: e1.name,
+        lastNumText: `#${e1.num} / #${e2.num}`,
+        groupShort: `${fixedGroupLabel || e1.shortLabel} (Doppelname)`
+      };
+    }
+
+    function buildFullNameResult(firstObj, lastObj, importance, firstOnly, ancestryObj) {
+      const hideLast = importance === "common" && firstOnly;
+      const fullName = hideLast ? firstObj.first : `${firstObj.first} ${lastObj.last}`;
+      return {
+        fullName,
+        first: firstObj.first,
+        firstNum: firstObj.firstNum,
+        actualGender: firstObj.actualGender,
+        last: hideLast ? "" : lastObj.last,
+        lastPrimary: hideLast ? "" : lastObj.lastPrimary,
+        lastNumText: hideLast ? "—" : lastObj.lastNumText,
+        importance,
+        groupShort: hideLast ? "Alltag / Unterwelt" : lastObj.groupShort,
+        ancestry: ancestryObj
+      };
+    }
+
+    function pushNameHistory(entry) {
+      const hist = getNameHistory();
+      hist.unshift(entry);
+      if (hist.length > 10) hist.length = 10;
+      saveJson(KEYS.nameHistory, hist);
+    }
+
+    function generateNewName() {
+      const prevFirst = genState.current ? genState.current.first : null;
+      const prevLast = genState.current ? genState.current.lastPrimary : null;
+      const prevRaceId = genState.current && genState.current.ancestry && genState.current.ancestry.races[0]
+        ? genState.current.ancestry.races[0].id
+        : null;
+      const f = rollFirstName(genState.gender, genState.importance, prevFirst);
+      const l = rollLastName(genState.importance, genState.group, genState.doubleLast, prevLast);
+      const a = rollAncestry(genState.raceMode, genState.race1, genState.race2, genState.allowSpecialInRandom, prevRaceId);
+      genState.current = buildFullNameResult(f, l, genState.importance, genState.firstOnly, a);
+      pushNameHistory(genState.current);
+    }
+
+    function rerollPart(part) {
+      if (!genState.current) { generateNewName(); return; }
+      const cur = genState.current;
+      let f = { first: cur.first, firstNum: cur.firstNum, actualGender: cur.actualGender };
+      let l = { last: cur.last, lastPrimary: cur.lastPrimary, lastNumText: cur.lastNumText, groupShort: cur.groupShort };
+      let a = cur.ancestry || rollAncestry(genState.raceMode, genState.race1, genState.race2, genState.allowSpecialInRandom);
+
+      if (part === "first") {
+        f = rollFirstName(genState.gender, cur.importance, cur.first);
+      } else if (part === "last") {
+        l = rollLastName(cur.importance, genState.group, genState.doubleLast, cur.lastPrimary);
+      } else if (part === "race") {
+        const prevId = a && a.races && a.races[0] ? a.races[0].id : null;
+        a = rollAncestry(genState.raceMode, genState.race1, genState.race2, genState.allowSpecialInRandom, prevId);
+      }
+      genState.current = buildFullNameResult(f, l, cur.importance, cur.importance === "common" && genState.firstOnly, a);
+      pushNameHistory(genState.current);
+    }
+
+    function renderNameReferenceList() {
+      const ng = CAMPAIGN_DATA.nameGenerator;
+      const g = ng.importantLastGroups;
+      const q = genState.refSearch.trim().toLowerCase();
+
+      const makeGrid = (arr, startNum = 1) => {
+        const filtered = arr
+          .map((name, idx) => ({ name, num: startNum + idx }))
+          .filter(it => !q || it.name.toLowerCase().includes(q) || String(it.num) === q);
+
+        if (filtered.length === 0) {
+          return `<p class="info-text" style="font-size: 0.78rem; margin-top: 4px;">Keine Treffer in dieser Liste.</p>`;
+        }
+        return `
+          <div class="name-grid-ref">
+            ${filtered.map(it => `
+              <div class="name-ref-item">
+                <span class="name-ref-num">${it.num}</span>
+                <span>${esc(it.name)}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      };
+
+      const ancFiltered = CAMPAIGN_DATA.ancestries
+        .filter(a => !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
+
+      return `
+        <h3 class="sub-heading">1. Gewöhnliche Vornamen · ♂ Männlich (1–50)</h3>
+        ${makeGrid(ng.commonMale, 1)}
+        <h3 class="sub-heading">2. Gewöhnliche Vornamen · ♀ Weiblich (1–50)</h3>
+        ${makeGrid(ng.commonFemale, 1)}
+        <h3 class="sub-heading">3. Gewöhnliche Nachnamen (1–50)</h3>
+        ${makeGrid(ng.commonLast, 1)}
+        <h3 class="sub-heading">4. Wichtige Vornamen · ♂ Männlich (1–50)</h3>
+        ${makeGrid(ng.importantMale, 1)}
+        <h3 class="sub-heading">5. Wichtige Vornamen · ♀ Weiblich (1–50)</h3>
+        ${makeGrid(ng.importantFemale, 1)}
+        <h3 class="sub-heading">6a. Wichtige Nachnamen · ${esc(g.patrizier.label)}</h3>
+        ${makeGrid(g.patrizier.names, 1)}
+        <h3 class="sub-heading">6b. Wichtige Nachnamen · ${esc(g.gotisch.label)}</h3>
+        ${makeGrid(g.gotisch.names, 21)}
+        <h3 class="sub-heading">6c. Wichtige Nachnamen · ${esc(g.baskisch.label)}</h3>
+        ${makeGrid(g.baskisch.names, 36)}
+        <h3 class="sub-heading">6d. Wichtige Nachnamen · ${esc(g.herkunft.label)}</h3>
+        ${makeGrid(g.herkunft.names, 46)}
+        <h3 class="sub-heading">7. Alle 30 Abstammungen (Kurzübersicht)</h3>
+        ${ancFiltered.length === 0
+          ? `<p class="info-text" style="font-size: 0.78rem; margin-top: 4px;">Keine Abstammungen für diese Suche gefunden.</p>`
+          : ancFiltered.map(a => `
+            <div class="info-block" style="margin-top: 6px; padding: 8px 10px;">
+              <div class="info-block-header">
+                <span class="info-title" style="font-size: 0.84rem;">${esc(a.name)}</span>
+                <span class="badge ${a.group === "vampire" ? "badge-red" : a.group === "construct" ? "badge-orange" : "badge-emerald"}">${a.group === "vampire" ? "Vampir" : a.group === "construct" ? "Konstrukt" : "Sterblich"}</span>
+              </div>
+              <p class="info-text" style="font-size: 0.78rem;">${esc(a.desc)}</p>
+            </div>
+          `).join("")}
+      `;
+    }
+
+    function renderNamesTab() {
+      const isImp = genState.importance === "important";
+      const cur = genState.current;
+      const hist = getNameHistory();
+      const showRace2 = genState.raceMode !== "pure";
+
+      let resultCardHtml = "";
+      if (cur) {
+        const isMale = cur.actualGender === "male";
+        const donTitle = isMale ? "Don" : "Doña";
+        const senorTitle = isMale ? "Señor" : "Señora";
+        const genderBadge = isMale ? "♂ Männlich" : "♀ Weiblich";
+        const impBadge = cur.importance === "important" ? "👑 Wichtig" : "⚒️ Gewöhnlich";
+        const anc = cur.ancestry;
+
+        let addressHtml = "";
+        if (cur.importance === "important") {
+          addressHtml = `
+            <div><strong>Anrede (Don/Doña):</strong> ${donTitle} ${esc(cur.first)}</div>
+            <div style="margin-top: 3px;"><strong>Rang / Formell:</strong> ${senorTitle} / Inquisidor ${esc(cur.lastPrimary)}</div>
+          `;
+        } else {
+          addressHtml = `
+            <div><strong>Alltag:</strong> ${esc(cur.first)}</div>
+            ${cur.lastPrimary ? `<div style="margin-top: 3px;"><strong>Behörde / Wache:</strong> ${senorTitle} ${esc(cur.lastPrimary)}</div>` : ""}
+          `;
+        }
+
+        const ancestryBoxHtml = anc ? `
+          <div class="ancestry-result-box">
+            <span class="badge badge-${anc.badgeType}">${esc(anc.badgeText)}</span>
+            <div class="ancestry-result-title">${esc(anc.display)}</div>
+            <ul class="ancestry-desc-list">
+              ${anc.races.map(r => `<li><strong>${esc(r.name)}:</strong> ${esc(r.desc)}</li>`).join("")}
+            </ul>
+            ${anc.loreNote ? `<div class="ancestry-lore-note">⚠️ ${esc(anc.loreNote)}</div>` : ""}
+          </div>
+        ` : "";
+
+        resultCardHtml = `
+          <div class="name-result-card">
+            <div class="chip-row" style="margin-top: 0;">
+              <span class="badge badge-gold">${genderBadge}</span>
+              <span class="badge ${cur.importance === "important" ? "badge-magic" : "badge-blue"}">${impBadge}</span>
+              <span class="badge badge-muted">${esc(cur.groupShort)}</span>
+              <span class="badge badge-emerald">Vorname #${cur.firstNum} · Nachname ${esc(cur.lastNumText)}</span>
+            </div>
+
+            <div class="name-result-big">${esc(cur.fullName)}</div>
+
+            ${ancestryBoxHtml}
+
+            <div class="address-box">${addressHtml}</div>
+
+            <div class="slot-actions" style="margin-top: 10px;">
+              <button id="reroll-first-btn" class="btn btn-outline btn-sm" type="button">↻ Vorname</button>
+              ${cur.last ? `<button id="reroll-last-btn" class="btn btn-outline btn-sm" type="button">↻ Nachname</button>` : ""}
+              <button id="reroll-race-btn" class="btn btn-outline btn-sm" type="button">↻ Rasse</button>
+              <button id="copy-name-btn" class="btn btn-outline btn-sm" type="button">📋 Kopieren</button>
+            </div>
+
+            <form id="save-gen-npc-form" class="form-stack" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-subtle);">
+              <input id="gen-npc-role" class="form-input" type="text" placeholder="Rolle / Notiz (optional, z. B. Wache, Inquisitor, Wirtin)" />
+              <button class="btn btn-emerald" type="submit">➕ Als Spontan-NSC speichern</button>
+            </form>
+          </div>
+        `;
+      }
+
+      const historyHtml = hist.length === 0
+        ? `<p class="info-text" style="margin-top: 8px;">Noch keine Namen gewürfelt.</p>`
+        : `
+          <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+            <button id="clear-history-btn" class="btn btn-danger btn-sm" type="button">Verlauf leeren</button>
+          </div>
+          ${hist.map((h, i) => `
+            <div class="local-item-row">
+              <div>
+                <div class="info-title">${esc(h.fullName)}</div>
+                <div class="chip-row" style="margin-top: 4px;">
+                  <span class="badge badge-gold">${h.actualGender === "male" ? "♂" : "♀"}</span>
+                  ${h.ancestry ? `<span class="badge badge-magic">${esc(h.ancestry.display)}</span>` : ""}
+                  <span class="badge badge-muted">${esc(h.groupShort)}</span>
+                </div>
+              </div>
+              <div style="display: flex; gap: 5px; flex-shrink: 0;">
+                <button class="btn btn-outline btn-sm hist-pick-btn" data-idx="${i}" type="button" title="Auswählen">👆</button>
+                <button class="btn btn-emerald btn-sm hist-save-btn" data-idx="${i}" type="button" title="Als Spontan-NSC speichern">➕</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+
+      const guideHtml = `
+        <ul class="bullet-list">
+          <li><strong>Anrede mit Don / Doña:</strong> Immer direkt vor den Vornamen (z. B. <em>Don Baltasar</em>, <em>Doña Lucrecia</em>), niemals vor den Nachnamen.</li>
+          <li><strong>Anrede mit Rang oder Señor / Señora:</strong> Immer vor den vollständigen Nachnamen inklusive <em>de / del / de la</em> (z. B. <em>Inquisidor de Córdoba</em>, <em>Magister del Solar</em>, <em>Señora de la Guardia</em>).</li>
+          <li><strong>Offizielle Quoten- & Inquisitionsakten:</strong> Zwei Nachnamen kombinieren (Vater + Mutter, z. B. <em>Severino Carvajal Pacheco</em>).</li>
+          <li><strong>Aufstrebende Gelehrte / Neureiche:</strong> Bei Bedarf lassen sich auch gewöhnliche Vornamen mit wichtigen Nachnamen (oder umgekehrt) mischen.</li>
+        </ul>
+      `;
+
+      const refHtml = `
+        <input id="ref-search-input" class="form-input" style="margin-top: 10px;" type="search" placeholder="Alle 300 Namen durchsuchen..." value="${esc(genState.refSearch)}" />
+        <div id="ref-list-container">${renderNameReferenceList()}</div>
+      `;
+
+      return `
+        <div class="page-toolbar">
+          <div>
+            <h1 class="page-heading">🎲 Osmieen NPC-Namensgenerator</h1>
+            <p class="page-subtitle">300 spanisch-theokratische Namen (4 Klangfarben)</p>
+          </div>
+          <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
+        </div>
+
+        <div class="gen-panel">
+          <h3 class="sub-heading" style="margin-top: 0;">1. Geschlecht</h3>
+          <div class="pill-group">
+            <button class="pill-btn ${genState.gender === "male" ? "active" : ""}" data-gen-gender="male" type="button">♂ Männlich</button>
+            <button class="pill-btn ${genState.gender === "female" ? "active" : ""}" data-gen-gender="female" type="button">♀ Weiblich</button>
+            <button class="pill-btn ${genState.gender === "random" ? "active" : ""}" data-gen-gender="random" type="button">🎲 Zufällig</button>
+          </div>
+
+          <h3 class="sub-heading">2. Wichtigkeit</h3>
+          <div class="pill-group">
+            <button class="pill-btn ${genState.importance === "common" ? "active" : ""}" data-gen-imp="common" type="button">⚒️ Gewöhnlich</button>
+            <button class="pill-btn ${genState.importance === "important" ? "active" : ""}" data-gen-imp="important" type="button">👑 Wichtig</button>
+          </div>
+
+          <div class="group-section ${isImp ? "" : "disabled"}">
+            <h3 class="sub-heading">3. Gruppe / Klangfarbe ${isImp ? "" : "(nur bei 👑 Wichtig aktiv)"}</h3>
+            <div class="pill-group">
+              <button class="pill-btn full-row ${genState.group === "all" ? "active" : ""}" data-gen-group="all" type="button">🎲 Alle Gruppen (1–50)</button>
+              <button class="pill-btn full-row ${genState.group === "patrizier" ? "active" : ""}" data-gen-group="patrizier" type="button">🏛️ Patrizier, Gelehrte & Handel (1–20)</button>
+              <button class="pill-btn full-row ${genState.group === "gotisch" ? "active" : ""}" data-gen-group="gotisch" type="button">🦇 Gotisch: Vampire, Inquisition, Militär (21–35)</button>
+              <button class="pill-btn full-row ${genState.group === "baskisch" ? "active" : ""}" data-gen-group="baskisch" type="button">⛓️ Baskisch / Nordiberisch: Schwarz & Weiß (36–45)</button>
+              <button class="pill-btn full-row ${genState.group === "herkunft" ? "active" : ""}" data-gen-group="herkunft" type="button">📜 Herkunft mit de/del (46–50)</button>
+            </div>
+          </div>
+
+          <div class="toggle-option-row">
+            <label class="check-option">
+              <input id="opt-double-last" type="checkbox" ${genState.doubleLast ? "checked" : ""} />
+              <span>Doppel-Nachname (Behörden-/Inquisitionsakte)</span>
+            </label>
+            ${!isImp ? `
+              <label class="check-option">
+                <input id="opt-first-only" type="checkbox" ${genState.firstOnly ? "checked" : ""} />
+                <span>Nur Vorname (Alltag / Unterwelt)</span>
+              </label>
+            ` : ""}
+          </div>
+
+          <h3 class="sub-heading">4. Abstammung / Rasse</h3>
+          <div class="pill-group">
+            <button class="pill-btn ${genState.raceMode === "random" ? "active" : ""}" data-race-mode="random" type="button">🎲 Zufällig</button>
+            <button class="pill-btn ${genState.raceMode === "pure" ? "active" : ""}" data-race-mode="pure" type="button">🧬 Reinrassig</button>
+            <button class="pill-btn ${genState.raceMode === "mixed" ? "active" : ""}" data-race-mode="mixed" type="button">🔀 Mischung</button>
+          </div>
+
+          <div class="race-select-grid">
+            <div class="race-select-row">
+              <div class="race-field-wrap">
+                <label class="race-field-label" for="race-select-1">Rasse 1 (Haupt-Abstammung)</label>
+                <select id="race-select-1" class="form-select">${renderAncestryOptions(genState.race1)}</select>
+              </div>
+              ${showRace2 ? `<button id="swap-races-btn" class="swap-btn" type="button" title="Rasse 1 & 2 tauschen">⇄</button>` : ""}
+            </div>
+            ${showRace2 ? `
+              <div class="race-field-wrap">
+                <label class="race-field-label" for="race-select-2">${genState.raceMode === "mixed" ? "Rasse 2 (Mischung)" : "Rasse 2 (falls Mischung gewürfelt wird)"}</label>
+                <select id="race-select-2" class="form-select">${renderAncestryOptions(genState.race2)}</select>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="toggle-option-row" style="margin-top: 10px;">
+            <label class="check-option">
+              <input id="opt-allow-special-race" type="checkbox" ${genState.allowSpecialInRandom ? "checked" : ""} />
+              <span>Vampire & Konstrukte in Zufall erlauben</span>
+            </label>
+          </div>
+
+          <button id="roll-name-btn" class="btn btn-gold" style="margin-top: 14px; font-size: 0.96rem;" type="button">🎲 Kompletten NSC würfeln</button>
+        </div>
+
+        ${resultCardHtml}
+
+        <div class="accordion-list">
+          ${acc("🕘 Verlauf der letzten gewürfelten Namen", historyHtml, { open: hist.length > 0, badge: String(hist.length), badgeType: "gold" })}
+          ${acc("📘 Spielleiter-Kurzhilfe (Anreden & Akten)", guideHtml, { badge: "Regeln", badgeType: "blue" })}
+          ${acc("📚 Nachschlagewerk aller 300 Namen", refHtml, { badge: "300 Namen", badgeType: "magic" })}
+        </div>
+        ${renderFooter()}
+      `;
+    }
+
+    // =========================================================================
+    // EVENT-BINDINGS
+    // =========================================================================
+    function bindEvents(container) {
+      // Accordions
+      container.querySelectorAll(".accordion-trigger").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".accordion-item");
+          const isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+
+      // Alle aufklappen / zuklappen
+      const toggleAll = document.getElementById("toggle-all-btn");
+      if (toggleAll) {
+        toggleAll.addEventListener("click", () => {
+          allExpanded = !allExpanded;
+          container.querySelectorAll(".accordion-item").forEach(it => {
+            const trig = it.querySelector(".accordion-trigger");
+            if (trig) {
+              it.classList.toggle("open", allExpanded);
+              trig.setAttribute("aria-expanded", String(allExpanded));
+            }
+          });
+          toggleAll.textContent = allExpanded ? "Alle zuklappen" : "Alle aufklappen";
+        });
+      }
+
+      // 2-Schritt-Reset Footer
+      const resetTrigger = document.getElementById("reset-trigger-btn");
+      if (resetTrigger) {
+        resetTrigger.addEventListener("click", () => {
+          showResetConfirm = !showResetConfirm;
+          renderApp(false);
+        });
+      }
+      const resetYes = document.getElementById("reset-confirm-yes");
+      if (resetYes) {
+        resetYes.addEventListener("click", () => {
+          Object.values(KEYS).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+          location.reload();
+        });
+      }
+      const resetNo = document.getElementById("reset-confirm-no");
+      if (resetNo) {
+        resetNo.addEventListener("click", () => {
+          showResetConfirm = false;
+          renderApp(false);
+        });
+      }
+
+      // --- MALKUS PAKT-RING ---
+      const saveRingSlots = () => {
+        const s1 = document.getElementById("ring-slot-1");
+        const s2 = document.getElementById("ring-slot-2");
+        if (!s1 || !s2) return;
+        const st = getRingState();
+        st.slot1 = s1.value;
+        st.slot2 = s2.value;
+        saveJson(KEYS.ring, st);
+      };
+
+      const s1 = document.getElementById("ring-slot-1");
+      const s2 = document.getElementById("ring-slot-2");
+      if (s1 && s2) {
+        s1.addEventListener("input", saveRingSlots);
+        s2.addEventListener("input", saveRingSlots);
+      }
+
+      container.querySelectorAll(".ring-save-btn").forEach(btn => {
+        btn.addEventListener("click", () => { saveRingSlots(); showToast("💾 Ring-Slots gespeichert"); renderApp(false); });
+      });
+
+      const triggerRingRoll = () => {
+        const d6 = Math.floor(Math.random() * 6) + 1;
+        const d12 = Math.floor(Math.random() * 12) + 1;
+        lastRingRoll = { d6, d12, isHit: d6 >= 3 };
+      };
+
+      container.querySelectorAll(".ring-cast-clear-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const slotKey = btn.getAttribute("data-slot");
+          const st = getRingState();
+          st[slotKey] = "";
+          saveJson(KEYS.ring, st);
+          triggerRingRoll();
+          renderApp(false);
+        });
+      });
+
+      const ringRollBtn = document.getElementById("ring-roll-btn");
+      if (ringRollBtn) {
+        ringRollBtn.addEventListener("click", () => { triggerRingRoll(); renderApp(false); });
+      }
+
+      const gabrielBtn = document.getElementById("gabriel-quote-btn");
+      if (gabrielBtn) {
+        gabrielBtn.addEventListener("click", () => {
+          const quotes = CAMPAIGN_DATA.characters.malkus.ringArtifact.gabrielQuotes;
+          lastGabrielQuote = quotes[Math.floor(Math.random() * quotes.length)];
+          renderApp(false);
+        });
+      }
+
+      container.querySelectorAll(".ring-learned-word, .ring-learned-effect").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const idx = parseInt(inp.getAttribute("data-idx"), 10);
+          const st = getRingState();
+          if (inp.classList.contains("ring-learned-word")) st.learned[idx].word = inp.value;
+          else st.learned[idx].effect = inp.value;
+          saveJson(KEYS.ring, st);
+        });
+      });
+
+      // --- SILVIAS SPRECHENDER SCHÄDEL ---
+      container.querySelectorAll(".skull-hook-cb").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const idx = parseInt(cb.getAttribute("data-idx"), 10);
+          const list = getSkullHooks();
+          if (list[idx]) { list[idx].done = cb.checked; saveJson(KEYS.skullHooks, list); renderApp(false); }
+        });
+      });
+
+      container.querySelectorAll(".skull-hook-del").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          const list = getSkullHooks();
+          list.splice(idx, 1);
+          saveJson(KEYS.skullHooks, list);
+          renderApp(false);
+        });
+      });
+
+      const skullForm = document.getElementById("skull-hook-form");
+      if (skullForm) {
+        skullForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const val = document.getElementById("skull-hook-input").value.trim();
+          if (!val) return;
+          const list = getSkullHooks();
+          list.push({ id: "sk_" + Date.now(), text: val, done: false });
+          saveJson(KEYS.skullHooks, list);
+          renderApp(false);
+        });
+      }
+
+      const skullNotes = document.getElementById("skull-notes-input");
+      if (skullNotes) {
+        skullNotes.addEventListener("input", () => saveText(KEYS.skullNotes, skullNotes.value));
+      }
+
+      // --- FLY NIGHTBLOOD ---
+      const nbOwnedToggle = document.getElementById("nb-owned-toggle");
+      if (nbOwnedToggle) {
+        nbOwnedToggle.addEventListener("click", () => {
+          saveText(KEYS.nightbloodOwned, isNightbloodOwned() ? "false" : "true");
+          renderApp(false);
+        });
+      }
+
+      container.querySelectorAll("[data-blade]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          saveText(KEYS.bladeState, btn.getAttribute("data-blade"));
+          renderApp(false);
+        });
+      });
+
+      const nbNotes = document.getElementById("nb-notes-input");
+      if (nbNotes) {
+        nbNotes.addEventListener("input", () => saveText(KEYS.nbNotes, nbNotes.value));
+      }
+
+      // --- CHARAKTER- & GEBIETSNOTIZEN ---
+      const charNotes = document.getElementById("char-notes-input");
+      if (charNotes) {
+        charNotes.addEventListener("input", () => {
+          saveText(charNotes.getAttribute("data-notes-key"), charNotes.value);
+        });
+      }
+
+      const areaNotes = document.getElementById("area-notes-input");
+      if (areaNotes) {
+        areaNotes.addEventListener("input", () => saveText(KEYS.areaNotes, areaNotes.value));
+      }
+
+      // --- QUESTS CHECKLISTE ---
+      container.querySelectorAll(".todo-checkbox").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const idx = parseInt(cb.getAttribute("data-idx"), 10);
+          const list = getChecklist();
+          if (list[idx]) { list[idx].done = cb.checked; saveJson(KEYS.checklist, list); renderApp(false); }
+        });
+      });
+
+      container.querySelectorAll(".todo-del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          const list = getChecklist();
+          list.splice(idx, 1);
+          saveJson(KEYS.checklist, list);
+          renderApp(false);
+        });
+      });
+
+      const todoForm = document.getElementById("todo-add-form");
+      if (todoForm) {
+        todoForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const val = document.getElementById("todo-new-input").value.trim();
+          if (!val) return;
+          const list = getChecklist();
+          list.push({ id: "q_" + Date.now(), text: val, done: false });
+          saveJson(KEYS.checklist, list);
+          renderApp(false);
+        });
+      }
+
+      // --- GEBIET: SPONTAN-NSCS & REGISTER ---
+      const npcForm = document.getElementById("npc-add-form");
+      if (npcForm) {
+        npcForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const name = document.getElementById("npc-name").value.trim();
+          const role = document.getElementById("npc-role").value.trim();
+          if (!name || !role) return;
+          addSpontanNpc(name, role);
+          renderApp(false);
+        });
+      }
+
+      container.querySelectorAll(".npc-del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          const list = loadJson(KEYS.localNpcs, []);
+          list.splice(idx, 1);
+          saveJson(KEYS.localNpcs, list);
+          renderApp(false);
+        });
+      });
+
+      const dirSearchInput = document.getElementById("dir-search");
+      const dirListContainer = document.getElementById("dir-list-container");
+      if (dirSearchInput && dirListContainer) {
+        dirSearchInput.addEventListener("input", () => {
+          dirSearch = dirSearchInput.value;
+          dirListContainer.innerHTML = renderDirectoryItems();
+        });
+      }
+
+      container.querySelectorAll(".filter-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          dirFilter = chip.getAttribute("data-cat");
+          renderApp(false);
+        });
+      });
+
+      // --- TAB 6: NAMENSGENERATOR ---
+      container.querySelectorAll("[data-gen-gender]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          genState.gender = btn.getAttribute("data-gen-gender");
+          renderApp(false);
+        });
+      });
+
+      container.querySelectorAll("[data-gen-imp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          genState.importance = btn.getAttribute("data-gen-imp");
+          renderApp(false);
+        });
+      });
+
+      container.querySelectorAll("[data-gen-group]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          genState.group = btn.getAttribute("data-gen-group");
+          renderApp(false);
+        });
+      });
+
+      const optDouble = document.getElementById("opt-double-last");
+      if (optDouble) {
+        optDouble.addEventListener("change", () => { genState.doubleLast = optDouble.checked; });
+      }
+
+      const optFirstOnly = document.getElementById("opt-first-only");
+      if (optFirstOnly) {
+        optFirstOnly.addEventListener("change", () => { genState.firstOnly = optFirstOnly.checked; });
+      }
+
+      container.querySelectorAll("[data-race-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          genState.raceMode = btn.getAttribute("data-race-mode");
+          renderApp(false);
+        });
+      });
+
+      const raceSelect1 = document.getElementById("race-select-1");
+      if (raceSelect1) {
+        raceSelect1.addEventListener("change", () => { genState.race1 = raceSelect1.value; });
+      }
+
+      const raceSelect2 = document.getElementById("race-select-2");
+      if (raceSelect2) {
+        raceSelect2.addEventListener("change", () => { genState.race2 = raceSelect2.value; });
+      }
+
+      const swapRacesBtn = document.getElementById("swap-races-btn");
+      if (swapRacesBtn) {
+        swapRacesBtn.addEventListener("click", () => {
+          const tmp = genState.race1;
+          genState.race1 = genState.race2;
+          genState.race2 = tmp;
+          renderApp(false);
+        });
+      }
+
+      const optAllowSpecial = document.getElementById("opt-allow-special-race");
+      if (optAllowSpecial) {
+        optAllowSpecial.addEventListener("change", () => { genState.allowSpecialInRandom = optAllowSpecial.checked; });
+      }
+
+      const rollNameBtn = document.getElementById("roll-name-btn");
+      if (rollNameBtn) {
+        rollNameBtn.addEventListener("click", () => { generateNewName(); renderApp(false); });
+      }
+
+      const rerollFirst = document.getElementById("reroll-first-btn");
+      if (rerollFirst) {
+        rerollFirst.addEventListener("click", () => { rerollPart("first"); renderApp(false); });
+      }
+
+      const rerollLast = document.getElementById("reroll-last-btn");
+      if (rerollLast) {
+        rerollLast.addEventListener("click", () => { rerollPart("last"); renderApp(false); });
+      }
+
+      const rerollRace = document.getElementById("reroll-race-btn");
+      if (rerollRace) {
+        rerollRace.addEventListener("click", () => { rerollPart("race"); renderApp(false); });
+      }
+
+      const copyNameBtn = document.getElementById("copy-name-btn");
+      if (copyNameBtn && genState.current) {
+        copyNameBtn.addEventListener("click", () => {
+          const txt = genState.current.ancestry
+            ? `${genState.current.fullName} (${genState.current.ancestry.display})`
+            : genState.current.fullName;
+          copyToClipboard(txt);
+        });
+      }
+
+      const saveGenNpcForm = document.getElementById("save-gen-npc-form");
+      if (saveGenNpcForm && genState.current) {
+        saveGenNpcForm.addEventListener("submit", e => {
+          e.preventDefault();
+          const roleInput = document.getElementById("gen-npc-role");
+          const customRole = roleInput.value.trim();
+          const raceStr = genState.current.ancestry ? genState.current.ancestry.display : "";
+          const roleLabel = raceStr ? (customRole ? `${raceStr} · ${customRole}` : raceStr) : (customRole || genState.current.groupShort);
+          const note = genState.current.groupShort;
+          addSpontanNpc(genState.current.fullName, roleLabel, note);
+          roleInput.value = "";
+        });
+      }
+
+      const clearHistBtn = document.getElementById("clear-history-btn");
+      if (clearHistBtn) {
+        clearHistBtn.addEventListener("click", () => {
+          saveJson(KEYS.nameHistory, []);
+          showToast("🗑️ Namensverlauf geleert");
+          renderApp(false);
+        });
+      }
+
+      container.querySelectorAll(".hist-pick-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          const hist = getNameHistory();
+          if (hist[idx]) { genState.current = hist[idx]; renderApp(true); }
+        });
+      });
+
+      container.querySelectorAll(".hist-save-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          const hist = getNameHistory();
+          if (hist[idx]) {
+            const raceStr = hist[idx].ancestry ? hist[idx].ancestry.display : "";
+            addSpontanNpc(hist[idx].fullName, raceStr || hist[idx].groupShort, hist[idx].groupShort);
+          }
+        });
+      });
+
+      const refSearchInput = document.getElementById("ref-search-input");
+      const refListContainer = document.getElementById("ref-list-container");
+      if (refSearchInput && refListContainer) {
+        refSearchInput.addEventListener("input", () => {
+          genState.refSearch = refSearchInput.value;
+          refListContainer.innerHTML = renderNameReferenceList();
+        });
+      }
+    }
+
+    // =========================================================================
+    // HAUPT-RENDERER & NAVIGATION
+    // =========================================================================
+    function renderApp(scrollTop = true) {
+      const container = document.getElementById("app-content");
+      allExpanded = false;
+
+      if (currentTab === "quests") container.innerHTML = renderQuestsTab();
+      else if (currentTab === "gebiet") container.innerHTML = renderRegionTab();
+      else if (currentTab === "namen") container.innerHTML = renderNamesTab();
+      else container.innerHTML = renderCharacterTab(currentTab);
+
+      bindEvents(container);
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.getAttribute("data-tab");
+        showResetConfirm = false;
+        renderApp(true);
+      });
+    });
+
+    renderApp(true);
+  </script>
+</body>
+</html>
