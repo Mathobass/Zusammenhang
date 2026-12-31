@@ -1985,7 +1985,7 @@
           { id: "q2", text: "Grenzübertritt ins Schwarze Gebiet & Minen-Aufhänger vorbereiten (Korruption, käufliche Wachen)", done: false },
           { id: "q3", text: "Malkus' abgeschickten Brief an Inquisidor Mayor Lorenzo de Alcántara & fällige Blutabgabe ausspielen", done: false },
           { id: "q4", text: "Vohars Schicksal bei Don Valerio klären & „fishy“ Spionage-Taschenuhr nutzen", done: false },
-          { id: "q5", text: "Silvias sprechenden Schädel als Spur zu Flys Nightblood-Klinge einsetzen", done: false },
+          { id: "q5", text: "Silvias sprechenden Schädel als Spur zur optionalen Nightblood-Klinge (Fly oder Silvia) einsetzen", done: false },
           { id: "q6", text: "Tier-2-Waffen & -Rüstungen als möglichen Loot für die Gruppe einplanen", done: false }
         ],
         voharClues: {
@@ -1993,70 +1993,57 @@
           spikes: [
             { pos: "Stirn (Mitte)", metal: "Silber", playerNote: "Geisteskraft", trait: "Knowledge (Wissen)" },
             { pos: "Linkes Auge", metal: "Platin", playerNote: "Geschick", trait: "Finesse (Präzision)" },
-            { pos: "Rechtes Auge", metal: "Blei", playerNote: "Wachsamkeit", trait: "Instinct (Instinkt)" },
-            { pos: "Oberes Brustbein", metal: "Bronze", playerNote: "Gewandtheit", trait: "Agility (Beweglichkeit)" },
-            { pos: "Herz (Linke Brust, tiefer)", metal: "Gold", playerNote: "Autorität", trait: "Presence (Ausstrahlung)" },
-            { pos: "Solarplexus (Oberbauch)", metal: "Eisen", playerNote: "Gewalt", trait: "Strength (Stärke)" },
-            { pos: "Bauchnabel", metal: "Stahl", playerNote: "Zähigkeit", trait: "Lebenskraft (HP)" }
+            { pos: "Rechtes Auge", metal: "Kupfer", playerNote: "Instinkt", trait: "Instinct (Instinkt)" },
+            { pos: "Brustbein (Sternum)", metal: "Eisen", playerNote: "Kraft / Stärke", trait: "Strength (Stärke)" },
+            { pos: "Herz", metal: "Gold", playerNote: "Lebenskraft", trait: "HP (Lebenspunkte)" },
+            { pos: "Bauchnabel", metal: "Messing", playerNote: "Beweglichkeit", trait: "Agility (Beweglichkeit)" },
+            { pos: "Solarplexus", metal: "Zinn", playerNote: "Ausstrahlung", trait: "Presence (Ausstrahlung)" }
           ],
-          voharRef: "Vohar (Tidekin · Wizard School of Knowledge · Solo/Social Hybrid): Diff 13 | Phys. Schwellen 8/15 | Soziale Schwellen 6/12 | 7 HP | 5 Stress | Säure-Pistole +3 (Far, 1W10+2 mag). Aktueller Status: Lebend an Don Valerio übergeben.",
-          spellsNoted: [
-            { name: "Arcane Door (Amulett)", note: "Von Don Valerio erhalten, um die magisch versiegelte Kläranlage zu öffnen." },
-            { name: "Runic Lock", note: "Magische Versiegelung an Vohars Anlage." },
-            { name: "Reveal", note: "Enttarnung verborgener Objekte/Kreaturen." },
-            { name: "Through Your Eyes", note: "Durch fremde Augen sehen / ausspähen." },
-            { name: "Thought Delver", note: "Gedanken lesen (vermutlich Inquisitions-/Überwachungsbezug)." },
-            { name: "Recant („Weakened“)", note: "Löscht teilweise Erinnerungen – in den Notizen vermerkt." }
-          ]
+          spells: [
+            "Runic Lock (Codex) – magisches Versiegeln von Türen/Behältern",
+            "Reveal (Codex) – Verborgenes und magische Spuren sichtbar machen",
+            "Through Your Eyes (Codex) – durch die Sinne eines Ziels blicken",
+            "Thought Delver (Codex) – Gedanken auslesen / verhören",
+            "Recant (Codex) – Erinnerungen nachträglich verändern/löschen"
+          ],
+          voharStatblock: "Kurz-Referenz Vohar (Tidekin · Wizard / Nekromant): Diff 14 | Thresh 8/15 | HP 5 | Stress 6 | ATK +2 Chirurgen-Skalpell / Säure-Phiole (1d10+2) — Aktuell lebend & gefesselt an Don Valerio de Mendoza übergeben."
         },
         openThreads: [
           {
-            title: "Grenzübertritt ins Schwarze Gebiet & Minen",
-            badge: "Aktuelles Ziel",
-            badgeType: "gold",
-            text: "Die Gruppe zieht weiter Richtung Nord-Nordost zu den Bergen/Minen. Sobald sie die Grenze überschreiten, gelten die rauen Spielregeln des Schwarzen Kults (Erebia): Erpressung, Schmiergelder, Blutraffinerien und Minenarbeit."
-          },
-          {
-            title: "Malkus' Geheimauftrag, Lorenzo-Brief & Blutabgabe",
-            badge: "Inquisition",
+            title: "Vohars Lehrmeister im Schwarzen Kult",
+            badge: "Hauptspur",
             badgeType: "red",
-            text: "Malkus spioniert heimlich für Inquisidor Mayor Lorenzo de Alcántara (Blaue Inquisition) wegen Silvias nicht-magischer Explosion in Vado und hat ihm bereits einen Brief aus Barroazul geschickt. Zudem steht bei nächster Gelegenheit die verpflichtende Blutabgabe an."
+            text: "Vohars verbotene Stachel-Experimente stammen von einem Lehrmeister aus dem Schwarzen Kult. Die Reise Richtung Nord-Nordost zu den Minen im Schwarzen Gebiet führt direkt auf diese Spur."
           },
           {
-            title: "Vohar lebt & Don Valerios „fishy“ Taschenuhr",
-            badge: "Barroazul-Nachspiel",
+            title: "Don Valerio, Vohars Schicksal & „fishy“ Spionage-Taschenuhr",
+            badge: "Intrige",
             badgeType: "magic",
-            text: "Vohar wurde lebend an Don Valerio de Mendoza übergeben (lässt er ihn beseitigen, wegsperren oder geheim weiterforschen?). Die Gruppe trägt Mendozas Siegel-Freifahrtschein sowie eine verdächtige Spionage-Taschenuhr bei sich."
+            text: "Don Valerio besitzt Vohar (lebend) und Galenos Leiche. Die übergebene Taschenuhr wirkt auffällig („fishy“) – ideal als magische Abhör- oder Ortungs-Verbindung für Don Valerio."
           },
           {
-            title: "Vohars Lehrmeister (Schwarzer Kult) & Peter Eggert",
-            badge: "Langfrist-Plot",
-            badgeType: "red",
-            text: "Vohars Lehrmeister ist Mitglied des Schwarzen Kults (Spur zu den Stachel-Experimenten). Zudem forscht Peter Eggert an der Universität in Azcanta an Lebensverlängerung und kannte Vohar."
-          },
-          {
-            title: "Protokollant Josef (Weißer Vampir / Daywalker)",
-            badge: "Joker-NSC",
-            badgeType: "blue",
-            text: "Unterwegs nach Norden traf die Gruppe den weißen Vampirpriester Josef (erstmals im Norden, erzählte ein spanisches Gedicht). Er kennt die ungewöhnliche Truppe nun und kann später erneut auftauchen."
-          },
-          {
-            title: "Wachen aus Barroazul & Herkunft der entführten Kutsche",
-            badge: "Ruf & Spur",
+            title: "Malkus' Brief an Inquisidor Mayor Lorenzo de Alcántara",
+            badge: "Geheimnis",
             badgeType: "orange",
-            text: "Die Wachen aus Barroazul nahmen den 15-jährigen Entführer mit (und könnten die Gruppe vom „Zwei-Säcke-Einzug“ wiedererkennen). Woher genau stammte die gestohlene Kutsche und wer war der eigentliche Besitzer?"
+            text: "Malkus hat bereits Bericht nach Azcanta geschickt. Lorenzo will wissen, wie Silvia die nicht-magische Explosion in Vado ausgelöst hat – wann trifft eine Antwort oder ein Prüfer ein?"
           },
           {
-            title: "Rote Reliquien-Delegation (Santa Brisa → Alta Gracia)",
-            badge: "Fraktion",
-            badgeType: "red",
-            text: "Sacerdotisa Valeriana Cruz, ihre Blut-Kuratoren und rote Soldaten eskortieren eine heilige Sonnen-Reliquie Richtung Alta Gracia und waren nach der Sumpf-Explosion bei Barroazul bereits misstrauisch."
+            title: "Peter Eggert (Universität Azcanta)",
+            badge: "Forschung",
+            badgeType: "blue",
+            text: "Forschender Gelehrter in Azcanta (~600 km entfernt), der sich mit Lebensverlängerung befasst und Vohar persönlich kannte."
           },
           {
-            title: "Silvias Sprechender Schädel → Optionale Nightblood-Klinge (Fly oder Silvia)",
-            badge: "Loot-Hook",
-            badgeType: "magic",
-            text: "Fly besitzt aktuell nur einen Streitkolben mit Insignie. Silvias sprechender Schädel kann die Spur zur verborgenen Nightblood-Klinge legen – sie ist für Fly oder Silvia als Trägerin vorbereitet."
+            title: "Rote Sonnen-Reliquien-Delegation → Alta Gracia",
+            badge: "Kult / Ring",
+            badgeType: "gold",
+            text: "Sacerdotisa Valeriana Cruz & die Blut-Kuratoren ziehen von Santa Brisa nach Alta Gracia. Ihre Rituale in der Göttersprache bieten perfekte Chancen für Malkus' Pakt-Ring."
+          },
+          {
+            title: "Blutabgabe, Grenzdorf-Name & Kutschen-Dieb",
+            badge: "Sofort",
+            badgeType: "emerald",
+            text: "Die reguläre Blutabgabe ist bei nächster Gelegenheit fällig; der 15-jährige Kutschen-Dieb wurde von Barroazul-Wachen abgeholt; der endgültige Name des Grenzdorfs steht noch offen."
           }
         ],
         storyArchive: [
@@ -3075,14 +3062,19 @@
       return "";
     }
 
+    function matchesAncestryWord(lowerText, keyword) {
+      const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(^|[^a-zäöüß])${escaped}([^a-zäöüß]|$)`, "i").test(lowerText);
+    }
+
     function inferMaxAgeFromText(text) {
       if (!text) return "";
       const lower = String(text).toLowerCase();
       if (lower.includes("max.")) return "";
       if (lower.includes("vampir")) return "max. ∞ / unsterblich";
-      if (lower.includes("clank")) return "max. ∞ / Konstrukt";
-      if (lower.includes("reanimated")) return "max. ~100 J. / untot";
-      const matched = CAMPAIGN_DATA.ancestries.filter(a => a.lifespan && lower.includes(a.name.split(" ")[0].toLowerCase()));
+      if (matchesAncestryWord(lower, "clank")) return "max. ∞ / Konstrukt";
+      if (matchesAncestryWord(lower, "reanimated")) return "max. ~100 J. / untot";
+      const matched = CAMPAIGN_DATA.ancestries.filter(a => a.lifespan && matchesAncestryWord(lower, a.name.split(" ")[0].toLowerCase()));
       if (matched.length >= 2) {
         const avg = Math.round((matched[0].lifespan + matched[1].lifespan) / 2);
         return `max. ~${avg} J.`;
@@ -3098,9 +3090,9 @@
       const lower = String(text).toLowerCase();
       if (lower.includes("ø ")) return "";
       if (lower.includes("vampir")) return "Ø 1,85 m";
-      if (lower.includes("clank")) return "Ø variabel";
-      if (lower.includes("reanimated")) return "Ø 1,75 m";
-      const matched = CAMPAIGN_DATA.ancestries.filter(a => a.avgCm && lower.includes(a.name.split(" ")[0].toLowerCase()));
+      if (matchesAncestryWord(lower, "clank")) return "Ø variabel";
+      if (matchesAncestryWord(lower, "reanimated")) return "Ø 1,75 m";
+      const matched = CAMPAIGN_DATA.ancestries.filter(a => a.avgCm && matchesAncestryWord(lower, a.name.split(" ")[0].toLowerCase()));
       if (matched.length >= 2) {
         const avg = Math.round((matched[0].avgCm + matched[1].avgCm) / 2);
         return `Ø ${fmtMeters(avg)}`;
@@ -3111,24 +3103,30 @@
       return "";
     }
 
+    function splitTopLevelDot(str) {
+      let depth = 0;
+      for (let i = 0; i < str.length; i++) {
+        if (str[i] === "(") depth++;
+        else if (str[i] === ")" && depth > 0) depth--;
+        else if (depth === 0 && str.slice(i, i + 3) === " · ") {
+          return [str.slice(0, i), str.slice(i)];
+        }
+      }
+      return [str, ""];
+    }
+
     function formatRaceWithMeta(raceLabel, maxAgeLbl, avgHeightLbl) {
       if (!raceLabel) return "";
+      const [racePart, restPart] = splitTopLevelDot(raceLabel);
       const parts = [];
-      if (maxAgeLbl && !raceLabel.includes("max.")) parts.push(maxAgeLbl);
-      if (avgHeightLbl && !raceLabel.includes("Ø ")) parts.push(avgHeightLbl);
+      if (maxAgeLbl && !racePart.includes("max.")) parts.push(maxAgeLbl);
+      if (avgHeightLbl && !racePart.includes("Ø ")) parts.push(avgHeightLbl);
       if (!parts.length) return raceLabel;
       const metaStr = parts.join(" · ");
-      const splitIdx = raceLabel.indexOf(" · ");
-      if (splitIdx !== -1 && raceLabel.slice(0, splitIdx).endsWith(")")) {
-        return raceLabel.slice(0, splitIdx - 1) + ` · ${metaStr})` + raceLabel.slice(splitIdx);
-      }
-      if (raceLabel.endsWith(")")) {
-        return raceLabel.slice(0, -1) + ` · ${metaStr})`;
-      }
-      if (splitIdx !== -1) {
-        return raceLabel.slice(0, splitIdx) + ` (${metaStr})` + raceLabel.slice(splitIdx);
-      }
-      return `${raceLabel} (${metaStr})`;
+      const updatedRace = racePart.endsWith(")")
+        ? `${racePart.slice(0, -1)} · ${metaStr})`
+        : `${racePart} (${metaStr})`;
+      return updatedRace + restPart;
     }
 
     function getAllPlaceNames() {
@@ -3211,6 +3209,8 @@
       const updated = list.filter(p => p.id !== id);
       saveJson(KEYS.savedPlaces, updated);
       if (target) {
+        if (uiState.dirPlace === target.name) uiState.dirPlace = "ALL";
+        if (genState.savePlace === target.name) genState.savePlace = "";
         const npcs = getSpontanNpcs();
         let changed = false;
         npcs.forEach(n => {
@@ -3226,19 +3226,19 @@
     }
 
     // =========================================================================
-    // AKKORDEON-BUILDER (STANDARDMÄSSIG EINGEKLAPPT, SESSION-MEMORY)
+    // UI-BAUSTEINE: AKKORDEON, ARTEFAKTE, CHARAKTER-TABS & WELT-TAB
     // =========================================================================
-    function acc({ id, title, badge = "", badgeType = "muted", highlight = "", body }) {
+    function acc({ id, title, badge = "", badgeType = "muted", highlight = "", body = "" }) {
       const isOpen = openAccordions.has(id);
       const hlClass = highlight ? ` highlight-${highlight}` : "";
       return `
-        <section class="accordion-item${hlClass}${isOpen ? " open" : ""}" data-acc-id="${esc(id)}">
+        <section class="accordion-item${isOpen ? " open" : ""}${hlClass}" data-acc-id="${esc(id)}">
           <button class="accordion-trigger" type="button" aria-expanded="${isOpen ? "true" : "false"}">
             <span class="accordion-title-wrap">
               <span>${title}</span>
               ${badge ? `<span class="badge badge-${esc(badgeType)}">${esc(badge)}</span>` : ""}
             </span>
-            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </button>
@@ -3249,91 +3249,82 @@
       `;
     }
 
-    // =========================================================================
-    // TAB 1–3: CHARAKTER-SPEZIALMODULE (RING, NIGHTBLOOD, SCHÄDEL)
-    // =========================================================================
-    function renderMalkusRingAccordion(charData) {
+    function renderMalkusRingAccordion(char) {
       const slots = getRingSlots();
       const vocab = getRingVocab();
-      const filledCount = slots.filter(s => s.trim().length > 0).length;
       const lastRoll = loadJson(KEYS.ringRoll, null);
       const lastQuote = loadJson(KEYS.ringQuote, null);
+      const filledCount = slots.filter(s => s.trim().length > 0).length;
 
       const stressText = filledCount === 0
-        ? "0 Stress-Druck · Ring ist still & unauffällig"
+        ? "0/2 Slots belegt · Ring schweigt (kein passiver Stress)"
         : filledCount === 1
-          ? "1 Stress-Druck · Unterdrücken kostet 1 Stress (1 Vokabel gespeichert)"
-          : "2 Stress-Druck · Ring voll! Unterdrücken kostet 2 Stress (keine Aufnahme möglich)";
+          ? "1/2 Slots belegt · Leises Flüstern im Ring (1 Wort gespeichert)"
+          : "2/2 Slots voll · Ring pulsiert heiß (Überladung: +1 Stress bei weiterem Wort)";
 
       const rollHtml = lastRoll ? `
         <div class="roll-result-box ${lastRoll.d6 >= 3 ? "hit" : "echo"}">
-          <div class="info-block-header">
-            <span class="info-title">SL-Effektwurf: 1W6 = ${lastRoll.d6}${lastRoll.d12 ? ` → W12 = ${lastRoll.d12}` : ""}</span>
-            <span class="badge ${lastRoll.d6 >= 3 ? "badge-gold" : "badge-muted"}">${lastRoll.d6 >= 3 ? "Wort greift!" : "Hohles Echo"}</span>
+          <div style="font-weight:800;font-size:0.9rem;">
+            🎲 1W6 = ${lastRoll.d6}${lastRoll.d12 ? ` → W12 = ${lastRoll.d12}: ${esc(lastRoll.word)}` : " → Hohles Echo (Wort verpufft)"}
           </div>
-          ${lastRoll.d6 >= 3
-            ? `<p class="info-text"><strong>${esc(lastRoll.word)}</strong> — ${esc(lastRoll.effect)}</p>`
-            : `<p class="info-text">Kein magischer Effekt (nur kurzes Knistern / kalter Luftzug). Gabriel hat die Vokabel trotzdem gehört!</p>`
-          }
+          <p class="info-text" style="margin-top:4px;color:var(--text-primary);">
+            ${lastRoll.d12 ? esc(lastRoll.effect) : "Nur kalter Luftzug & unverständliches Knistern — keine Wirkung, Slot ist leer."}
+          </p>
         </div>
       ` : "";
 
       const quoteHtml = lastQuote ? `
-        <div class="info-block warn" style="margin-top:8px;">
-          <div class="info-block-header">
-            <span class="info-title">😈 Gabriels Fear-Einmischung</span>
-            <span class="badge badge-red">Bei Fear</span>
-          </div>
+        <div class="info-block magic-box">
+          <div class="info-title">😈 Gabriel (EN / Original):</div>
           <p class="info-text" style="color:var(--text-primary);font-style:italic;">${esc(lastQuote.en)}</p>
-          <p class="info-text" style="margin-top:4px;"><strong>${esc(lastQuote.de)}</strong></p>
-          <p class="info-text" style="margin-top:4px;font-size:0.75rem;">Erfolg mit Fear = nur im Kopf · Misserfolg mit Fear = für alle laut aus dem Ring!</p>
+          <p class="info-text" style="margin-top:5px;"><strong>${esc(lastQuote.de)}</strong></p>
         </div>
       ` : "";
 
       const body = `
-        <div class="info-block magic-box">
-          <p class="info-text"><strong>Mechanik:</strong> Speichert bis zu <strong>2 gehörte Götterwörter</strong> (hartes Deutsch) automatisch. Gabriel hört sie erst, wenn Malkus sie <strong>laut ausspricht</strong>. Aktionswurf: <strong>Spellcast (Presence +3, Diff 12)</strong> → SL würfelt verdeckt 1W6 (1–2 Echo, 3–6 Effekt auf W12).</p>
-        </div>
+        <p class="info-text" style="margin-top:8px;">
+          Malkus' unlösbarer Pakt-Ring saugt aufgeschnappte Wörter der <strong>Göttersprache (Deutsch)</strong> in bis zu <strong>2 Slots</strong> auf. Beim Aussprechen: <strong>1W6</strong> (1–2 = Hohles Echo, 3–6 = Effekt auf der <strong>W12-Tabelle</strong>).
+        </p>
 
         <div class="stress-meter level-${filledCount}">
-          <span>💍 ${stressText}</span>
+          <span>💍 ${esc(stressText)}</span>
+          <span class="badge ${filledCount === 2 ? "badge-red" : filledCount === 1 ? "badge-orange" : "badge-emerald"}">${filledCount}/2</span>
         </div>
 
-        <h3 class="sub-heading">Gespeicherte Ring-Slots (Max. 2)</h3>
-        ${[0, 1].map(i => `
+        <h3 class="sub-heading">Gespeicherte Gotteswörter (2 Slots)</h3>
+        ${[0, 1].map(idx => `
           <div class="slot-card">
-            <input class="form-input ring-slot-input" data-slot="${i}" type="text" placeholder="Slot ${i + 1}: Gehörtes Götterwort (z. B. STILL-STAND!)" value="${esc(slots[i])}" />
+            <input class="form-input ring-slot-input" data-slot="${idx}" type="text" placeholder="Slot ${idx + 1}: Aufgeschnapptes Gotteswort notieren..." value="${esc(slots[idx])}" />
             <div class="slot-actions">
-              <button class="btn btn-gold btn-sm ring-speak-btn" data-slot="${i}" type="button">🗣️ Aussprechen &amp; Würfeln</button>
-              <button class="btn btn-outline btn-sm ring-clear-btn" data-slot="${i}" type="button">Leeren</button>
+              <button class="btn btn-gold btn-sm ring-speak-btn" data-slot="${idx}" type="button">🗣️ Aussprechen &amp; Würfeln</button>
+              <button class="btn btn-outline btn-sm ring-clear-btn" data-slot="${idx}" type="button">Leeren</button>
             </div>
           </div>
         `).join("")}
 
-        <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;">
-          <button class="btn btn-magic" id="ring-roll-btn" style="flex:1 1 160px;" type="button">🎲 SL-Effekt (1W6 + W12)</button>
-          <button class="btn btn-danger" id="ring-quote-btn" style="flex:1 1 140px;" type="button">😈 Gabriels Fear-Spruch</button>
+        <div style="display:flex;gap:7px;margin-top:10px;">
+          <button class="btn btn-magic btn-sm" id="ring-roll-btn" style="flex:1;" type="button">🎲 Frei würfeln (1W6 + 1W12)</button>
+          <button class="btn btn-outline btn-sm" id="ring-quote-btn" style="flex:1;" type="button">😈 Gabriels Spruch</button>
         </div>
 
         ${rollHtml}
         ${quoteHtml}
 
-        <h3 class="sub-heading">W12-Effekttabelle (Stufe-2-tauglich)</h3>
+        <h3 class="sub-heading">W12-Effekttabelle (Göttersprache)</h3>
         <div class="d12-table">
-          ${charData.ringArtifact.d12Table.map(row => `
-            <div class="d12-row ${lastRoll && lastRoll.d6 >= 3 && lastRoll.d12 === row.roll ? "rolled" : ""}">
+          ${char.ringArtifact.d12Table.map(row => `
+            <div class="d12-row ${lastRoll && lastRoll.d12 === row.roll ? "rolled" : ""}">
               <span class="d12-num">${row.roll}</span>
               <div><strong>${esc(row.word)}</strong> — ${esc(row.effect)}</div>
             </div>
           `).join("")}
         </div>
 
-        <h3 class="sub-heading">Aktives Vokabelheft (Limit: Lvl + 1 = 3 Wörter)</h3>
-        <p class="info-text">Gelernte Wörter gezielt wirken: <strong>1 Hope oder 1 Stress</strong> + Spellcast (Presence +3). Bei Fear spottet Gabriel weiter.</p>
+        <h3 class="sub-heading">Malkus' 3er-Vokabelheft (dauerhaft gemeisterte Wörter)</h3>
         ${vocab.map((v, idx) => `
           <div class="vocab-row">
             <input class="form-input vocab-word-input" data-idx="${idx}" type="text" placeholder="Wort ${idx + 1}" value="${esc(v.word)}" />
-            <input class="form-input vocab-effect-input" data-idx="${idx}" type="text" placeholder="Gemerktes Ergebnis / Zauberwirkung" value="${esc(v.effect)}" />
+            <input class="form-input vocab-effect-input" data-idx="${idx}" type="text" placeholder="Gemeisterter Effekt / Notiz..." value="${esc(v.effect)}" />
           </div>
         `).join("")}
       `;
@@ -3349,146 +3340,106 @@
     }
 
     function renderNightbloodAccordion(charKey) {
-      const owner = getNightbloodOwner();
-      const nbState = getNightbloodState();
-      const nbNotes = localStorage.getItem(KEYS.nbNotes) || "";
-
+      const owner = getNightbloodOwner(); // none | fly | silvia
+      const nbState = getNightbloodState(); // sheathed | drawn | hangover
+      const notes = localStorage.getItem(KEYS.nbNotes) || "";
       const isThisOwner = owner === charKey;
-      const ownerLabel = owner === "none"
-        ? "Noch nicht gefunden"
-        : owner === "fly" ? "Bei Fly Vibora" : "Bei Silvia Pevez";
 
-      const stateBadge = owner === "none"
-        ? "Optional · Ungefunden"
-        : nbState === "drawn"
-          ? "🔥 GEZOGEN!"
-          : nbState === "hangover"
-            ? "😵 GEISTIGER KATER"
-            : `In Scheide (${owner === "fly" ? "Fly" : "Silvia"})`;
+      const ownerBadge = owner === "none"
+        ? "Ungefunden"
+        : owner === charKey
+          ? (nbState === "drawn" ? "🔥 Gezogen!" : nbState === "hangover" ? "😵 Kater" : "🛡️ In Scheide")
+          : `Bei ${owner === "fly" ? "Fly" : "Silvia"}`;
 
-      const stateBadgeType = owner === "none"
+      const badgeType = !isThisOwner
         ? "muted"
         : nbState === "drawn" ? "red" : nbState === "hangover" ? "orange" : "emerald";
 
-      const activeAlert = isThisOwner && nbState === "drawn" ? `
-        <div class="info-block warn">
-          <div class="info-block-header">
-            <span class="info-title">🔥 KLINGE ENTFESSELT (LIVE-MALUS AKTIV!)</span>
-            <span class="badge badge-red">Kno -3 · Ins -3</span>
-          </div>
-          <ul class="bullet-list">
-            <li><strong>Kein Seelenhunger:</strong> Verbraucht kein Stress, Hope oder HP – der Preis ist purer Kontrollverlust!</li>
-            <li><strong>Schwarzer Rauch:</strong> Kein <em>Hidden</em> möglich, Nachteil auf Schleichen; Vampire/Inquisition in <em>Far</em> spüren die Klinge sofort.</li>
-            <li><strong>Wegstecken-Wurf:</strong> Solange „Verdorbene“ sichtbar sind → <strong>Knowledge-Reaktionswurf (13)</strong> mit aktivem -3-Malus!</li>
-            <li><strong>Blinder Vorwärtsdrang:</strong> Bei Misserfolg mit Fear reißt die Klinge die Trägerin blind aus der Deckung auf den nächsten Gegner zu.</li>
-          </ul>
-        </div>
-      ` : isThisOwner && nbState === "hangover" ? `
-        <div class="info-block orange-box">
-          <div class="info-block-header">
-            <span class="info-title">😵 GEISTIGER KATER AKTIV</span>
-            <span class="badge badge-orange">Kno -3 · Ins -2</span>
-          </div>
-          <p class="info-text">Nach dem Wegstecken bleiben <strong>Knowledge -3</strong> und <strong>Instinct -2</strong> bis zur nächsten <strong>Short Rest</strong> bestehen. Vollständige Erholung erst nach einer <strong>Long Rest</strong> (oder 2. Short Rest).</p>
-        </div>
-      ` : "";
-
       const body = `
-        <div class="loot-toggle-banner ${owner === "none" ? "pending" : "owned"}">
-          <span>Status: ${esc(ownerLabel)}${owner === "none" ? " (Spur über Silvias Schädel)" : ""}</span>
+        <div class="loot-toggle-banner ${isThisOwner ? "owned" : "pending"}">
+          <span>
+            ${owner === "none"
+              ? "🔍 Noch nicht gefunden (optionaler Fund über Silvias Schädel für Fly oder Silvia)"
+              : isThisOwner
+                ? `⚔️ Aktive Trägerin: ${charKey === "fly" ? "Fly Vibora" : "Silvia Pevez de Guzmán"}`
+                : `ℹ️ Aktuell bei ${owner === "fly" ? "Fly Vibora" : "Silvia Pevez de Guzmán"} ausgerüstet`}
+          </span>
         </div>
 
-        <h3 class="sub-heading">Trägerin wählen (Synchron bei Fly &amp; Silvia)</h3>
+        <h3 class="sub-heading">Trägerin festlegen (synchronisiert zwischen Fly &amp; Silvia)</h3>
         <div class="blade-toggle-3">
-          <button class="blade-state-btn nb-owner-btn ${owner === "none" ? "active-hangover" : ""}" data-owner="none" type="button">🔍 Noch<br>ungefunden</button>
-          <button class="blade-state-btn nb-owner-btn ${owner === "fly" ? "active-sheathed" : ""}" data-owner="fly" type="button">🗡️ Bei<br>Fly</button>
-          <button class="blade-state-btn nb-owner-btn ${owner === "silvia" ? "active-sheathed" : ""}" data-owner="silvia" type="button">🌙 Bei<br>Silvia</button>
+          <button class="blade-state-btn nb-owner-btn ${owner === "none" ? "active-hangover" : ""}" data-owner="none" type="button">🔍<br/>Ungefunden</button>
+          <button class="blade-state-btn nb-owner-btn ${owner === "fly" ? "active-sheathed" : ""}" data-owner="fly" type="button">🗡️<br/>Bei Fly</button>
+          <button class="blade-state-btn nb-owner-btn ${owner === "silvia" ? "active-sheathed" : ""}" data-owner="silvia" type="button">🌙<br/>Bei Silvia</button>
         </div>
 
-        ${owner !== "none" ? `
-          <h3 class="sub-heading">Aktueller Zustand (passt Werte oben live an)</h3>
+        ${isThisOwner ? `
+          <h3 class="sub-heading">Klingen-Zustand (wirkt live auf Attribute &amp; Spellcast!)</h3>
           <div class="blade-toggle-3">
-            <button class="blade-state-btn nb-state-btn ${nbState === "sheathed" ? "active-sheathed" : ""}" data-state="sheathed" type="button">🛡️ In der<br>Scheide</button>
-            <button class="blade-state-btn nb-state-btn ${nbState === "drawn" ? "active-drawn" : ""}" data-state="drawn" type="button">🔥 Gezogen!<br>(Kno/Ins -3)</button>
-            <button class="blade-state-btn nb-state-btn ${nbState === "hangover" ? "active-hangover" : ""}" data-state="hangover" type="button">😵 Kater<br>(Kno -3 / Ins -2)</button>
+            <button class="blade-state-btn nb-state-btn ${nbState === "sheathed" ? "active-sheathed" : ""}" data-state="sheathed" type="button">🛡️ In Scheide<br/><span style="font-weight:500;">Knüppel</span></button>
+            <button class="blade-state-btn nb-state-btn ${nbState === "drawn" ? "active-drawn" : ""}" data-state="drawn" type="button">🔥 Gezogen<br/><span style="font-weight:500;">Kno -3 / Ins -3</span></button>
+            <button class="blade-state-btn nb-state-btn ${nbState === "hangover" ? "active-hangover" : ""}" data-state="hangover" type="button">😵 Kater<br/><span style="font-weight:500;">Kno -3 / Ins -2</span></button>
           </div>
         ` : ""}
 
-        ${activeAlert}
-
-        <h3 class="sub-heading">Werteblock (Stufe 2 / Tier 2 · ohne Seelenhunger)</h3>
-        <div class="compact-table-wrap">
-          <table class="compact-table">
-            <thead>
-              <tr><th>Zustand</th><th>Attribut</th><th>Treffer</th><th>Schaden</th><th>Hände</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>In der Scheide</strong><br><span style="font-size:0.72rem;color:var(--text-muted);">(Knüppel)</span></td>
-                <td><strong>Strength</strong></td>
-                <td>–</td>
-                <td>2d6 phy (Melee)</td>
-                <td>1H</td>
-              </tr>
-              <tr>
-                <td><strong style="color:var(--accent-red-bright);">Entfesselt (Stufe 2)</strong></td>
-                <td><strong>Agility</strong></td>
-                <td><strong style="color:var(--accent-gold);">+2</strong></td>
-                <td><strong style="color:var(--accent-magic);">2d12+8 mag</strong> (Melee)</td>
-                <td>2H</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="info-block ${isThisOwner && nbState === "sheathed" ? "emerald-box" : ""}">
+          <div class="info-block-header">
+            <span class="info-title">🛡️ In der Scheide (Schwerer Knüppel)</span>
+            <span class="badge badge-emerald">Strength · 1H</span>
+          </div>
+          <p class="info-text"><strong>Strength · Melee · 2d6 phy · 1H</strong> (kein Agility-Wert, da als schwerer Metallknüppel geführt). Keine geistigen Mali; Klinge flüstert nur gedämpft im Kopf („Willst du heute etwas Böses vernichten?“).</p>
         </div>
 
-        <div class="info-block">
-          <div class="info-title">Stärken (Gezogen)</div>
+        <div class="info-block ${isThisOwner && nbState === "drawn" ? "warn" : ""}">
+          <div class="info-block-header">
+            <span class="info-title">🔥 Gezogen (Stufe 2 / Tier 2 · Kein Seelenhunger)</span>
+            <span class="badge badge-red">Agility +2 · 2H</span>
+          </div>
           <ul class="bullet-list">
-            <li><strong>Zielsuchender Drang (+2 Treffer):</strong> Die Klinge reißt den Arm förmlich ins Ziel (Fly: effektiv +4 / Silvia: effektiv +2).</li>
-            <li><strong>Deadly:</strong> Bei Severe Damage markiert das Ziel <strong>+1 zusätzlichen HP</strong> (4 statt 3).</li>
-            <li><strong>Rüstungssprenger (Piercing):</strong> Behandelt den Major Threshold des Ziels um <strong>-2</strong> reduziert.</li>
-            <li><strong>Vernichtung der Materie:</strong> Ignoriert physische &amp; magische Resistenzen, zerschneidet Ketten/Schlösser; Besiegte lösen sich in schwarzen Rauch auf.</li>
+            <li><strong>Angriff:</strong> <strong>Agility +2</strong> (<em>Zielsuchender Drang</em>) · Melee · <strong>2d12+8 mag</strong> · 2H.</li>
+            <li><strong>Geistige Überlagerung:</strong> Solange gezogen: <strong>Knowledge −3</strong> &amp; <strong>Instinct −3</strong> (wirkt auch auf Spellcast!).</li>
+            <li><strong>Wegstecken:</strong> Erfordert einen <strong>Knowledge-Wurf (SG 13)</strong>, um sich vom Rausch der Klinge loszureißen.</li>
+            <li><strong>Blinder Vorwärtsdrang:</strong> Bei einem <strong>Misserfolg mit Fear</strong> stürmt die Trägerin unaufhaltsam weiter auf das nächste „böse“ Ziel zu.</li>
           </ul>
         </div>
 
-        <div class="info-block">
-          <div class="info-title">Persönlichkeit &amp; Herkunft</div>
-          <p class="info-text">Kindlich-naives Bewusstsein mit falsch verstandenem Befehl (<em>„Reinige die Verdorbenen!“</em>). Plappert telepathisch in den unpassendsten Schleichmomenten dazwischen. Fly trägt regulär einen Streitkolben mit Insignie – das Schwert muss erst noch entdeckt werden (z. B. über Silvias sprechenden Schädel).</p>
+        <div class="info-block ${isThisOwner && nbState === "hangover" ? "orange-box" : ""}">
+          <div class="info-block-header">
+            <span class="info-title">😵 Geistiger Kater (nach dem Wegstecken)</span>
+            <span class="badge badge-orange">Kno −3 / Ins −2</span>
+          </div>
+          <p class="info-text">Bis zur nächsten <strong>Short Rest</strong> bleiben <strong>Knowledge −3</strong> &amp; <strong>Instinct −2</strong> aktiv; vollständige Erholung erst nach einer <strong>Long Rest</strong>.</p>
         </div>
 
         <h3 class="sub-heading">SL-Notizen zu Nightblood</h3>
-        <textarea class="form-textarea" id="nb-notes-input" placeholder="Fundort, Stimme, erste Reaktion der Trägerin...">${esc(nbNotes)}</textarea>
+        <textarea class="form-textarea" id="nb-notes-input" placeholder="Stimme der Klinge, Fundort, Reaktionen der Gruppe...">${esc(notes)}</textarea>
       `;
 
       return acc({
-        id: `${charKey}-nightblood`,
-        title: "🖤 Nightblood (Optionales Artefakt)",
-        badge: stateBadge,
-        badgeType: stateBadgeType,
-        highlight: isThisOwner && nbState === "drawn" ? "red" : "gold",
+        id: `nightblood-${charKey}`,
+        title: "🖤 Nightblood (Optionale Klinge · Stufe 2)",
+        badge: ownerBadge,
+        badgeType,
+        highlight: isThisOwner ? (nbState === "drawn" ? "red" : nbState === "hangover" ? "gold" : "emerald") : "",
         body
       });
     }
 
     function renderSkullAccordion() {
       const hooks = getSkullHooks();
-      const notes = localStorage.getItem(KEYS.skullNotes) || "";
       const openCount = hooks.filter(h => !h.done).length;
+      const notes = localStorage.getItem(KEYS.skullNotes) || "";
 
       const body = `
-        <div class="info-block magic-box">
-          <div class="info-block-header">
-            <span class="info-title">🗡️ Haupt-Hook: Spur zur Nightblood-Klinge</span>
-            <span class="badge badge-gold">Plot-Auslöser</span>
-          </div>
-          <p class="info-text">Da Fly einen Streitkolben (kein Schwert) trägt, ist der Schädel dein idealer SL-Schlüssel, um die Gruppe im passenden Moment über kryptische Bemerkungen, Warnungen oder Witze zur verborgenen Nightblood-Klinge zu lenken.</p>
-        </div>
+        <p class="info-text" style="margin-top:8px;">
+          Silvias sprechender Schädel dient dir als flexibler SL-Auslöser für Visionen, Warnungen vor der Inquisition und als Spur zur optionalen <strong>Nightblood-Klinge</strong>.
+        </p>
 
-        <h3 class="sub-heading">Geplante Auslöser &amp; Plot-Hooks</h3>
+        <h3 class="sub-heading">Offene Schädel-Hooks</h3>
         ${hooks.map(h => `
           <div class="checklist-item">
             <label class="checklist-label ${h.done ? "done" : ""}">
-              <input type="checkbox" class="skull-hook-cb" data-id="${esc(h.id)}" ${h.done ? "checked" : ""} />
+              <input class="skull-hook-cb" data-id="${esc(h.id)}" type="checkbox" ${h.done ? "checked" : ""} />
               <span>${esc(h.text)}</span>
             </label>
             <button class="delete-btn skull-hook-del" data-id="${esc(h.id)}" type="button" aria-label="Hook löschen">×</button>
@@ -3496,159 +3447,138 @@
         `).join("")}
 
         <div class="inline-add-row">
-          <input class="form-input" id="skull-hook-input" type="text" placeholder="Neuen Schädel-Hinweis / Plot-Hook anlegen..." />
-          <button class="btn btn-gold btn-sm" id="skull-hook-add" style="width:auto;flex-shrink:0;" type="button">➕</button>
+          <input class="form-input" id="skull-hook-input" type="text" placeholder="Neuen Schädel-Hinweis hinzufügen..." />
+          <button class="btn btn-gold btn-sm" id="skull-hook-add" style="width:auto;" type="button">➕</button>
         </div>
 
-        <h3 class="sub-heading">Persönlichkeit &amp; Notizen zum Schädel</h3>
-        <textarea class="form-textarea" id="skull-notes-input" placeholder="Stimme, Wissen, Sprüche oder Geheimnisse des Schädels...">${esc(notes)}</textarea>
+        <h3 class="sub-heading">Schädel-Notizen &amp; Zitate</h3>
+        <textarea class="form-textarea" id="skull-notes-input" placeholder="Was hat der Schädel zuletzt geflüstert?">${esc(notes)}</textarea>
       `;
 
       return acc({
         id: "silvia-skull",
-        title: "💀 Silvias Sprechender Schädel (SL-Plot-Auslöser)",
+        title: "💀 Sprechender Schädel (SL-Plot-Auslöser)",
         badge: `${openCount} offen`,
-        badgeType: openCount > 0 ? "magic" : "emerald",
+        badgeType: openCount ? "magic" : "emerald",
         highlight: "magic",
         body
       });
     }
 
-    // =========================================================================
-    // TAB 1–3: CHARAKTER-ANSICHT (MALKUS, SILVIA, FLY)
-    // =========================================================================
     function renderCharacterTab(charKey) {
-      const ch = CAMPAIGN_DATA.characters[charKey];
+      const char = CAMPAIGN_DATA.characters[charKey];
+      if (!char) return "";
+
       const nbOwner = getNightbloodOwner();
       const nbState = getNightbloodState();
-      const hasActiveNb = (nbOwner === charKey) && (nbState === "drawn" || nbState === "hangover");
-
-      const knoPen = hasActiveNb ? -3 : 0;
-      const insPen = hasActiveNb ? (nbState === "drawn" ? -3 : -2) : 0;
+      const nbActive = (charKey === "fly" || charKey === "silvia") && nbOwner === charKey && nbState !== "sheathed";
+      const knoDelta = nbActive ? -3 : 0;
+      const insDelta = nbActive ? (nbState === "drawn" ? -3 : -2) : 0;
 
       const formatMod = (n) => (n >= 0 ? `+${n}` : `${n}`);
+      const spellTrait = char.traits.find(t => t.spellcast);
+      const effectiveSpellMod = spellTrait
+        ? spellTrait.mod + (spellTrait.key === "knowledge" ? knoDelta : spellTrait.key === "instinct" ? insDelta : 0)
+        : 0;
 
-      const quickStatsHtml = ch.quickStats.map(qs => {
-        let val = qs.value;
-        let boxClass = "";
-        let valClass = qs.style || "";
+      const charNotes = localStorage.getItem(KEYS.charNotesPrefix + charKey) || "";
 
-        if (qs.dynamicSpellcast && hasActiveNb) {
-          const spTrait = ch.traits.find(t => t.spellcast);
-          if (spTrait) {
-            const pen = spTrait.key === "knowledge" ? knoPen : (spTrait.key === "instinct" ? insPen : 0);
-            if (pen !== 0) {
-              const eff = spTrait.mod + pen;
-              const shortT = spTrait.key === "knowledge" ? "Kno" : "Ins";
-              val = `${shortT} ${formatMod(eff)}`;
-              boxClass = nbState === "drawn" ? "alert-red" : "alert-orange";
-              valClass = nbState === "drawn" ? "red" : "orange";
-            }
-          }
+      const quickStatsHtml = char.quickStats.map(st => {
+        let val = st.value;
+        let boxCls = "";
+        let valCls = st.style;
+        if (st.dynamicSpellcast && nbActive && spellTrait) {
+          const shortKey = spellTrait.label.slice(0, 3);
+          val = `${shortKey} ${formatMod(effectiveSpellMod)}`;
+          boxCls = nbState === "drawn" ? " alert-red" : " alert-orange";
+          valCls = nbState === "drawn" ? "red" : "orange";
         }
         return `
-          <div class="stat-box ${boxClass}">
-            <span class="stat-label">${esc(qs.label)}</span>
-            <span class="stat-val ${esc(valClass)}">${esc(val)}</span>
+          <div class="stat-box${boxCls}">
+            <span class="stat-label">${esc(st.label)}</span>
+            <span class="stat-val ${esc(valCls)}">${esc(val)}</span>
           </div>
         `;
       }).join("");
 
-      const traitsHtml = ch.traits.map(t => {
-        const pen = t.key === "knowledge" ? knoPen : (t.key === "instinct" ? insPen : 0);
-        const eff = t.mod + pen;
-        const debuffClass = pen !== 0 ? (nbState === "drawn" ? "debuff-red" : "debuff-orange") : "";
+      const traitsHtml = char.traits.map(tr => {
+        const delta = tr.key === "knowledge" ? knoDelta : tr.key === "instinct" ? insDelta : 0;
+        const eff = tr.mod + delta;
+        let cardCls = tr.spellcast ? " spellcast" : "";
+        if (delta !== 0) {
+          cardCls += nbState === "drawn" ? " debuff-red" : " debuff-orange";
+        }
         return `
-          <div class="trait-card ${t.spellcast ? "spellcast" : ""} ${debuffClass}">
-            <span class="trait-name">${esc(t.label)}</span>
-            <span class="trait-sub">${t.spellcast ? "Spellcast" : (pen !== 0 ? `Basis ${formatMod(t.mod)}` : "Trait")}</span>
+          <div class="trait-card${cardCls}">
+            <span class="trait-name">${esc(tr.label)}</span>
+            <span class="trait-sub">${delta !== 0 ? `Basis ${formatMod(tr.mod)} (${delta})` : (tr.spellcast ? "Spellcast" : "Attribut")}</span>
             <span class="trait-mod">${formatMod(eff)}</span>
           </div>
         `;
       }).join("");
 
-      const expHtml = ch.experiences.map(e => `
-        <span class="exp-pill">${esc(e.name)} <strong>${esc(e.bonus)}</strong></span>
-      `).join("");
-
-      const charNotes = localStorage.getItem(KEYS.charNotesPrefix + charKey) || "";
-
-      let artifactSection = "";
+      let artifactsHtml = "";
       if (charKey === "malkus") {
-        artifactSection = `
-          <div class="section-group-label">Artefakte &amp; SL-Mechaniken</div>
-          <div class="accordion-list">
-            ${renderMalkusRingAccordion(ch)}
-          </div>
-        `;
+        artifactsHtml = renderMalkusRingAccordion(char);
       } else if (charKey === "silvia") {
-        artifactSection = `
-          <div class="section-group-label">Artefakte &amp; SL-Mechaniken</div>
-          <div class="accordion-list">
-            ${renderSkullAccordion()}
-            ${renderNightbloodAccordion("silvia")}
-          </div>
-        `;
+        artifactsHtml = renderSkullAccordion() + renderNightbloodAccordion("silvia");
       } else if (charKey === "fly") {
-        artifactSection = `
-          <div class="section-group-label">Artefakte &amp; SL-Mechaniken</div>
-          <div class="accordion-list">
-            ${renderNightbloodAccordion("fly")}
-          </div>
-        `;
+        artifactsHtml = renderNightbloodAccordion("fly");
       }
 
       let dossierHtml = "";
-      if (charKey === "malkus" && ch.playerNotes) {
+      if (charKey === "malkus" && char.playerNotes) {
+        const pn = char.playerNotes;
         dossierHtml = acc({
           id: "malkus-dossier",
-          title: "📂 Dossier & Geheimauftrag (Vanessas Notizen)",
+          title: "🕵️ SL-Dossier (Vanessas Notizen & Geheimauftrag)",
           badge: "Geheim",
-          badgeType: "red",
-          highlight: "red",
+          badgeType: "orange",
+          highlight: "gold",
           body: `
-            <div class="info-block warn">
-              <div class="info-title">🕵️ Geheimauftrag (Blaue Inquisition)</div>
-              <p class="info-text">${esc(ch.playerNotes.secretMission)}</p>
-            </div>
-            <div class="info-block">
-              <div class="info-title">🏙️ Herkunft: Entregar &amp; Blauer Kult</div>
-              <p class="info-text">${esc(ch.playerNotes.origin)}</p>
+            <div class="info-block gold-box">
+              <div class="info-title">🏛️ Herkunft &amp; Blauer Kult (Entregar / Azcanta)</div>
+              <p class="info-text">${esc(pn.origin)}</p>
             </div>
             <div class="info-block magic-box">
-              <div class="info-title">😈 Patron Gabriel</div>
-              <p class="info-text">${esc(ch.playerNotes.gabriel)}</p>
+              <div class="info-title">😈 Patron Gabriel (Chaos)</div>
+              <p class="info-text">${esc(pn.gabriel)}</p>
             </div>
-            <div class="info-block gold-box">
-              <div class="info-title">📌 Aktueller Status &amp; RP-Details</div>
-              <ul class="bullet-list">
-                ${ch.playerNotes.currentStatus.map(s => `<li>${esc(s)}</li>`).join("")}
-              </ul>
+            <div class="info-block warn">
+              <div class="info-title">⚖️ Geheimauftrag: Blaue Inquisition (Vado-Explosion)</div>
+              <p class="info-text" style="color:var(--text-primary);">${esc(pn.secretMission)}</p>
             </div>
-          `
-        });
-      } else if (ch.storyNotes && ch.storyNotes.length) {
-        dossierHtml = acc({
-          id: `${charKey}-dossier`,
-          title: "📂 Kampagnen-Dossier & SL-Infos",
-          badge: `${ch.storyNotes.length} Punkte`,
-          badgeType: "gold",
-          body: `
+            <h3 class="sub-heading">Aktueller Stand &amp; RP-Details</h3>
             <ul class="bullet-list">
-              ${ch.storyNotes.map(n => `<li>${esc(n)}</li>`).join("")}
+              ${pn.currentStatus.map(s => `<li>${esc(s)}</li>`).join("")}
             </ul>
           `
+        });
+      } else if (char.storyNotes && char.storyNotes.length) {
+        dossierHtml = acc({
+          id: `${charKey}-dossier`,
+          title: "🕵️ SL-Dossier & Hintergrund-Highlights",
+          badge: `${char.storyNotes.length}`,
+          badgeType: "gold",
+          body: `<ul class="bullet-list">${char.storyNotes.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`
         });
       }
 
       return `
         <div class="page-toolbar">
           <div>
-            <h1 class="page-heading">${esc(ch.name)} <span style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">(${esc(ch.player)})</span></h1>
-            <p class="page-subtitle">${esc(ch.subtitle)}</p>
+            <h1 class="page-heading">${esc(char.name)}</h1>
+            <p class="page-subtitle">Spieler: ${esc(char.player)} · ${esc(char.subtitle)}</p>
           </div>
           <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
         </div>
+
+        ${nbActive ? `
+          <div class="todo-banner">
+            🖤 <strong>Nightblood aktiv (${nbState === "drawn" ? "GEZOGEN" : "GEISTIGER KATER"}):</strong>
+            Knowledge ${knoDelta}, Instinct ${insDelta} sind oben bereits live eingerechnet!
+          </div>
+        ` : ""}
 
         <section class="char-hero">
           <div class="quick-stats-grid">${quickStatsHtml}</div>
@@ -3656,31 +3586,37 @@
 
         <section class="traits-panel">
           <div class="traits-grid">${traitsHtml}</div>
-          <div class="exp-strip">${expHtml}</div>
+          <div class="exp-strip">
+            ${char.experiences.map(e => `<span class="exp-pill">${esc(e.name)} <strong>${esc(e.bonus)}</strong></span>`).join("")}
+          </div>
         </section>
 
-        ${artifactSection}
+        <div class="section-group-label">Artefakte &amp; SL-Mechaniken</div>
+        <div class="accordion-list">
+          ${artifactsHtml}
+        </div>
 
         <div class="section-group-label">Regelwerk &amp; Charakterbogen</div>
         <div class="accordion-list">
           ${acc({
             id: `${charKey}-equip`,
-            title: "🎒 Waffen, Rüstung & Inventar",
-            badge: `${ch.equipment.length} Einträge`,
-            body: ch.equipment.map(item => `
+            title: "🎒 Ausrüstung, Waffen & Inventar",
+            badge: `${char.equipment.length}`,
+            badgeType: "gold",
+            body: char.equipment.map(eq => `
               <div class="info-block">
-                <div class="info-title">${esc(item.label)}</div>
-                <p class="info-text">${esc(item.text)}</p>
+                <div class="info-title">${esc(eq.label)}</div>
+                <p class="info-text">${esc(eq.text)}</p>
               </div>
             `).join("")
           })}
 
           ${acc({
-            id: `${charKey}-class`,
-            title: "⚡ Klassen- & Subklassenfähigkeiten",
-            badge: `${ch.classFeatures.length} Features`,
-            badgeType: "gold",
-            body: ch.classFeatures.map(f => `
+            id: `${charKey}-features`,
+            title: "⚡ Klassen- & Subklassen-Features",
+            badge: `${char.classFeatures.length}`,
+            badgeType: "magic",
+            body: char.classFeatures.map(f => `
               <div class="info-block">
                 <div class="info-block-header">
                   <span class="info-title">${esc(f.name)}</span>
@@ -3693,16 +3629,16 @@
 
           ${acc({
             id: `${charKey}-domains`,
-            title: "🃏 Domänenkarten",
-            badge: `${ch.domainCards.length} Karten`,
-            badgeType: "magic",
-            body: ch.domainCards.map(c => `
+            title: "🃏 Domain-Karten (Stufe 1–2)",
+            badge: `${char.domainCards.length}`,
+            badgeType: "blue",
+            body: char.domainCards.map(d => `
               <div class="info-block">
                 <div class="info-block-header">
-                  <span class="info-title">${esc(c.name)}</span>
-                  <span class="badge badge-${esc(c.badgeType || "magic")}">${esc(c.badge)}</span>
+                  <span class="info-title">${esc(d.name)}</span>
+                  <span class="badge badge-${esc(d.badgeType || "muted")}">${esc(d.badge)}</span>
                 </div>
-                <p class="info-text">${esc(c.text)}</p>
+                <p class="info-text">${esc(d.text)}</p>
               </div>
             `).join("")
           })}
@@ -3710,117 +3646,86 @@
           ${acc({
             id: `${charKey}-ancestry`,
             title: "🧬 Abstammung & Gemeinschaft",
-            body: ch.ancestryCommunity.map(a => `
+            badge: "Volk",
+            badgeType: "emerald",
+            body: char.ancestryCommunity.map(ac => `
               <div class="info-block">
                 <div class="info-block-header">
-                  <span class="info-title">${esc(a.name)}</span>
-                  <span class="badge badge-${esc(a.badgeType || "muted")}">${esc(a.badge)}</span>
+                  <span class="info-title">${esc(ac.name)}</span>
+                  <span class="badge badge-${esc(ac.badgeType || "muted")}">${esc(ac.badge)}</span>
                 </div>
-                <p class="info-text">${esc(a.text)}</p>
+                <p class="info-text">${esc(ac.text)}</p>
               </div>
             `).join("")
           })}
         </div>
 
-        <div class="section-group-label">Hintergrund &amp; SL-Notizen</div>
+        <div class="section-group-label">SL-Dossier &amp; Live-Notizen</div>
         <div class="accordion-list">
           ${dossierHtml}
           ${acc({
             id: `${charKey}-notes`,
-            title: "📝 Eigene SL-Notizen",
-            badge: charNotes.trim() ? "Befüllt" : "Leer",
+            title: `📝 Eigene SL-Notizen zu ${char.name.split(" ")[0]}`,
+            badge: charNotes.trim() ? "Notizen" : "Leer",
             badgeType: charNotes.trim() ? "emerald" : "muted",
-            body: `<textarea class="form-textarea" id="char-notes-input" data-char="${esc(charKey)}" placeholder="Spontane Notizen zu ${esc(ch.name)}...">${esc(charNotes)}</textarea>`
+            body: `<textarea class="form-textarea" id="char-notes-input" data-char="${esc(charKey)}" placeholder="Spontane Notizen, Geheimnisse, Favor-/HP-Merker..." style="margin-top:8px;">${esc(charNotes)}</textarea>`
           })}
         </div>
       `;
     }
 
     // =========================================================================
-    // TAB 4: WELT (QUESTS, GEBIET, SPONTAN-NSCS, REGISTER & ARCHIV)
+    // TAB 4: KOMBINIERTER WELT-TAB (GEBIET, QUESTS, SPONTAN-NSCS & REGISTER)
     // =========================================================================
     function renderDirectoryItems() {
       const q = uiState.dirSearch.trim().toLowerCase();
       const cat = uiState.dirCat;
       const placeFilter = uiState.dirPlace;
 
-      const staticItems = CAMPAIGN_DATA.worldTab.directory;
-      const customPlaces = getSavedPlaces();
+      const staticEntries = CAMPAIGN_DATA.worldTab.directory;
       const spontanNpcs = getSpontanNpcs();
+      const savedPlaces = getSavedPlaces();
       const allPlaceNames = getAllPlaceNames();
       const unassignedNpcs = spontanNpcs.filter(n => !n.place);
 
-      const results = [];
+      const items = [];
 
-      // 1) Spontan-NSCs
-      spontanNpcs.forEach(n => {
-        const gLabel = formatGenderLabel(n.gender);
-        const maxLbl = n.maxAgeLabel || inferMaxAgeFromText(n.role);
-        const avgHLbl = n.avgHeightLabel || inferAvgHeightFromText(n.role);
-        const roleWithMeta = formatRaceWithMeta(n.role || "Spontan-NSC", maxLbl, avgHLbl);
-        const matchesCat =
-          cat === "Alle" ||
-          cat === "Spontan-NSC" ||
-          (cat === "Ohne Ort" && !n.place);
-        const matchesPlace =
-          placeFilter === "ALL" ||
-          (placeFilter === "__NONE__" && !n.place) ||
-          n.place === placeFilter;
-        const hay = `${n.name} ${gLabel} ${roleWithMeta} ${n.notes} ${n.place}`.toLowerCase();
-        if (matchesCat && matchesPlace && (!q || hay.includes(q))) {
-          results.push(`
-            <div class="info-block ${n.place ? "dir-card-custom-npc" : "dir-card-unassigned"}">
-              <div class="info-block-header">
-                <span class="info-title">👤 ${esc(n.name)}${gLabel ? ` <span class="badge badge-muted" style="font-size:0.63rem;vertical-align:middle;margin-left:3px;">${esc(gLabel)}</span>` : ""}</span>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
-                  <span class="badge ${n.place ? "badge-emerald" : "badge-orange"}">${n.place ? `📍 ${esc(n.place)}` : "❓ Ohne Ort"}</span>
-                  <button class="delete-btn dir-del-npc" data-id="${esc(n.id)}" style="min-width:28px;min-height:28px;font-size:0.95rem;" type="button" title="NSC löschen">×</button>
-                </div>
-              </div>
-              <p class="info-text"><strong>${esc(roleWithMeta)}</strong></p>
-              ${n.notes ? `<p class="info-text" style="margin-top:3px;">${esc(n.notes)}</p>` : ""}
-              <div class="dir-assign-row">
-                <select class="form-select dir-npc-place-sel" data-id="${esc(n.id)}" aria-label="Ort zuordnen">
-                  <option value="">❓ Keinem Ort zugeordnet</option>
-                  ${allPlaceNames.map(pn => `<option value="${esc(pn)}" ${n.place === pn ? "selected" : ""}>📍 ${esc(pn)}</option>`).join("")}
-                </select>
-              </div>
-            </div>
-          `);
-        }
-      });
-
-      // 2) Gespeicherte eigene Orte
-      customPlaces.forEach(p => {
-        const matchesCat = cat === "Alle" || cat === "Eigene Orte" || cat === "Alle Orte";
+      // 1) Eigene gespeicherte Orte
+      savedPlaces.forEach(p => {
+        const matchesCat = cat === "Alle" || cat === "📌 Eigene Orte" || cat === "🏛️ Alle Orte" || cat === "Orte/Städte";
         const matchesPlace = placeFilter === "ALL" || placeFilter === p.name;
         const hay = `${p.name} ${p.meaning} ${p.regionLabel} ${p.sizeLabel} ${p.desc} ${p.hook}`.toLowerCase();
         if (matchesCat && matchesPlace && (!q || hay.includes(q))) {
-          const assignedHere = spontanNpcs.filter(n => n.place === p.name);
-          results.push(`
+          const assignedStatic = staticEntries.filter(d => d.cat !== "Orte/Städte" && d.place === p.name);
+          const assignedCustom = spontanNpcs.filter(n => n.place === p.name);
+          const totalAssigned = assignedStatic.length + assignedCustom.length;
+
+          items.push(`
             <div class="info-block dir-card-custom-place">
               <div class="info-block-header">
-                <span class="info-title">📌 ${esc(p.name)}${p.meaning ? ` <span style="font-weight:500;color:var(--accent-gold);font-size:0.8rem;">(„${esc(p.meaning)}“)</span>` : ""}</span>
-                <div style="display:flex;gap:4px;align-items:center;">
+                <span class="info-title">📌 ${esc(p.name)}${p.meaning ? ` („${esc(p.meaning)}“)` : ""}</span>
+                <div style="display:flex;gap:5px;align-items:center;">
                   <span class="badge badge-blue">${esc(p.regionLabel || "Eigener Ort")}</span>
-                  <button class="delete-btn dir-del-place" data-id="${esc(p.id)}" style="min-width:28px;min-height:28px;font-size:0.95rem;" type="button" title="Ort entfernen">×</button>
+                  <button class="delete-btn dir-place-del" data-id="${esc(p.id)}" style="min-width:28px;min-height:28px;font-size:0.9rem;" type="button" aria-label="Ort löschen">×</button>
                 </div>
               </div>
               <p class="info-text"><strong>${esc(p.sizeLabel)}${p.pop ? ` (${esc(p.pop)})` : ""}</strong> — ${esc(p.desc)}</p>
               ${p.hook ? `<p class="info-text" style="margin-top:4px;color:var(--accent-gold);"><strong>Aufhänger:</strong> ${esc(p.hook)}</p>` : ""}
+
               <div class="dir-assigned-box">
                 <div class="dir-assigned-header">
-                  <span>👥 Zugeordnete Personen (${assignedHere.length})</span>
-                  <button class="dir-quick-btn dir-filter-place-btn" data-place="${esc(p.name)}" type="button">🔍 Nur diesen Ort</button>
+                  <span>👥 Zugeordnete Personen (${totalAssigned})</span>
+                  <button class="dir-quick-btn dir-filter-place-btn" data-place="${esc(p.name)}" type="button">🔍 Nur diesen Ort zeigen</button>
                 </div>
-                ${assignedHere.length ? `
+                ${totalAssigned ? `
                   <div class="dir-assigned-pills">
-                    ${assignedHere.map(n => `<span class="dir-npc-pill custom">👤 ${esc(n.name)}${n.gender ? ` (${n.gender === "m" ? "♂" : n.gender === "f" ? "♀" : "⚧"})` : ""}</span>`).join("")}
+                    ${assignedCustom.map(n => `<span class="dir-npc-pill custom">👤 ${esc(n.name)}${n.gender ? ` (${n.gender === "m" ? "♂" : n.gender === "f" ? "♀" : "⚧"})` : ""}</span>`).join("")}
+                    ${assignedStatic.map(d => `<span class="dir-npc-pill">${esc(d.name)}</span>`).join("")}
                   </div>
-                ` : `<p class="info-text" style="font-size:0.75rem;margin-top:4px;">Noch keine Personen zugeordnet.</p>`}
+                ` : `<p class="info-text" style="font-size:0.74rem;margin-top:3px;">Noch keine Personen zugeordnet.</p>`}
                 ${unassignedNpcs.length ? `
                   <div class="dir-assign-row">
-                    <select class="form-select dir-quick-assign-sel" data-place="${esc(p.name)}">
+                    <select class="form-select dir-place-quick-assign" data-place="${esc(p.name)}">
                       <option value="">➕ Unzugeordneten NSC hier zuordnen...</option>
                       ${unassignedNpcs.map(u => `<option value="${esc(u.id)}">${esc(u.name)} (${esc(u.role || "NSC")})</option>`).join("")}
                     </select>
@@ -3832,102 +3737,144 @@
         }
       });
 
-      // 3) Feste Kampagnen-Einträge (Personen & Orte)
-      staticItems.forEach(item => {
-        const isPlace = item.cat === "Orte/Städte";
-        const matchesCat =
-          cat === "Alle" ||
-          cat === item.cat ||
-          (cat === "Alle Orte" && isPlace);
-        const matchesPlace =
-          placeFilter === "ALL" ||
-          (isPlace ? item.name === placeFilter : item.place === placeFilter);
-        const hay = `${item.name} ${item.cat} ${item.role} ${item.desc} ${item.place || ""}`.toLowerCase();
+      // 2) Spontan-NSCs
+      spontanNpcs.forEach(n => {
+        const isUnassigned = !n.place;
+        const matchesCat = cat === "Alle" || cat === "👤 Spontan-NSC" || (cat === "❓ Ohne Ort" && isUnassigned);
+        const matchesPlace = placeFilter === "ALL" || (placeFilter === "__NONE__" && isUnassigned) || n.place === placeFilter;
+        const roleWithMeta = formatRaceWithMeta(
+          n.role || "Spontan-NSC",
+          n.maxAgeLabel || inferMaxAgeFromText(n.role),
+          n.avgHeightLabel || inferAvgHeightFromText(n.role)
+        );
+        const gLabel = formatGenderLabel(n.gender);
+        const hay = `${n.name} ${gLabel} ${roleWithMeta} ${n.notes} ${n.place}`.toLowerCase();
+
         if (matchesCat && matchesPlace && (!q || hay.includes(q))) {
-          if (isPlace) {
-            const staticHere = staticItems.filter(s => s.cat !== "Orte/Städte" && s.place === item.name);
-            const customHere = spontanNpcs.filter(n => n.place === item.name);
-            const totalHere = staticHere.length + customHere.length;
-            results.push(`
-              <div class="info-block">
-                <div class="info-block-header">
-                  <span class="info-title">🏛️ ${esc(item.name)}</span>
-                  <span class="badge badge-gold">${esc(item.role)}</span>
-                </div>
-                <p class="info-text">${esc(item.desc)}</p>
-                <div class="dir-assigned-box">
-                  <div class="dir-assigned-header">
-                    <span>👥 Personen vor Ort (${totalHere})</span>
-                    <button class="dir-quick-btn dir-filter-place-btn" data-place="${esc(item.name)}" type="button">🔍 Nur diesen Ort</button>
-                  </div>
-                  ${totalHere ? `
-                    <div class="dir-assigned-pills">
-                      ${customHere.map(n => `<span class="dir-npc-pill custom">👤 ${esc(n.name)}${n.gender ? ` (${n.gender === "m" ? "♂" : n.gender === "f" ? "♀" : "⚧"})` : ""}</span>`).join("")}
-                      ${staticHere.map(s => `<span class="dir-npc-pill">${esc(s.name)}</span>`).join("")}
-                    </div>
-                  ` : `<p class="info-text" style="font-size:0.75rem;margin-top:4px;">Keine Personen hinterlegt.</p>`}
-                  ${unassignedNpcs.length ? `
-                    <div class="dir-assign-row">
-                      <select class="form-select dir-quick-assign-sel" data-place="${esc(item.name)}">
-                        <option value="">➕ Unzugeordneten NSC hier zuordnen...</option>
-                        ${unassignedNpcs.map(u => `<option value="${esc(u.id)}">${esc(u.name)} (${esc(u.role || "NSC")})</option>`).join("")}
-                      </select>
-                    </div>
-                  ` : ""}
+          items.push(`
+            <div class="info-block ${isUnassigned ? "dir-card-unassigned" : "dir-card-custom-npc"}">
+              <div class="info-block-header">
+                <span class="info-title">
+                  👤 ${esc(n.name)}
+                  ${gLabel ? `<span class="badge badge-muted" style="font-size:0.63rem;vertical-align:middle;margin-left:4px;">${esc(gLabel)}</span>` : ""}
+                </span>
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <span class="badge ${isUnassigned ? "badge-orange" : "badge-emerald"}">${isUnassigned ? "❓ Ohne Ort" : `📍 ${esc(n.place)}`}</span>
+                  <button class="delete-btn dir-npc-del" data-id="${esc(n.id)}" style="min-width:28px;min-height:28px;font-size:0.9rem;" type="button" aria-label="NSC löschen">×</button>
                 </div>
               </div>
-            `);
-          } else {
-            results.push(`
-              <div class="info-block">
-                <div class="info-block-header">
-                  <span class="info-title">${esc(item.name)}</span>
-                  <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                    <span class="badge badge-muted">${esc(item.cat)}</span>
-                    ${item.place ? `<span class="badge badge-blue">📍 ${esc(item.place.split(" (")[0])}</span>` : ""}
-                  </div>
-                </div>
-                <p class="info-text"><strong>${esc(item.role)}</strong> — ${esc(item.desc)}</p>
+              <p class="info-text" style="color:var(--text-primary);font-weight:600;margin-top:2px;">${esc(roleWithMeta)}</p>
+              ${n.notes ? `<p class="info-text" style="margin-top:3px;">${esc(n.notes)}</p>` : ""}
+
+              <div class="dir-assign-row">
+                <select class="form-select dir-npc-place-sel" data-id="${esc(n.id)}" aria-label="Ort zuordnen">
+                  <option value="" ${isUnassigned ? "selected" : ""}>❓ Ohne Ort (später zuordnen)</option>
+                  ${allPlaceNames.map(pn => `<option value="${esc(pn)}" ${n.place === pn ? "selected" : ""}>📍 ${esc(pn)}</option>`).join("")}
+                </select>
               </div>
-            `);
-          }
+            </div>
+          `);
         }
       });
 
-      if (!results.length) {
-        return `<p class="info-text" style="margin-top:10px;text-align:center;">Keine Einträge für diese Filterkombination gefunden.</p>`;
+      // 3) Feste Kampagnen-Einträge (Personen & Orte)
+      staticEntries.forEach(d => {
+        const isPlace = d.cat === "Orte/Städte";
+        const matchesCat = cat === "Alle"
+          || cat === d.cat
+          || (cat === "🏛️ Alle Orte" && isPlace);
+        const matchesPlace = placeFilter === "ALL"
+          || (isPlace && d.name === placeFilter)
+          || (!isPlace && d.place === placeFilter);
+        const hay = `${d.name} ${d.cat} ${d.role} ${d.desc} ${d.place || ""}`.toLowerCase();
+
+        if (matchesCat && matchesPlace && (!q || hay.includes(q))) {
+          let assignedBox = "";
+          if (isPlace) {
+            const assignedStatic = staticEntries.filter(x => x.cat !== "Orte/Städte" && x.place === d.name);
+            const assignedCustom = spontanNpcs.filter(n => n.place === d.name);
+            const totalAssigned = assignedStatic.length + assignedCustom.length;
+            assignedBox = `
+              <div class="dir-assigned-box">
+                <div class="dir-assigned-header">
+                  <span>👥 Zugeordnete Personen (${totalAssigned})</span>
+                  <button class="dir-quick-btn dir-filter-place-btn" data-place="${esc(d.name)}" type="button">🔍 Nur diesen Ort zeigen</button>
+                </div>
+                ${totalAssigned ? `
+                  <div class="dir-assigned-pills">
+                    ${assignedCustom.map(n => `<span class="dir-npc-pill custom">👤 ${esc(n.name)}${n.gender ? ` (${n.gender === "m" ? "♂" : n.gender === "f" ? "♀" : "⚧"})` : ""}</span>`).join("")}
+                    ${assignedStatic.map(x => `<span class="dir-npc-pill">${esc(x.name)}</span>`).join("")}
+                  </div>
+                ` : `<p class="info-text" style="font-size:0.74rem;margin-top:3px;">Keine Personen direkt verknüpft.</p>`}
+                ${unassignedNpcs.length ? `
+                  <div class="dir-assign-row">
+                    <select class="form-select dir-place-quick-assign" data-place="${esc(d.name)}">
+                      <option value="">➕ Unzugeordneten NSC hier zuordnen...</option>
+                      ${unassignedNpcs.map(u => `<option value="${esc(u.id)}">${esc(u.name)} (${esc(u.role || "NSC")})</option>`).join("")}
+                    </select>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }
+
+          items.push(`
+            <div class="info-block">
+              <div class="info-block-header">
+                <span class="info-title">${isPlace ? "🏛️ " : ""}${esc(d.name)}</span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  ${!isPlace && d.place ? `<span class="badge badge-muted">📍 ${esc(d.place.split(" (")[0])}</span>` : ""}
+                  <span class="badge ${isPlace ? "badge-blue" : "badge-gold"}">${esc(d.cat)}</span>
+                </div>
+              </div>
+              <p class="info-text" style="color:var(--text-primary);font-weight:600;margin-top:2px;">${esc(d.role)}</p>
+              <p class="info-text" style="margin-top:3px;">${esc(d.desc)}</p>
+              ${assignedBox}
+            </div>
+          `);
+        }
+      });
+
+      if (!items.length) {
+        return `<p class="info-text" style="margin-top:10px;">Keine Einträge für diesen Filter gefunden.</p>`;
       }
-      return results.join("");
+      return items.join("");
     }
 
-    function bindDirectoryDynamicEvents(root) {
-      root.querySelectorAll(".dir-npc-place-sel").forEach(sel => {
+    function bindDirectoryDynamicEvents(wrap) {
+      wrap.querySelectorAll(".dir-npc-place-sel").forEach(sel => {
         sel.addEventListener("change", () => updateSpontanNpcPlace(sel.getAttribute("data-id"), sel.value));
       });
-      root.querySelectorAll(".dir-del-npc").forEach(btn => {
+      wrap.querySelectorAll(".dir-npc-del").forEach(btn => {
         btn.addEventListener("click", () => deleteSpontanNpcById(btn.getAttribute("data-id")));
       });
-      root.querySelectorAll(".dir-del-place").forEach(btn => {
+      wrap.querySelectorAll(".dir-place-del").forEach(btn => {
         btn.addEventListener("click", () => deleteSavedPlaceById(btn.getAttribute("data-id")));
       });
-      root.querySelectorAll(".dir-filter-place-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          uiState.dirPlace = btn.getAttribute("data-place");
-          uiState.dirCat = "Alle";
-          renderApp(false);
+      wrap.querySelectorAll(".dir-place-quick-assign").forEach(sel => {
+        sel.addEventListener("change", () => {
+          if (sel.value) updateSpontanNpcPlace(sel.value, sel.getAttribute("data-place"));
         });
       });
-      root.querySelectorAll(".dir-quick-assign-sel").forEach(sel => {
-        sel.addEventListener("change", () => {
-          if (sel.value) {
-            updateSpontanNpcPlace(sel.value, sel.getAttribute("data-place"));
-          }
+      wrap.querySelectorAll(".dir-filter-place-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetPlace = btn.getAttribute("data-place");
+          uiState.dirPlace = targetPlace;
+          uiState.dirCat = "Alle";
+          const selEl = document.getElementById("dir-place-filter");
+          if (selEl) selEl.value = targetPlace;
+          document.querySelectorAll(".dir-cat-chip").forEach(c => {
+            c.classList.toggle("active", c.getAttribute("data-cat") === "Alle");
+          });
+          wrap.innerHTML = renderDirectoryItems();
+          bindDirectoryDynamicEvents(wrap);
+          showToast(`🔍 Gefiltert auf: ${targetPlace}`);
         });
       });
     }
 
     function renderWorldTab() {
-      const w = CAMPAIGN_DATA.worldTab;
+      const wt = CAMPAIGN_DATA.worldTab;
       const checklist = getChecklist();
       const openTasks = checklist.filter(c => !c.done).length;
       const areaNotes = localStorage.getItem(KEYS.areaNotes) || "";
@@ -3937,29 +3884,116 @@
       const unassignedCount = spontanNpcs.filter(n => !n.place).length;
 
       const cats = [
-        "Alle",
-        "Spontan-NSC",
-        "Ohne Ort",
-        "Eigene Orte",
-        "Alle Orte",
-        "Grenzdorf/Reise",
-        "Barroazul-Politik",
-        "Gelehrte",
-        "Unterwelt/Bürger",
-        "Inquisition"
+        "Alle", "👤 Spontan-NSC", "❓ Ohne Ort", "📌 Eigene Orte", "🏛️ Alle Orte",
+        "Grenzdorf/Reise", "Barroazul-Politik", "Gelehrte", "Unterwelt/Bürger", "Inquisition", "Orte/Städte"
       ];
 
+      const checklistBody = `
+        ${checklist.map(item => `
+          <div class="checklist-item">
+            <label class="checklist-label ${item.done ? "done" : ""}">
+              <input class="cl-cb" data-id="${esc(item.id)}" type="checkbox" ${item.done ? "checked" : ""} />
+              <span>${esc(item.text)}</span>
+            </label>
+            <button class="delete-btn cl-del" data-id="${esc(item.id)}" type="button" aria-label="Punkt löschen">×</button>
+          </div>
+        `).join("")}
+        <div class="inline-add-row">
+          <input class="form-input" id="cl-new-input" type="text" placeholder="Neuen SL-To-do-Punkt hinzufügen..." />
+          <button class="btn btn-gold btn-sm" id="cl-add-btn" style="width:auto;" type="button">➕</button>
+        </div>
+      `;
+
+      const areaBody = `
+        <div class="info-block blue-box">
+          <div class="info-block-header">
+            <span class="info-title">${esc(wt.currentArea.title)}</span>
+            <span class="badge badge-blue">${esc(wt.currentArea.badge)}</span>
+          </div>
+          <p class="info-text" style="color:var(--text-primary);">${esc(wt.currentArea.description)}</p>
+        </div>
+        <h3 class="sub-heading">Eigene Gebiets- &amp; Session-Notizen</h3>
+        <textarea class="form-textarea" id="area-notes-input" placeholder="Wetter, Entfernungen, Begegnungen, übernommene Orte...">${esc(areaNotes)}</textarea>
+      `;
+
+      const spontanBody = `
+        <div class="form-stack">
+          <input class="form-input" id="npc-add-name" type="text" placeholder="Name des Spontan-NSCs..." />
+          <div class="race-select-row">
+            <select class="form-select" id="npc-add-gender" style="flex:1;">
+              <option value="">Geschlecht (optional)</option>
+              <option value="m">♂ Männlich</option>
+              <option value="f">♀ Weiblich</option>
+              <option value="d">⚧ Divers</option>
+            </select>
+            <select class="form-select" id="npc-add-place" style="flex:1.4;">
+              <option value="">❓ Erstmal ohne Ort</option>
+              ${allPlaceNames.map(pn => `<option value="${esc(pn)}">📍 ${esc(pn)}</option>`).join("")}
+            </select>
+          </div>
+          <input class="form-input" id="npc-add-role" type="text" placeholder="Rasse / Rolle / Klasse (z. B. Fungril · Waldläufer)" />
+          <input class="form-input" id="npc-add-notes" type="text" placeholder="Kurznotiz (Alter, Größe, Besonderheit...)" />
+          <button class="btn btn-emerald btn-sm" id="npc-add-btn" type="button">➕ Spontan-NSC speichern</button>
+        </div>
+
+        ${spontanNpcs.length ? `
+          <h3 class="sub-heading">Gespeicherte Spontan-NSCs (${spontanNpcs.length})</h3>
+          ${spontanNpcs.map(n => {
+            const gLabel = formatGenderLabel(n.gender);
+            const roleWithMeta = formatRaceWithMeta(
+              n.role || "Spontan-NSC",
+              n.maxAgeLabel || inferMaxAgeFromText(n.role),
+              n.avgHeightLabel || inferAvgHeightFromText(n.role)
+            );
+            const isUnassigned = !n.place;
+            return `
+              <div class="info-block ${isUnassigned ? "dir-card-unassigned" : "dir-card-custom-npc"}">
+                <div class="info-block-header">
+                  <span class="info-title">
+                    👤 ${esc(n.name)}
+                    ${gLabel ? `<span class="badge badge-muted" style="font-size:0.63rem;vertical-align:middle;margin-left:4px;">${esc(gLabel)}</span>` : ""}
+                  </span>
+                  <div style="display:flex;gap:5px;align-items:center;">
+                    <span class="badge ${isUnassigned ? "badge-orange" : "badge-emerald"}">${isUnassigned ? "❓ Ohne Ort" : `📍 ${esc(n.place)}`}</span>
+                    <button class="delete-btn sp-del-npc" data-id="${esc(n.id)}" style="min-width:28px;min-height:28px;font-size:0.9rem;" type="button" aria-label="Löschen">×</button>
+                  </div>
+                </div>
+                <p class="info-text" style="color:var(--text-primary);font-weight:600;margin-top:2px;">${esc(roleWithMeta)}</p>
+                ${n.notes ? `<p class="info-text" style="margin-top:3px;">${esc(n.notes)}</p>` : ""}
+                <div class="dir-assign-row">
+                  <select class="form-select sp-npc-place-sel" data-id="${esc(n.id)}">
+                    <option value="" ${isUnassigned ? "selected" : ""}>❓ Ohne Ort (später zuordnen)</option>
+                    ${allPlaceNames.map(pn => `<option value="${esc(pn)}" ${n.place === pn ? "selected" : ""}>📍 ${esc(pn)}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        ` : `<p class="info-text" style="margin-top:10px;">Noch keine Spontan-NSCs gespeichert. Du kannst sie hier anlegen oder direkt aus dem <strong>🎲 Namen</strong>-Tab übernehmen.</p>`}
+      `;
+
+      const threadsBody = wt.openThreads.map(th => `
+        <div class="info-block">
+          <div class="info-block-header">
+            <span class="info-title">${esc(th.title)}</span>
+            <span class="badge badge-${esc(th.badgeType || "gold")}">${esc(th.badge)}</span>
+          </div>
+          <p class="info-text">${esc(th.text)}</p>
+        </div>
+      `).join("");
+
       const voharBody = `
-        <p class="info-text">${esc(w.voharClues.summary)}</p>
-        <h3 class="sub-heading">Die 7 hemalurgischen Stachel-Metalle</h3>
+        <p class="info-text" style="margin-top:8px;">${esc(wt.voharClues.summary)}</p>
         <div class="compact-table-wrap">
           <table class="compact-table">
-            <thead><tr><th>Stelle</th><th>Metall</th><th>Notiz</th><th>Daggerheart-Wert</th></tr></thead>
+            <thead>
+              <tr><th>Körperstelle</th><th>Metall</th><th>Notiz</th><th>Trait</th></tr>
+            </thead>
             <tbody>
-              ${w.voharClues.spikes.map(s => `
+              ${wt.voharClues.spikes.map(s => `
                 <tr>
                   <td><strong>${esc(s.pos)}</strong></td>
-                  <td style="color:var(--accent-gold);font-weight:700;">${esc(s.metal)}</td>
+                  <td>${esc(s.metal)}</td>
                   <td>${esc(s.playerNote)}</td>
                   <td>${esc(s.trait)}</td>
                 </tr>
@@ -3968,199 +4002,132 @@
           </table>
         </div>
         <div class="info-block warn">
-          <div class="info-title">🧪 Vohar-Kurzreferenz</div>
-          <p class="info-text">${esc(w.voharClues.voharRef)}</p>
+          <div class="info-title">🧬 Vohar Kurz-Referenz</div>
+          <p class="info-text" style="color:var(--text-primary);">${esc(wt.voharClues.voharStatblock)}</p>
         </div>
-        <h3 class="sub-heading">Entdeckte / Notierte Zauber</h3>
+        <h3 class="sub-heading">Entdeckte Codex-Zauber aus Vohars Unterlagen</h3>
         <ul class="bullet-list">
-          ${w.voharClues.spellsNoted.map(sp => `<li><strong>${esc(sp.name)}:</strong> ${esc(sp.note)}</li>`).join("")}
+          ${wt.voharClues.spells.map(sp => `<li>${esc(sp)}</li>`).join("")}
         </ul>
       `;
+
+      const directoryBody = `
+        <div class="dir-controls-stack">
+          <input class="form-input" id="dir-search" type="search" placeholder="🔍 Person, Rolle, Ort oder Hinweis suchen..." value="${esc(uiState.dirSearch)}" />
+          <select class="form-select" id="dir-place-filter">
+            <option value="ALL" ${uiState.dirPlace === "ALL" ? "selected" : ""}>🌍 Alle Orte &amp; Personen anzeigen</option>
+            <option value="__NONE__" ${uiState.dirPlace === "__NONE__" ? "selected" : ""}>❓ Nur unzugeordnete Spontan-NSCs (${unassignedCount})</option>
+            ${allPlaceNames.map(pn => `<option value="${esc(pn)}" ${uiState.dirPlace === pn ? "selected" : ""}>📍 ${esc(pn)}</option>`).join("")}
+          </select>
+        </div>
+        <div class="chip-row">
+          ${cats.map(c => `<button class="filter-chip dir-cat-chip ${uiState.dirCat === c ? "active" : ""}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join("")}
+        </div>
+        <div id="dir-results-wrap">
+          ${renderDirectoryItems()}
+        </div>
+      `;
+
+      const archiveBody = wt.storyArchive.map(st => `
+        <div class="info-block">
+          <div class="info-title">${esc(st.title)}</div>
+          <p class="info-text" style="margin-top:3px;">${esc(st.text)}</p>
+        </div>
+      `).join("");
+
+      const totalDirCount = wt.directory.length + spontanNpcs.length + savedPlaces.length;
 
       return `
         <div class="page-toolbar">
           <div>
-            <h1 class="page-heading">🗺️ Welt, Quests &amp; Register</h1>
-            <p class="page-subtitle">Aktueller Kampagnenstand, Gebietsnotizen, NSCs &amp; Orte</p>
+            <h1 class="page-heading">🗺️ Osmieen · Welt &amp; Kampagne</h1>
+            <p class="page-subtitle">Gebiet, Quests, Spontan-NSCs &amp; Personenregister</p>
           </div>
           <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
         </div>
 
         <section class="status-banner">
           <div class="status-banner-grid">
-            <div><strong>📍 Position:</strong> ${esc(w.status.position)}</div>
-            <div><strong>🧭 Ziel:</strong> ${esc(w.status.goal)}</div>
-            <div><strong>🌅 Zeitpunkt:</strong> ${esc(w.status.time)}</div>
-            <div style="color:#fda4af;"><strong>${esc(w.status.obligation)}</strong></div>
+            <div><strong>📍 Position:</strong> ${esc(wt.status.position)}</div>
+            <div><strong>🧭 Ziel:</strong> ${esc(wt.status.goal)}</div>
+            <div><strong>🌅 Zeit:</strong> ${esc(wt.status.time)}</div>
+            <div style="color:var(--accent-red-bright);"><strong>${esc(wt.status.obligation)}</strong></div>
           </div>
         </section>
 
-        <div class="section-group-label">Aktive Planung &amp; Gebiet</div>
+        <div class="section-group-label">Kampagnen-Steuerung</div>
         <div class="accordion-list">
           ${acc({
             id: "world-checklist",
-            title: "✅ SL-Checkliste (Nächste Schritte)",
+            title: "✅ SL-Checkliste (Nächste Session)",
             badge: `${openTasks} offen`,
-            badgeType: openTasks > 0 ? "gold" : "emerald",
+            badgeType: openTasks ? "gold" : "emerald",
             highlight: "gold",
-            body: `
-              ${checklist.map(c => `
-                <div class="checklist-item">
-                  <label class="checklist-label ${c.done ? "done" : ""}">
-                    <input type="checkbox" class="cl-cb" data-id="${esc(c.id)}" ${c.done ? "checked" : ""} />
-                    <span>${esc(c.text)}</span>
-                  </label>
-                  <button class="delete-btn cl-del" data-id="${esc(c.id)}" type="button" aria-label="Punkt löschen">×</button>
-                </div>
-              `).join("")}
-              <div class="inline-add-row">
-                <input class="form-input" id="cl-new-input" type="text" placeholder="Neuen SL-Aufgabenpunkt hinzufügen..." />
-                <button class="btn btn-gold btn-sm" id="cl-add-btn" style="width:auto;flex-shrink:0;" type="button">➕</button>
-              </div>
-            `
+            body: checklistBody
           })}
 
           ${acc({
             id: "world-area",
-            title: `🧭 Aktuelles Gebiet: ${w.currentArea.title}`,
-            badge: w.currentArea.badge,
+            title: "🗺️ Aktuelles Gebiet & Live-Notizen",
+            badge: wt.currentArea.badge,
             badgeType: "blue",
-            body: `
-              <div class="info-block blue-box">
-                <p class="info-text">${esc(w.currentArea.description)}</p>
-              </div>
-              <h3 class="sub-heading">Live-Gebietsnotizen (auf Gerät gespeichert)</h3>
-              <textarea class="form-textarea" id="area-notes-input" placeholder="Wetter, Grenzposten, neue Dörfer, Preise, Ereignisse...">${esc(areaNotes)}</textarea>
-            `
+            body: areaBody
           })}
 
           ${acc({
             id: "world-spontan",
             title: "👤 Spontan-NSC-Manager",
-            badge: `${spontanNpcs.length} gesp.${unassignedCount ? ` · ${unassignedCount} o. Ort` : ""}`,
+            badge: unassignedCount ? `${spontanNpcs.length} (${unassignedCount} ohne Ort)` : `${spontanNpcs.length}`,
             badgeType: unassignedCount ? "orange" : "emerald",
             highlight: unassignedCount ? "gold" : "",
-            body: `
-              <div class="form-stack">
-                <input class="form-input" id="npc-add-name" type="text" placeholder="Name des neuen NSCs" />
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                  <select class="form-select" id="npc-add-gender" aria-label="Geschlecht">
-                    <option value="">Geschlecht (optional)</option>
-                    <option value="m">♂ Männlich</option>
-                    <option value="f">♀ Weiblich</option>
-                    <option value="d">⚧ Divers</option>
-                  </select>
-                  <select class="form-select" id="npc-add-place" aria-label="Ort zuordnen">
-                    <option value="">❓ Ohne Ort</option>
-                    ${allPlaceNames.map(pn => `<option value="${esc(pn)}">📍 ${esc(pn)}</option>`).join("")}
-                  </select>
-                </div>
-                <input class="form-input" id="npc-add-role" type="text" placeholder="Rasse &amp; Rolle / Klasse (z. B. Zwerg · Minenwächter)" />
-                <input class="form-input" id="npc-add-notes" type="text" placeholder="Kurze Notiz / Merkmal / Alter" />
-                <button class="btn btn-emerald" id="npc-add-btn" type="button">➕ Spontan-NSC anlegen</button>
-              </div>
-
-              ${spontanNpcs.length ? `
-                <h3 class="sub-heading">Gespeicherte Spontan-NSCs (${spontanNpcs.length})</h3>
-                ${spontanNpcs.map(n => {
-                  const gLabel = formatGenderLabel(n.gender);
-                  const maxLbl = n.maxAgeLabel || inferMaxAgeFromText(n.role);
-                  const avgHLbl = n.avgHeightLabel || inferAvgHeightFromText(n.role);
-                  const roleWithMeta = formatRaceWithMeta(n.role || "Spontan-NSC", maxLbl, avgHLbl);
-                  return `
-                    <div class="local-item-row" style="flex-direction:column;gap:6px;">
-                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;width:100%;">
-                        <div>
-                          <div class="info-title">${esc(n.name)}${gLabel ? ` <span class="badge badge-muted" style="font-size:0.63rem;vertical-align:middle;margin-left:3px;">${esc(gLabel)}</span>` : ""}</div>
-                          <p class="info-text"><strong>${esc(roleWithMeta)}</strong>${n.notes ? ` · ${esc(n.notes)}` : ""}</p>
-                        </div>
-                        <button class="delete-btn sp-del-npc" data-id="${esc(n.id)}" type="button" aria-label="Löschen">×</button>
-                      </div>
-                      <select class="form-select sp-npc-place-sel" data-id="${esc(n.id)}" style="min-height:36px;padding:5px 8px;font-size:0.78rem;">
-                        <option value="">❓ Keinem Ort zugeordnet</option>
-                        ${allPlaceNames.map(pn => `<option value="${esc(pn)}" ${n.place === pn ? "selected" : ""}>📍 ${esc(pn)}</option>`).join("")}
-                      </select>
-                    </div>
-                  `;
-                }).join("")}
-              ` : `<p class="info-text" style="margin-top:10px;">Noch keine Spontan-NSCs gespeichert. Lege oben einen an oder übernimm Figuren direkt aus dem Tab <strong>🎲 Namen</strong>.</p>`}
-            `
+            body: spontanBody
           })}
         </div>
 
-        <div class="section-group-label">Handlungsstränge &amp; Hinweise</div>
+        <div class="section-group-label">Handlung &amp; Hinweise</div>
         <div class="accordion-list">
           ${acc({
             id: "world-threads",
             title: "🧵 Offene Handlungsstränge & SL-Konsequenzen",
-            badge: `${w.openThreads.length} Fäden`,
+            badge: `${wt.openThreads.length}`,
             badgeType: "red",
-            body: w.openThreads.map(t => `
-              <div class="info-block">
-                <div class="info-block-header">
-                  <span class="info-title">${esc(t.title)}</span>
-                  <span class="badge badge-${esc(t.badgeType || "muted")}">${esc(t.badge)}</span>
-                </div>
-                <p class="info-text">${esc(t.text)}</p>
-              </div>
-            `).join("")
+            highlight: "red",
+            body: threadsBody
           })}
 
           ${acc({
             id: "world-vohar",
-            title: "📌 Vohars Stachel-Notiz & Entdeckte Zauber",
+            title: "📌 Vohars Stachel-Notiz, Statblock & Entdeckte Zauber",
             badge: "7 Metalle",
             badgeType: "magic",
             body: voharBody
           })}
         </div>
 
-        <div class="section-group-label">Nachschlagewerk &amp; Historie</div>
+        <div class="section-group-label">Nachschlagewerk &amp; Chronik</div>
         <div class="accordion-list">
           ${acc({
             id: "world-directory",
-            title: "📖 Personen- & Weltregister",
-            badge: `${w.directory.length + spontanNpcs.length + savedPlaces.length} Einträge`,
-            badgeType: "emerald",
-            highlight: "emerald",
-            body: `
-              <div class="dir-controls-stack">
-                <input class="form-input" id="dir-search" type="search" placeholder="🔍 Suchen nach Name, Rasse, Rolle, Ort..." value="${esc(uiState.dirSearch)}" />
-                <select class="form-select" id="dir-place-filter" aria-label="Nach Ort filtern">
-                  <option value="ALL" ${uiState.dirPlace === "ALL" ? "selected" : ""}>🌍 Alle Orte anzeigen</option>
-                  <option value="__NONE__" ${uiState.dirPlace === "__NONE__" ? "selected" : ""}>❓ Nur unzugeordnete Spontan-NSCs (${unassignedCount})</option>
-                  ${allPlaceNames.map(pn => `<option value="${esc(pn)}" ${uiState.dirPlace === pn ? "selected" : ""}>📍 ${esc(pn)}</option>`).join("")}
-                </select>
-                <div class="chip-row">
-                  ${cats.map(c => `
-                    <button class="filter-chip dir-cat-chip ${uiState.dirCat === c ? "active" : ""}" data-cat="${esc(c)}" type="button">${esc(c)}</button>
-                  `).join("")}
-                </div>
-              </div>
-              <div id="dir-results-wrap" style="margin-top:8px;">
-                ${renderDirectoryItems()}
-              </div>
-            `
+            title: "📖 Personen- & Weltregister (inkl. eigener NSCs & Orte)",
+            badge: `${totalDirCount}`,
+            badgeType: "blue",
+            highlight: "blue",
+            body: directoryBody
           })}
 
           ${acc({
             id: "world-archive",
-            title: "📜 Abgeschlossenes Story-Archiv",
-            badge: `${w.storyArchive.length} Kapitel`,
+            title: "📚 Abgeschlossenes Story-Archiv",
+            badge: `${wt.storyArchive.length} Kapitel`,
             badgeType: "muted",
-            body: w.storyArchive.map(a => `
-              <div class="info-block">
-                <div class="info-title">${esc(a.title)}</div>
-                <p class="info-text">${esc(a.text)}</p>
-              </div>
-            `).join("")
+            body: archiveBody
           })}
         </div>
       `;
     }
 
     // =========================================================================
-    // TAB 5: OSMIEEN NSC- & NAMENSGENERATOR (OHNE KÖRPERGRÖSSEN!)
+    // TAB 5: OSMIEEN NSC- & NAMENSGENERATOR (INKL. ALTER, GRÖSSE & KLASSEN)
     // =========================================================================
     function rollFirstName(gender, importance) {
       const ng = CAMPAIGN_DATA.nameGenerator;
@@ -4621,6 +4588,11 @@
         <h3 class="sub-heading">6a. Patrizier &amp; Gelehrte (1–20)</h3>
         ${renderGrid(ng.importantLastGroups.patrizier.names, 1)}
         <h3 class="sub-heading">6b. Gotisch / Inquisition / Militär (21–35)</h3>
+        ${renderGrid(ng.importantLastGroups.gotisch.names, 21)}
+        <h3 class="sub-heading">6c. Baskisch / Nordiberisch (36–45)</h3>
+        ${renderGrid(ng.importantLastGroups.baskisch.names, 36)}
+        <h3 class="sub-heading">6d. Traditionelle Herkunft mit de/del (46–50)</h3>
+        ${renderGrid(ng.importantLastGroups.herkunft.names, 46)}
         <h3 class="sub-heading">Abstammungen, Lebenserwartung &amp; Größe (${ancFiltered.length})</h3>
         ${ancFiltered.map(a => `
           <div class="info-block" style="padding:8px 10px;">
@@ -4936,7 +4908,7 @@
         <div class="page-toolbar">
           <div>
             <h1 class="page-heading">🎲 Osmieen NSC-Generator</h1>
-            <p class="page-subtitle">500 Namen · 26 Abstammungen · 1–5 Vampirfarben · 13 Klassen</p>
+            <p class="page-subtitle">500 Namen · 26 Abstammungen · Alter &amp; Größe · 13 Klassen</p>
           </div>
           <button class="toggle-all-btn" id="toggle-all-btn" type="button">Alle aufklappen</button>
         </div>
@@ -5701,7 +5673,7 @@
       container.querySelectorAll("[data-race-mode]").forEach(btn => {
         btn.addEventListener("click", () => {
           genState.raceMode = btn.getAttribute("data-race-mode");
-          if (genState.raceMode === "mixed" && genState.race1 === "vampire") genState.race1 = "random";
+          if (genState.raceMode !== "vampire" && genState.race1 === "vampire") genState.race1 = "random";
           renderApp(false);
         });
       });
@@ -5886,21 +5858,6 @@
         });
       });
 
-      container.querySelectorAll(".hist-save-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const h = getNameHistory()[parseInt(btn.getAttribute("data-idx"), 10)];
-          if (h) {
-            const maxAgeLbl = h.maxAgeLabel || inferMaxAgeFromText(h.raceLabel);
-            const raceWithMax = formatRaceWithMaxAge(h.raceLabel, maxAgeLbl);
-            const roleStr = h.classLabel && h.classLabel !== "Zivilist"
-              ? `${raceWithMax} · ${h.classLabel}`
-              : raceWithMax;
-            const note = h.ageDisplay ? `Alter: ${h.ageDisplay}` : "";
-            addSpontanNpc(h.fullDisplay, roleStr, note, "", h.gender || "", maxAgeLbl);
-          }
-        });
-      });
-
       const histClearBtn = container.querySelector("#hist-clear-btn");
       if (histClearBtn) {
         histClearBtn.addEventListener("click", () => {
@@ -6061,6 +6018,10 @@
             if (k.startsWith("osmieen_gm_")) localStorage.removeItem(k);
           });
           uiState.resetConfirm = false;
+          uiState.dirSearch = "";
+          uiState.dirCat = "Alle";
+          uiState.dirPlace = "ALL";
+          genState.savePlace = "";
           genState.current = null;
           placeState.current = null;
           openAccordions.clear();
